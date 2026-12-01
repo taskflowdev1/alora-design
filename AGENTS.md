@@ -7,6 +7,8 @@ is Joshua Dirga's, who reviews every component; its source is the erp-ui skill
 `CONTRIBUTING.md`. Maintainer ops (accounts, deploy, the job runner) live in `AGENTS.local.md` when it exists (not
 tracked); read it before deploying or running heavy jobs.
 
+Commits and PRs carry no AI co-author or "Generated with" lines (no `Co-Authored-By: Claude`); the repo's only contributors are its human authors.
+
 ## UI checklist (required for every UI change)
 
 - Run every UI change through `docs/ui-checklist.md` before review: every **must** holds, every **should** holds or the
