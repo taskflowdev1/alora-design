@@ -1,6 +1,6 @@
 import * as React from "react";
 import { Link, Outlet, ScrollRestoration, useLocation, useNavigate } from "react-router";
-import { BookOpen, Box, Cpu, Download, Grid, Home, Image, Layout, Moon, RotateCcw, Search as SearchIcon, Sliders, Smartphone, Sun, X } from "react-feather";
+import { BookOpen, Box, Cpu, Download, Grid, Home, Image, Layout, MessageSquare, Moon, RotateCcw, Search as SearchIcon, Sliders, Smartphone, Sun, X } from "react-feather";
 import { cn, prefersReducedMotion } from "@/lib/ad";
 import { serializeConfig } from "@/lib/config";
 import { Button, buttonClass } from "@/components/ui/button";
@@ -23,6 +23,7 @@ export const TABS = [
   { to: "/backgrounds", label: "Backgrounds" },
   { to: "/examples", label: "Examples" },
   { to: "/encyclopedia", label: "Encyclopedia" },
+  { to: "/harness", label: "Harness" },
   { to: "/export", label: "Export" },
 ];
 
@@ -139,6 +140,7 @@ function HeaderSearch() {
           { id: "mobile-screens", label: "Mobile screens", keywords: "phone app", icon: Smartphone, onSelect: () => go("/mobile/screens") },
           { id: "examples", label: "Examples", icon: Layout, onSelect: () => go("/examples/dashboard") },
           { id: "encyclopedia", label: "Encyclopedia", keywords: "rules checklist guidelines", icon: BookOpen, onSelect: () => go("/encyclopedia") },
+          { id: "harness", label: "Harness", keywords: "assistant chat ai agent guidelines", icon: MessageSquare, onSelect: () => go("/harness") },
           { id: "export", label: "Export", keywords: "install tokens kit", icon: Download, onSelect: () => go("/export") },
         ],
       },
@@ -628,6 +630,7 @@ const PAGE_NAMES: Record<string, string> = {
   backgrounds: "Backgrounds",
   examples: "Examples",
   encyclopedia: "Encyclopedia",
+  harness: "Harness",
   export: "Export",
 };
 

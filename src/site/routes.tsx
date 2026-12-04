@@ -71,6 +71,7 @@ export const router = createBrowserRouter([
       { path: "/examples", element: <ToDashboard /> },
       { path: "/examples/:page", element: <Examples /> },
       { path: "/encyclopedia", lazy: async () => ({ Component: (await import("./encyclopedia")).EncyclopediaPage }) },
+      { path: "/harness", lazy: async () => ({ Component: (await import("./harness")).HarnessPage }) },
       { path: "/export", element: <ExportPage /> },
       { path: "*", element: <NotFound /> },
     ],
