@@ -139,6 +139,7 @@ section("routes", async ({ page }) => {
     ["/examples/team", "Team"],
     ["/examples/settings", "Settings"],
     ["/encyclopedia", "Encyclopedia"],
+    ["/harness", "Harness"],
     ["/export", "Export"],
   ]) {
     await page.goto(BASE + path);
@@ -290,7 +291,7 @@ section("phone-widths", async ({ errors, open }) => {
 
   const small = await open({ viewport: { width: 360, height: 780 }, isMobile: true, hasTouch: true });
   small.on("pageerror", (e) => errors.push(e.message));
-  for (const path of ["/", "/components", "/components/select", "/ai", "/ai/thinking-orbs", "/backgrounds", "/backgrounds/sand-field", "/examples/dashboard", "/examples/orders", "/encyclopedia", "/export"]) {
+  for (const path of ["/", "/components", "/components/select", "/ai", "/ai/thinking-orbs", "/backgrounds", "/backgrounds/sand-field", "/examples/dashboard", "/examples/orders", "/encyclopedia", "/harness", "/export"]) {
     await small.goto(BASE + path);
     const w = await small.evaluate(() => ({
       scroll: document.scrollingElement.scrollWidth,
@@ -459,7 +460,7 @@ section("nav-tabs", async ({ page }) => {
     const nav = document.querySelector("header nav[aria-label=Sections]");
     return { labels: [...nav.querySelectorAll("a")].map((a) => a.textContent), active: nav.querySelector("[aria-current=page]")?.textContent };
   });
-  check(tabs.labels.join() === "Components,Mobile,AI,Backgrounds,Examples,Encyclopedia,Export" && tabs.active === "Components", `header tabs (${JSON.stringify(tabs)})`);
+  check(tabs.labels.join() === "Components,Mobile,AI,Backgrounds,Examples,Encyclopedia,Harness,Export" && tabs.active === "Components", `header tabs (${JSON.stringify(tabs)})`);
 });
 
 section("encyclopedia", async ({ page }) => {
@@ -482,6 +483,16 @@ section("encyclopedia", async ({ page }) => {
   await page.getByRole("searchbox", { name: "Search rules" }).fill("zzqx-no-such-rule");
   await sleep(300);
   check((await enc()).rows === 0 && (await page.getByText("No rules match").isVisible()), "encyclopedia search with no match shows the empty state");
+});
+
+section("harness", async ({ page }) => {
+  await page.goto(BASE + "/harness");
+  const lists = await page.evaluate(() =>
+    [...document.querySelectorAll("[data-harness] [data-harness-group]")].map((g) => [g.getAttribute("data-harness-group"), g.querySelectorAll("li").length]),
+  );
+  const bullets = lists.reduce((n, [, c]) => n + c, 0);
+  check(lists.length >= 6 && lists.every(([, c]) => c > 0) && bullets >= 50, `harness renders every group with bullets (${JSON.stringify(lists)})`);
+  check(lists.at(-1)?.[0] === "suggested", `harness ends with the suggested group (${lists.at(-1)?.[0]})`);
 });
 
 section("components-index", async ({ page }) => {

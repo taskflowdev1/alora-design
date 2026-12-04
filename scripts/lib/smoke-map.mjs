@@ -4,6 +4,7 @@ const COLLECTIONS = "src/site/collections.tsx";
 const EXAMPLES = "src/site/examples/index.tsx";
 const ENCYCLOPEDIA = "src/site/encyclopedia.tsx";
 const EXPORT = "src/site/export.tsx";
+const HARNESS = "src/site/harness.tsx";
 const MOBILE_APP = "src/site/mobile-app-page.tsx";
 const MOBILE_SCREENS = "src/site/mobile-screens-page.tsx";
 const MOBILE_PAGE = "src/site/mobile-page.tsx";
@@ -20,6 +21,7 @@ export const SECTIONS = {
   "press-scale": { entries: [EXAMPLES, GALLERY] },
   "nav-tabs": { entries: [GALLERY] },
   encyclopedia: { entries: [ENCYCLOPEDIA] },
+  harness: { entries: [HARNESS] },
   "components-index": { entries: [GALLERY, COLLECTIONS] },
   "footer-tablet": { entries: [LANDING, GALLERY, COLLECTIONS, EXPORT, EXAMPLES] },
   "examples-nav": { entries: [EXAMPLES] },
@@ -49,6 +51,7 @@ export const routeEntry = (path) => {
   if (/^\/(ai|backgrounds)(\/|$)/.test(path)) return COLLECTIONS;
   if (/^\/examples(\/|$)/.test(path)) return EXAMPLES;
   if (path === "/encyclopedia") return ENCYCLOPEDIA;
+  if (path === "/harness") return HARNESS;
   if (path === "/export") return EXPORT;
   return null;
 };

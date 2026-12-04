@@ -429,7 +429,7 @@ deliberate oddities and landmines, for people and coding agents: [AGENTS.md](AGE
 | `src/components/ai/`, `src/components/backgrounds/` | the AI and Backgrounds collections |
 | `src/lib/` | `config.ts` (settings → tokens), `color.ts`, `registry.ts` (every item), `kit.ts` (exports), `encyclopedia.ts` (UI rules), `ad.ts` (`cn()`, formatters, dates) and `ad-hooks.ts` (shared hooks), which ship with every component |
 | `src/styles/` | `theme.css` (Tailwind mapping), `base.css` (corner shape, scrollbar, keyframes); both ship in the theme |
-| `src/site/` | the gallery site: landing, Components, AI, Backgrounds, examples, encyclopedia, export |
+| `src/site/` | the gallery site: landing, Components, AI, Backgrounds, examples, encyclopedia, harness guidelines, export |
 | `api/` | Vercel functions behind `/r/*.json`, `/api/kit`, `/tokens.*`, `/ui-checklist.md` |
 | `scripts/` | verify, unit checks, smoke test, docs generator, grey check, screenshots and before/after review sheets |
 | `docs/components.md` | generated props reference |

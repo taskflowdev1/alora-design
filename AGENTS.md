@@ -30,6 +30,7 @@ Update this map in the same PR when you add, move or remove a top-level area, en
 | UI rules | `src/lib/encyclopedia.ts` (page: `src/site/encyclopedia.tsx`), then `node scripts/gen-docs.mjs` | `npm run docs:check` |
 | Gallery, landing | `src/site/gallery.tsx`, `src/site/showcase/`, `src/site/mark.tsx`, `src/site/demos*.tsx`, `src/site/landing.tsx`, `src/site/moments/` | `npm run typecheck`, `./scripts/shots` |
 | Examples | `src/site/examples/` (one file per page), demo data in `src/site/data.ts` | `npm run typecheck` |
+| AI assistant guidelines | `src/site/harness.tsx` (`/harness`, the bullets live in the file) | `npm run typecheck` |
 | Site shell | `src/site/layout.tsx` (header, footer, Customize flap), `src/site/app-frame.tsx` (rounded app window), `src/site/routes.tsx`, `src/site/export.tsx` | `npm run typecheck` |
 | Endpoints | `api/kit.ts`, `api/checklist.ts`, `api/r.ts`, `api/tokens.ts`, `vercel.json` | `./scripts/check-endpoints [url]` |
 | Tooling | `scripts/` (`verify`, `changed.mjs`, `lib/smoke-map.mjs`, `unit.mjs`, `smoke.mjs`, `gen-docs.mjs`, `greys.mjs`, `shots`, `review`, `env.sh`) | `npm run lint` |
@@ -101,7 +102,7 @@ Full file-by-file layout: [docs/agent-notes/layout.md](docs/agent-notes/layout.m
 - Phone: a floating button for the create action on list screens, a pinned action bar on forms and details.
   `PhoneFrame` (390 × 844) is the containing block for fixed bars and the portal target for sheets.
 - Routes: `/components` (desktop; `/gallery` redirects), `/mobile` (its own tab: PWA scenes, then the app's screens; plus
-  `/mobile/<name>`, `/mobile/screens`, `/mobile/app/<screen>`), `/ai`, `/backgrounds`, `/examples/*`, `/encyclopedia`, `/export`. The
+  `/mobile/<name>`, `/mobile/screens`, `/mobile/app/<screen>`), `/ai`, `/backgrounds`, `/examples/*`, `/encyclopedia`, `/harness`, `/export`. The
   sticky header is one box on every page; below lg its tabs scroll sideways in a second row. Ctrl/Cmd+K opens the palette.
 - Page top: one title, then at most `PageSearch`, one `FilterButton` (all filters, with a count), `MoreMenu` (⋯) and one
   primary action, on one row (`layout.page-top`). On a phone: logo, profile, bottom nav; metrics in one snap row.
