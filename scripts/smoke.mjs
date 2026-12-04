@@ -492,7 +492,6 @@ section("harness", async ({ page }) => {
   );
   const bullets = lists.reduce((n, [, c]) => n + c, 0);
   check(lists.length >= 6 && lists.every(([, c]) => c > 0) && bullets >= 50, `harness renders every group with bullets (${JSON.stringify(lists)})`);
-  check(lists.at(-1)?.[0] === "suggested", `harness ends with the suggested group (${lists.at(-1)?.[0]})`);
 });
 
 section("components-index", async ({ page }) => {

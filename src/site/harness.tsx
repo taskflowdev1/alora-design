@@ -24,6 +24,8 @@ const GROUPS: Group[] = [
       "No “let me check” narration before the answer",
       "Streams the answer, and doesn’t yank the scroll when you scroll up",
       "Renders markdown: bold, lists, tables, links",
+      "Charts in answers when a trend reads better as a picture",
+      "Copy button on every answer",
       "Record names are deep links: they open the exact item in the app, on the right tab and filters",
       "Sources sit under the answer, collapsed",
       "Files show as cards you can preview and download",
@@ -44,7 +46,7 @@ const GROUPS: Group[] = [
       "Several chats can run at once",
       "Can steer and stop any run",
       "Web search for public facts, the app’s own records first",
-      "Runs calculations before answering, never adds up in its head",
+      "Has its own sandbox to run scripts and calculations before answering, never adds up in its head",
       "Reads, creates, edits and attaches PDF, Word, Excel and CSV",
       "Edits make a copy, the original file is never touched",
       "Changes to data are saved only after a person presses Confirm",
@@ -101,27 +103,6 @@ const GROUPS: Group[] = [
   },
 ];
 
-const SUGGESTED: Group = {
-  id: "suggested",
-  title: "Suggested, not built yet",
-  bullets: [
-    "Regenerate an answer",
-    "Edit a sent question and resend it",
-    "Copy button on every answer",
-    "Thumbs up or down on answers, and every thumbs down becomes a benchmark case",
-    "Charts in answers when a trend reads better as a picture",
-    "Follow-up suggestions under an answer",
-    "Fall back to a second model when the main one is busy or down",
-    "Spending cap in money per person and per organisation, with an alert before it’s hit",
-    "Benchmark runs by itself on every prompt, tool or model change",
-    "Export a whole chat",
-    "Keyboard shortcut to open the assistant",
-    "Voice input that fills the composer for review",
-    "Old chats deleted after a set time",
-    "Scheduled questions, like a summary every Monday morning",
-  ],
-};
-
 function Section({ group }: { group: Group }) {
   return (
     <section aria-labelledby={`harness-${group.id}`} data-harness-group={group.id} className="grid min-w-0 grid-cols-1 gap-3">
@@ -149,9 +130,6 @@ export function HarnessPage() {
         {GROUPS.map((g) => (
           <Section key={g.id} group={g} />
         ))}
-      </div>
-      <div className="pt-6">
-        <Section group={SUGGESTED} />
       </div>
     </main>
   );
