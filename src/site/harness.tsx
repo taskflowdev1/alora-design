@@ -24,7 +24,7 @@ const GROUPS: Group[] = [
       "No “let me check” narration before the answer",
       "Streams the answer, and doesn’t yank the scroll when you scroll up",
       "Renders markdown: bold, lists, tables, links",
-      "Record names link straight to the item in the app",
+      "Record names are deep links: they open the exact item in the app, on the right tab and filters",
       "Sources sit under the answer, collapsed",
       "Files show as cards you can preview and download",
       "Drag, drop or paste files anywhere on the chat",
@@ -38,7 +38,8 @@ const GROUPS: Group[] = [
     title: "Harness",
     bullets: [
       "General harness, no hardcoded workflows",
-      "Small model (Haiku) by default, a bigger one (Sonnet) only where the benchmark says so",
+      "Auto model routing: a small model (Haiku) by default, hard questions (multi-step, files, heavy maths) routed to a bigger one (Sonnet) by itself",
+      "The benchmark decides the routing rules, and every routing change re-runs it",
       "Runs on the server, keeps going when the tab is closed",
       "Several chats can run at once",
       "Can steer and stop any run",
@@ -83,7 +84,6 @@ const GROUPS: Group[] = [
     id: "cost",
     title: "Usage and cost",
     bullets: [
-      "AI usage page in the client’s app",
       "Prompt caching: the same system prompt and tools for everyone",
       "Every model call logged with tokens, cost and time",
       "Daily question cap per person",
