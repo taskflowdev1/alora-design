@@ -18,7 +18,7 @@ export function Menubar({ menus, className }: { menus: MenubarMenu[]; className?
   const row = React.useRef<HTMLDivElement>(null);
   const focusAt = (i: number) => row.current?.querySelectorAll<HTMLElement>("[data-menubar-trigger]")[(i + menus.length) % menus.length]?.focus();
   return (
-    <div ref={row} role="menubar" className={cn("inline-flex h-control items-center gap-0.5 rounded-control bg-fill p-nest", className)}>
+    <div ref={row} role="menubar" className={cn("ad-bridge-x inline-flex h-control items-center gap-0.5 rounded-control bg-fill p-nest [--ad-bridge:calc(var(--spacing)*0.5)]", className)}>
       {menus.map((m, i) => (
         <Menu
           key={i}

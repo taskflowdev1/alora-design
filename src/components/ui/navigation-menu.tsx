@@ -41,7 +41,7 @@ const trigger = cn(
 export function NavigationMenu({ items, className }: { items: NavigationMenuItemDef[]; className?: string }) {
   return (
     <N.Root className={cn("relative z-20", className)} delayDuration={80}>
-      <N.List className="relative flex items-center gap-1">
+      <N.List className="ad-bridge-x relative flex items-center gap-1 [--ad-bridge:calc(var(--spacing)*1)]">
         <SlidingPill selector="[data-active]" className="rounded-control bg-fill-strong" />
         {items.map((it, i) => (
           <N.Item key={i}>
