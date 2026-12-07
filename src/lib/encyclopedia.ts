@@ -728,13 +728,13 @@ export const RULES: Rule[] = [
   {
     id: "ix.no-dead-zones",
     category: "interaction",
-    level: "should",
+    level: "must",
     title: "No dead zones",
-    rule: "If part of a control looks clickable, all of it is. Lists, menus, nav links and tabs have no dead gaps between items, including the space CSS `gap` leaves: that space belongs to the list, so hover blinks off as the pointer crosses it and a click there does nothing.",
+    rule: "In sets of items the pointer sweeps across (dropdowns, menus, menubars, select and combobox lists, the command palette, sidebar and nav links, tabs, toggle and segmented tracks), there is no dead gap between neighbouring items, including the space CSS `gap` leaves: that space belongs to the list, so hover blinks off as the pointer crosses it and a click there does nothing. And if part of a control looks clickable, all of it is.",
     why: "Clicks that land in a gap feel broken, and a hover that flickers between neighbours looks broken.",
     how: "Rows use padding, not margins. A label wraps its checkbox so both share one hit area. Where items sit in a `gap`, every item but the first gets a transparent `::before` that fills the gap before it, in rows and in columns. The theme item ships this (in `base.css`): `ad-bridge` on a vertical list, `ad-bridge-x` on a row, `ad-bridge-grid` on a grid, with `--ad-bridge` set to the gap when it isn’t 1 px. Items wrapped in `li` get it on their link or button.",
-    check: "Playwright: in every list, menu, nav and tab row, `document.elementFromPoint` at the midpoint of the gap between two adjacent items returns one of them.",
-    exempt: "Space between groups (a menu group, a sidebar section) and between separate actions (Cancel and Save), which is meant to separate them.",
+    check: "Playwright: in each of those sets, `document.elementFromPoint` across the gap between two adjacent items returns one of them.",
+    exempt: "Everything outside those sets: space between groups (a menu group, a sidebar section), between separate actions (Cancel and Save), between cards, chips, reactions and other standalone controls, which is meant to separate them.",
     sources: ["rauno", "vercel", "haz"],
   },
   {
