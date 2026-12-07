@@ -32,6 +32,41 @@
     position: absolute;
     inset: min(0px, calc((100% - 24px) / 2));
   }
+  :where(.ad-bridge) > :where(:not([aria-hidden]) ~ *),
+  :where(.ad-bridge) > :where(:not([aria-hidden]) ~ li) > :where(a, button),
+  :where(.ad-bridge-x) > :where(:not([aria-hidden]) ~ *),
+  :where(.ad-bridge-x) > :where(:not([aria-hidden]) ~ li) > :where(a, button),
+  :where(.ad-bridge-grid) > :where(:not([aria-hidden], li)),
+  :where(.ad-bridge-grid) > :where(li) > :where(a, button) {
+    position: relative;
+  }
+  :where(.ad-bridge) > :where(:not([aria-hidden]) ~ *)::before,
+  :where(.ad-bridge) > :where(:not([aria-hidden]) ~ li) > :where(a, button)::before,
+  :where(.ad-bridge-x) > :where(:not([aria-hidden]) ~ *)::before,
+  :where(.ad-bridge-x) > :where(:not([aria-hidden]) ~ li) > :where(a, button)::before,
+  :where(.ad-bridge-grid) > :where(:not([aria-hidden], li))::before,
+  :where(.ad-bridge-grid) > :where(li) > :where(a, button)::before,
+  :where(.ad-bridge-grid) > :where(:not([aria-hidden], li))::after,
+  :where(.ad-bridge-grid) > :where(li) > :where(a, button)::after {
+    content: "";
+    position: absolute;
+  }
+  :where(.ad-bridge) > :where(:not([aria-hidden]) ~ *)::before,
+  :where(.ad-bridge) > :where(:not([aria-hidden]) ~ li) > :where(a, button)::before,
+  :where(.ad-bridge-grid) > :where(:not([aria-hidden], li))::before,
+  :where(.ad-bridge-grid) > :where(li) > :where(a, button)::before {
+    inset-inline: 0;
+    bottom: 100%;
+    height: var(--ad-bridge, 1px);
+  }
+  :where(.ad-bridge-x) > :where(:not([aria-hidden]) ~ *)::before,
+  :where(.ad-bridge-x) > :where(:not([aria-hidden]) ~ li) > :where(a, button)::before,
+  :where(.ad-bridge-grid) > :where(:not([aria-hidden], li))::after,
+  :where(.ad-bridge-grid) > :where(li) > :where(a, button)::after {
+    inset-block: 0;
+    inset-inline-end: 100%;
+    width: var(--ad-bridge, 1px);
+  }
 }
 .rounded-full, [data-shape="round"] {
   corner-shape: round;

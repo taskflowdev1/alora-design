@@ -140,7 +140,7 @@ export function NotificationBell({ notices, onMarkAllRead, className, listHeight
           </Button>
         ) : null}
       </div>
-      <div className={cn("grid content-start gap-px overflow-auto", listHeight === undefined && "max-h-80")} style={listHeight === undefined ? undefined : { height: listHeight }}>
+      <div className={cn("ad-bridge grid content-start gap-px overflow-auto", listHeight === undefined && "max-h-80")} style={listHeight === undefined ? undefined : { height: listHeight }}>
         {notices.map((n) => {
           const at = sweep ? sweep.ids.indexOf(n.id) : -1;
           const isUnread = !!n.unread && !(at > -1 && at < sweep!.passed);

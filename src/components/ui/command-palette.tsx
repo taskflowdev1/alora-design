@@ -176,7 +176,7 @@ function CommandPanel({
           )
         ) : null}
         {filtered.map((g) => (
-          <div key={g.label} role="group" aria-label={g.label} className="grid gap-px pb-1">
+          <div key={g.label} role="group" aria-label={g.label} className="ad-bridge grid gap-px pb-1">
             <div className="flex h-7 items-center px-2.5 text-small text-ink-muted">{g.label}</div>
             {g.items.map((c) => {
               index++;

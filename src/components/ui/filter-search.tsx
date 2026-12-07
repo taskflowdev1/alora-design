@@ -200,7 +200,7 @@ export function FilterSearch({ fields, tokens, onTokensChange, query, onQueryCha
         </button>
       </div>
       <div className="grid content-start gap-px overflow-y-auto" style={{ height: listHeight }}>
-        <div id={`${id}-list`} role="listbox" aria-label="Suggestions" className={cn("grid gap-px", !rows.length && "hidden")}>
+        <div id={`${id}-list`} role="listbox" aria-label="Suggestions" className={cn("ad-bridge grid gap-px", !rows.length && "hidden")}>
           {rows.map((r, i) => (
             <div
               key={r.kind === "field" ? r.field.key : r.value}

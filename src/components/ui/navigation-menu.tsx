@@ -41,7 +41,7 @@ const trigger = cn(
 export function NavigationMenu({ items, className }: { items: NavigationMenuItemDef[]; className?: string }) {
   return (
     <N.Root className={cn("relative z-20", className)} delayDuration={80}>
-      <N.List className="relative flex items-center gap-1">
+      <N.List className="ad-bridge-x relative flex items-center gap-1 [--ad-bridge:calc(var(--spacing)*1)]">
         <SlidingPill selector="[data-active]" className="rounded-control bg-fill-strong" />
         {items.map((it, i) => (
           <N.Item key={i}>
@@ -52,7 +52,7 @@ export function NavigationMenu({ items, className }: { items: NavigationMenuItem
                   <ChevronDown size={14} aria-hidden className="transition-transform duration-[220ms] ease-ad [[data-state=open]>&]:rotate-180" />
                 </N.Trigger>
                 <N.Content className="p-nest data-[motion^=from-]:animate-[ad-fade-in_200ms_var(--ad-ease)] data-[motion^=to-]:animate-[ad-fade-out_160ms_var(--ad-ease)]">
-                  <ul className={cn("grid gap-px", it.columns === 2 ? "w-[min(480px,calc(100vw-32px))] sm:grid-cols-2" : "w-[min(260px,calc(100vw-32px))]")}>
+                  <ul className={cn("ad-bridge-grid grid gap-px", it.columns === 2 ? "w-[min(480px,calc(100vw-32px))] sm:grid-cols-2" : "w-[min(260px,calc(100vw-32px))]")}>
                     {it.links.map((l, j) => (
                       <li key={j}>
                         <N.Link

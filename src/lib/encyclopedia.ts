@@ -730,11 +730,12 @@ export const RULES: Rule[] = [
     category: "interaction",
     level: "should",
     title: "No dead zones",
-    rule: "If part of a control looks clickable, all of it is. Lists have no dead gaps between items. Use padding, not margins.",
-    why: "Clicks that land in a gap feel broken.",
-    how: "Rows use padding, not margins. A label wraps its checkbox so both share one hit area.",
-    check: "Playwright: click at the midpoint between two adjacent list items. It must hit one of them.",
-    sources: ["rauno", "vercel"],
+    rule: "If part of a control looks clickable, all of it is. Lists, menus, nav links and tabs have no dead gaps between items, including the space CSS `gap` leaves: that space belongs to the list, so hover blinks off as the pointer crosses it and a click there does nothing.",
+    why: "Clicks that land in a gap feel broken, and a hover that flickers between neighbours looks broken.",
+    how: "Rows use padding, not margins. A label wraps its checkbox so both share one hit area. Where items sit in a `gap`, every item but the first gets a transparent `::before` that fills the gap before it, in rows and in columns. The theme item ships this (in `base.css`): `ad-bridge` on a vertical list, `ad-bridge-x` on a row, `ad-bridge-grid` on a grid, with `--ad-bridge` set to the gap when it isn’t 1 px. Items wrapped in `li` get it on their link or button.",
+    check: "Playwright: in every list, menu, nav and tab row, `document.elementFromPoint` at the midpoint of the gap between two adjacent items returns one of them.",
+    exempt: "Space between groups (a menu group, a sidebar section) and between separate actions (Cancel and Save), which is meant to separate them.",
+    sources: ["rauno", "vercel", "haz"],
   },
   {
     id: "ix.label-focuses-input",
@@ -2670,6 +2671,7 @@ export const SOURCES: Source[] = [
   { id: "smashing", name: "Smashing Magazine, Better context menus with safe triangles", url: "https://www.smashingmagazine.com/2023/08/better-context-menus-safe-triangles/", licence: "© Smashing Magazine; paraphrased" },
   { id: "disney", name: "Thomas and Johnston, The Illusion of Life: the 12 principles of animation", url: "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation", licence: "Principle names only; our own readings" },
   { id: "charles", name: "charles.unemployed, short videos on UI craft", url: "https://www.tiktok.com/@charles.unemployed", licence: "Social posts, credited; rewritten in our words" },
+  { id: "haz", name: "Diego Haz, Mind the gap between your nav links", url: "https://x.com/diegohaz/status/2129995311670051095", licence: "Social post, credited; rewritten in our words" },
   { id: "webdev", name: "web.dev, Cumulative Layout Shift", url: "https://web.dev/articles/cls", licence: "CC BY 4.0; paraphrased" },
 ];
 

@@ -17,7 +17,7 @@ export function Sidebar({ className, children }: { className?: string; children:
 
 export function SidebarSection({ label, children, className }: { label?: string; children: React.ReactNode; className?: string }) {
   return (
-    <div className={cn("mt-4 grid gap-px first-of-type:mt-0", className)}>
+    <div className={cn("ad-bridge mt-4 grid gap-px first-of-type:mt-0", className)}>
       {label ? <div className="flex h-7 items-center px-2.5 text-small text-side-muted">{label}</div> : null}
       {children}
     </div>

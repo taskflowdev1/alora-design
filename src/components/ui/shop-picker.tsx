@@ -76,7 +76,7 @@ export function ShopPicker({ shops, value, onValueChange, quick = ["shopee", "ti
               </button>
             ))}
           </div>
-          <div className="grid gap-px">
+          <div className="ad-bridge grid gap-px">
             {shops.map((s) => (
               <label key={s.id} className="flex h-item cursor-pointer select-none items-center gap-2.5 rounded-control px-2.5 text-body hover:bg-fill has-[:focus-visible]:bg-fill">
                 <Checkbox checked={value.includes(s.id)} onCheckedChange={() => toggle(s.id)} />

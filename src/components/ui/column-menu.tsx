@@ -48,7 +48,7 @@ export function ColumnMenu({ columns, visible, onVisibleChange, defaults, trigge
         )
       }
     >
-      <div className="grid gap-px">
+      <div className="ad-bridge grid gap-px">
         {columns.map((c) => (
           <label
             key={c.key}

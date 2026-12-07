@@ -108,7 +108,7 @@ export function OptionList({ id, options, active, setActive, isSelected, onPick,
   }, [active]);
   if (!options.length && empty) return <div className="flex h-item items-center px-2.5 text-body text-ink-muted">{empty}</div>;
   return (
-    <ul ref={ref} id={`${id}-list`} role="listbox" aria-multiselectable={multiple || undefined} className={cn("grid gap-px", className)}>
+    <ul ref={ref} id={`${id}-list`} role="listbox" aria-multiselectable={multiple || undefined} className={cn("ad-bridge grid gap-px", className)}>
       {options.map((o, i) => {
         const selected = isSelected(o.value);
         return (
