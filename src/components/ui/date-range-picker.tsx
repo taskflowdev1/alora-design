@@ -183,7 +183,7 @@ export function DateRangePicker({ value, onValueChange, presets = DEFAULT_PRESET
   };
 
   const presetList = (
-    <div className={cn("relative grid content-start gap-px", inline ? "sm:w-32 max-sm:grid-cols-4" : "sm:w-36")} role="listbox" aria-label="Presets">
+    <div className={cn("ad-bridge-grid relative grid content-start gap-px", inline ? "sm:w-32 max-sm:grid-cols-4" : "sm:w-36")} role="listbox" aria-label="Presets">
       <SlidingPill selector='[aria-selected="true"]' className="rounded-control bg-fill-strong" />
       {presets.map((p) => (
         <button

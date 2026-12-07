@@ -219,7 +219,7 @@ export function Combobox({
             ) : null}
           </span>
         </label>
-        <div ref={listBox} id={`${id}-list`} role="listbox" aria-label={aria["aria-label"]} className="relative grid content-start gap-px overflow-y-auto" style={{ height: listHeight }}>
+        <div ref={listBox} id={`${id}-list`} role="listbox" aria-label={aria["aria-label"]} className="ad-bridge relative grid content-start gap-px overflow-y-auto" style={{ height: listHeight }}>
           {rows.length === 0 ? <div className="flex h-item items-center px-2.5 text-body text-ink-muted">{empty}</div> : null}
           {rows.map((o, i) => {
             const on = o.value === value;

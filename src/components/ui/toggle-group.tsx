@@ -39,7 +39,7 @@ export function ToggleGroup(props: ToggleGroupProps) {
       <HoldLabel>{o.label}</HoldLabel>
     </T.Item>
   );
-  const track = cn("relative inline-flex h-control shrink-0 items-stretch gap-nest rounded-control bg-track p-nest", className);
+  const track = cn("ad-bridge-x relative inline-flex h-control shrink-0 items-stretch gap-nest rounded-control bg-track p-nest [--ad-bridge:var(--ad-nest)]", className);
   if (props.type === "single") {
     const { value, onValueChange } = props;
     return (

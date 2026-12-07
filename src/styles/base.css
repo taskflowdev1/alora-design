@@ -84,6 +84,29 @@ html {
   --ad-scroll: var(--ad-side-scroll);
   color: var(--ad-ink);
 }
+:where(.ad-bridge, .ad-bridge-x) > :where(* + *),
+:where(.ad-bridge-grid) > :where(*) {
+  position: relative;
+}
+:where(.ad-bridge) > :where(* + *)::before,
+:where(.ad-bridge-x) > :where(* + *)::before,
+:where(.ad-bridge-grid) > :where(*)::before,
+:where(.ad-bridge-grid) > :where(*)::after {
+  content: "";
+  position: absolute;
+}
+:where(.ad-bridge) > :where(* + *)::before,
+:where(.ad-bridge-grid) > :where(*)::before {
+  inset-inline: 0;
+  bottom: 100%;
+  height: var(--ad-bridge, 1px);
+}
+:where(.ad-bridge-x) > :where(* + *)::before,
+:where(.ad-bridge-grid) > :where(*)::after {
+  inset-block: 0;
+  inset-inline-end: 100%;
+  width: var(--ad-bridge, 1px);
+}
 .ad-hold {
   display: inline-grid;
   gap: inherit;

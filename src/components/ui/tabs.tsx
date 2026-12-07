@@ -13,7 +13,7 @@ export function Tabs(props: React.ComponentProps<typeof T.Root>) {
 
 export function TabsList({ className, children, ...props }: React.ComponentProps<typeof T.List>) {
   return (
-    <T.List className={cn("relative inline-flex items-center gap-1", className)} {...props}>
+    <T.List className={cn("ad-bridge-x relative inline-flex items-center gap-1 [--ad-bridge:calc(var(--spacing)*1)]", className)} {...props}>
       <SlidingPill selector='[role="tab"][data-state="active"]' className="rounded-control bg-fill-strong" />
       {children}
     </T.List>

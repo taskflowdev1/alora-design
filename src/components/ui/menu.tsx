@@ -237,7 +237,7 @@ function LevelKeys({ children }: { children: React.ReactNode }) {
     <div
       ref={ref}
       className={cn(
-        "grid gap-px",
+        "ad-bridge grid gap-px",
         "data-[icons]:[&>[role=menuitem]:not([data-icon])]:pl-[calc(1.25rem+16px)] data-[icons]:[&>[data-menu-group]>[role=menuitem]:not([data-icon])]:pl-[calc(1.25rem+16px)]",
       )}
       onKeyDown={(e) => {
@@ -310,7 +310,7 @@ export function MenuLabel({ children }: { children: React.ReactNode }) {
 /** Groups are separated by space, never by a line. */
 export function MenuGroup({ children }: { children: React.ReactNode }) {
   return (
-    <div data-menu-group className="mt-1.5 grid gap-px first:mt-0">
+    <div data-menu-group className="ad-bridge mt-1.5 grid gap-px first:mt-0">
       {children}
     </div>
   );
