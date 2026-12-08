@@ -338,7 +338,7 @@ section("landing-ideas", async ({ page, open }) => {
       scroll: document.scrollingElement.scrollWidth,
       client: document.documentElement.clientWidth,
       clipped: [...document.querySelectorAll("[data-idea] > div:first-child, [data-idea] > div:last-child p, [data-idea] h3, [data-idea] p, [data-idea] button")]
-        .filter((e) => !e.closest(".overflow-x-auto, [aria-roledescription], [inert], .ad-marquee, .ad-fan, [data-scroll-stage]") && e.getBoundingClientRect().width > 0 && e.getBoundingClientRect().right > innerWidth + 0.5)
+        .filter((e) => !e.closest(".overflow-x-auto, [inert], .ad-marquee, .ad-fan, [data-scroll-stage]") && e.getBoundingClientRect().width > 0 && e.getBoundingClientRect().right > innerWidth + 0.5)
         .map((e) => e.closest("[data-idea]").dataset.idea),
       fanCard: Math.round(document.querySelector("[data-idea=J] .ad-fan-card")?.getBoundingClientRect().width ?? 0),
     }));

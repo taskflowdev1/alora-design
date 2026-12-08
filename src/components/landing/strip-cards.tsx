@@ -24,7 +24,7 @@ const CSS = `
 .ad-strip[data-open] { flex: 6 1 0; }
 .ad-strip-label { writing-mode: vertical-rl; rotate: 180deg; transition: opacity 150ms ease-out; }
 .ad-strip[data-open] .ad-strip-label { opacity: 0; }
-.ad-strip:has(.ad-strip-label:focus-visible) { background-color: var(--ad-fill-strong); }
+.ad-strip:has(.ad-strip-label:focus-visible) { background-color: var(--ad-fill-strong); transition-duration: 0ms; }
 .ad-strip-body { opacity: 0; transition: opacity 200ms ease-out; }
 .ad-strip[data-open] .ad-strip-body { opacity: 1; transition-delay: 120ms; }
 @media (max-width: 639px) {

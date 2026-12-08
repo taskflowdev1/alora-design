@@ -39,7 +39,7 @@ const STATEMENT =
 
 export function ScrollHighlightDemo({ unread = 0.25, start = 0.85, end = 0.45, framed }: { unread?: number; start?: number; end?: number; framed?: boolean }) {
   return (
-    <div className={cn("grid", framed ? "px-6 py-[340px]" : "py-[12dvh]")}>
+    <div className={cn("grid", framed ? "px-6 pb-[320px] pt-[480px]" : "py-[12dvh]")}>
       <ScrollHighlight text={STATEMENT} accent={["dinner"]} unread={unread} start={start} end={end} className="max-w-[24ch]" />
     </div>
   );
@@ -171,7 +171,7 @@ export function HoverList() {
   const active = KINDS.find((k) => k.id === on) ?? KINDS[0];
   return (
     <div className="grid items-center gap-6 rounded-sheet bg-surface p-[clamp(16px,4vw,48px)] shadow-card md:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] md:gap-12">
-      <ul className="m-0 grid list-none p-0">
+      <ul data-instant={instant || undefined} className="m-0 grid list-none p-0 [&[data-instant]_button]:transition-none">
         {KINDS.map((k) => (
           <li key={k.id}>
             <button

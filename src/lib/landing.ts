@@ -42,7 +42,7 @@ export const ITEMS: Item[] = [
       wrong: "A generic claim set huge, or an eyebrow, a subtitle and small print crowding around it so the scale stops working.",
     },
     params: [
-      { key: "lines", label: "Lines (split with /)", type: "text", default: "Stock moves. / Your numbers / move with it." },
+      { key: "lines", label: "Lines (this page splits them at /)", type: "text", default: "Stock moves. / Your numbers / move with it." },
       { key: "mutedFrom", label: "Grey from line", type: "range", min: 0, max: 4, default: 1 },
       { key: "stagger", label: "Stagger", type: "range", min: 40, max: 200, default: 85, unit: "ms" },
       { key: "duration", label: "Rise", type: "range", min: 300, max: 1400, step: 50, default: 900, unit: "ms" },
