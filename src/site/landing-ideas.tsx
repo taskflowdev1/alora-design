@@ -3,6 +3,7 @@ import { GiantHeadlineDemo, InlineObjectsHeadline, ProofRising, SceneHeroDemo, W
 import { CardFanDemo, CardRail, CardStackDemo, DealInDemo, DriftingBelt, StripDemo, TiltDemo } from "./landing-ideas/cards";
 import { HorizontalTrackDemo, HoverList, MarqueeDemo, PinnedStoryDemo, RollingCount, ScrollHighlightDemo, TabsSwap } from "./landing-ideas/scroll";
 import { ClosingWordmark, ColourSystems, TypePairings } from "./landing-ideas/systems";
+import { LandingSites } from "./landing-ideas/sites";
 
 const R = {
   wordmark: {
@@ -56,15 +57,14 @@ const R = {
 };
 
 /**
- * /landing: the most borrowable landing-page patterns from the study, rebuilt with our own brand (Gudang), art and
- * tokens. One pattern per screen, lettered for critique; the reusable ones install like /ai and /backgrounds.
+ * /landing: first the best landing pages from the study as a filterable grid, then the most borrowable patterns,
+ * rebuilt with our own brand (Gudang), the Dafoe portraits and our tokens. One pattern per screen, lettered for
+ * critique; the reusable ones install like /ai and /backgrounds.
  */
 export function LandingIdeasPage() {
   return (
     <main className="mx-auto w-full max-w-[1280px] px-4 pb-16 pt-2 [--ideas-top:12px] sm:px-6 md:[--ideas-top:116px] lg:[--ideas-top:76px]">
-      <div className="flex min-h-control items-center">
-        <h1 className="m-0 text-heading font-semibold">Landing</h1>
-      </div>
+      <LandingSites />
       <Chapter id="heroes" title="Heroes">
         <Idea letter="A" title="Product in a scene" item="scene-hero">
           <SceneHeroDemo />

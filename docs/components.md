@@ -5289,8 +5289,9 @@ Sliders on its page:
 | Rise on scroll | `rise` | `72` | 0–160 px |
 | Window top | `horizon` | `0.56` | 0.4–0.72 |
 | Mist | `mist` | `true` | toggle |
+| Photo instead of ridges | `photo` | `true` | toggle |
 
-`SceneHero`: A landing hero where the product sits in a place: a sky, layered ridges in shades of the accent and a valley the app window rises out of, cropped by the bottom edge, with the nearest ridge and its pines in front of it. While the hero scrolls away the ridges drift at different depths and the window climbs. Drawn in SVG, no photo needed. Mist pauses off screen; reduced motion keeps everything still.
+`SceneHero`: A landing hero where the product sits in a place: a sky, layered ridges in shades of the accent and a valley the app window rises out of, cropped by the bottom edge, with the nearest ridge and its pines in front of it. While the hero scrolls away the ridges drift at different depths and the window climbs. Drawn in SVG, or pass `image` to set the window in a photo instead. Mist pauses off screen; reduced motion keeps everything still.
 
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
@@ -5301,6 +5302,8 @@ Sliders on its page:
 | `rise` | `number` | `72` | How far the window climbs while the hero scrolls away, in px. 0 keeps it still. |
 | `horizon` | `number` | `0.56` | Where the window's top edge sits, as a share of the hero's height. |
 | `mist` | `boolean` | `true` | Mist drifts slowly across the valley. |
+| `image` | `string` |  | A photo for the place instead of the drawn ridges: it fills the hero, drifts on scroll and fades to the sky behind the headline. |
+| `imagePosition` | `string` | `"50% 50%"` | Which part of the photo stays in view when it is cropped (CSS object-position). |
 | `height` | `string` | `"clamp(560px, 92dvh, 880px)"` | The hero's height (CSS length). |
 | `as` | `"h1" \| "h2"` | `"h1"` | The headline's element. |
 | `className` | `string` |  |  |

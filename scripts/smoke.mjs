@@ -1,6 +1,7 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import { spawn } from "node:child_process";
 import { createServer } from "node:net";
+import { readFileSync } from "node:fs";
 import { freemem } from "node:os";
 import { chromium } from "playwright-core";
 import { SECTIONS, routeEntry } from "./lib/smoke-map.mjs";
@@ -309,6 +310,26 @@ section("landing-ideas", async ({ page, open }) => {
   await page.goto(BASE + "/landing");
   const letters = await page.$$eval("[data-idea]", (els) => els.map((e) => e.getAttribute("data-idea")).join(""));
   check(letters === "ABCDEFGHIJKLMNOPQRSTUVW", `landing ideas A to W, in order (${letters})`);
+  const sites = JSON.parse(readFileSync(new URL("../src/site/landing-sites.json", import.meta.url), "utf8"));
+  const loaded = (sel) =>
+    page.$$eval(sel, (imgs) => Promise.race([Promise.all(imgs.map((i) => (i.complete ? 0 : new Promise((r) => (i.onload = i.onerror = r))))), new Promise((r) => setTimeout(r, 8000))]).then(() => imgs.map((i) => i.naturalWidth > 0)));
+  const grid = await page.$$eval("[data-sites] > li", (els) => els.map((e) => e.dataset.site));
+  const heroes = await loaded("[data-sites] > li:nth-child(-n+6) img");
+  check(grid.length === 60 && grid[0] === sites[0].domain && grid.join() === sites.slice(0, 60).map((s) => s.domain).join() && heroes.length === 6 && heroes.every(Boolean), `site grid: best 60 first, heroes load (${grid.length}, ${heroes})`);
+  await page.locator("[data-sites] > li").first().getByRole("button").first().click();
+  await page.waitForSelector("[data-site-frames] img");
+  const frames0 = await loaded("[data-site-frames] img");
+  const title0 = await page.textContent("[role=dialog]:has([data-site-frames]) h2");
+  await page.keyboard.press("ArrowRight");
+  await page.waitForFunction((d) => document.querySelector("[role=dialog]:has([data-site-frames]) h2")?.textContent === d, sites[1].domain);
+  check(title0 === sites[0].domain && frames0.length === 2 + sites[0].frames && frames0.every(Boolean), `site dialog: hero, ${sites[0].frames} frames and the phone shot load, arrows step (${frames0})`);
+  await page.keyboard.press("Escape");
+  await page.locator("[data-filter-button]").click();
+  await page.getByRole("group", { name: "Colour" }).getByRole("button", { name: "Dark", exact: true }).click();
+  await sleep(150);
+  const dark = await page.$$eval("[data-sites] > li", (els) => els.length);
+  check(dark === sites.filter((s) => s.colour.includes("dark")).length, `site filter: Dark shows every dark site (${dark})`);
+  await page.keyboard.press("Escape");
   const scrub = async (pg, idea, read) => {
     const top = await pg.$eval(`[data-idea=${idea}]`, (el) => el.getBoundingClientRect().top + scrollY);
     const at = async (y) => {

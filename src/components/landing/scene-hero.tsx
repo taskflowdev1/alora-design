@@ -16,6 +16,10 @@ export interface SceneHeroProps {
   horizon?: number;
   /** Mist drifts slowly across the valley. */
   mist?: boolean;
+  /** A photo for the place instead of the drawn ridges: it fills the hero, drifts on scroll and fades to the sky behind the headline. */
+  image?: string;
+  /** Which part of the photo stays in view when it is cropped (CSS object-position). */
+  imagePosition?: string;
   /** The hero's height (CSS length). */
   height?: string;
   /** The headline's element. */
@@ -135,10 +139,11 @@ function scrollRoot(el: HTMLElement) {
 /**
  * A landing hero where the product sits in a place: a sky, layered ridges in shades of the accent and a valley the
  * app window rises out of, cropped by the bottom edge, with the nearest ridge and its pines in front of it. While the
- * hero scrolls away the ridges drift at different depths and the window climbs. Drawn in SVG, no photo needed.
+ * hero scrolls away the ridges drift at different depths and the window climbs. Drawn in SVG, or pass `image` to set the
+ * window in a photo instead.
  * Mist pauses off screen; reduced motion keeps everything still.
  */
-export function SceneHero({ title, actions, children, time = "day", rise = 72, horizon = 0.56, mist = true, height = "clamp(560px, 92dvh, 880px)", as: Heading = "h1", className }: SceneHeroProps) {
+export function SceneHero({ title, actions, children, time = "day", rise = 72, horizon = 0.56, mist = true, image, imagePosition = "50% 50%", height = "clamp(560px, 92dvh, 880px)", as: Heading = "h1", className }: SceneHeroProps) {
   const ref = React.useRef<HTMLElement>(null);
   React.useEffect(() => {
     const el = ref.current;
@@ -185,17 +190,34 @@ export function SceneHero({ title, actions, children, time = "day", rise = 72, h
       <style href="ad-scene-hero" precedence="default">
         {CSS}
       </style>
-      <svg aria-hidden="true" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax slice" className="ad-scene-layer pointer-events-none absolute inset-0 size-full" style={{ "--ad-scene-depth": 22 } as React.CSSProperties}>
-        <path d={PATHS.far} fill="var(--ad-scene-far)" />
-      </svg>
+      {image ? (
+        <>
+          <img
+            src={image}
+            alt=""
+            aria-hidden="true"
+            decoding="async"
+            draggable={false}
+            className="ad-scene-layer pointer-events-none absolute inset-x-0 -top-[12%] h-[112%] w-full object-cover"
+            style={{ objectPosition: imagePosition, "--ad-scene-depth": 10 } as React.CSSProperties}
+          />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[62%]" style={{ background: "linear-gradient(to bottom, color-mix(in oklab, var(--ad-scene-low) 88%, transparent) 0%, color-mix(in oklab, var(--ad-scene-low) 70%, transparent) 45%, transparent 100%)" }} />
+        </>
+      ) : (
+        <svg aria-hidden="true" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax slice" className="ad-scene-layer pointer-events-none absolute inset-0 size-full" style={{ "--ad-scene-depth": 22 } as React.CSSProperties}>
+          <path d={PATHS.far} fill="var(--ad-scene-far)" />
+        </svg>
+      )}
       {mist && (
         <div aria-hidden="true" className="ad-scene-layer pointer-events-none absolute inset-x-[-10%] top-[52%] h-[22%]" style={{ "--ad-scene-depth": 18 } as React.CSSProperties}>
           <div className="ad-scene-mist size-full opacity-60" style={{ background: "radial-gradient(40% 50% at 30% 50%, var(--ad-scene-mist), transparent 70%), radial-gradient(36% 46% at 74% 56%, var(--ad-scene-mist), transparent 70%)" }} />
         </div>
       )}
-      <svg aria-hidden="true" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax slice" className="ad-scene-layer pointer-events-none absolute inset-0 size-full" style={{ "--ad-scene-depth": 12 } as React.CSSProperties}>
-        <path d={PATHS.mid} fill="var(--ad-scene-mid)" />
-      </svg>
+      {!image && (
+        <svg aria-hidden="true" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax slice" className="ad-scene-layer pointer-events-none absolute inset-0 size-full" style={{ "--ad-scene-depth": 12 } as React.CSSProperties}>
+          <path d={PATHS.mid} fill="var(--ad-scene-mid)" />
+        </svg>
+      )}
       <div className="relative z-10 mx-auto grid max-w-[min(92%,980px)] justify-items-center gap-[clamp(20px,3.4cqw,36px)] pt-[clamp(48px,9cqw,112px)] text-center">
         <Heading className="ad-scene-title m-0 text-[length:clamp(36px,7.2cqw,104px)] font-semibold leading-[0.98] tracking-[-0.045em]" style={{ color: "var(--ad-scene-ink)" }}>
           {title}
@@ -212,10 +234,12 @@ export function SceneHero({ title, actions, children, time = "day", rise = 72, h
           <div data-slow className="ad-scene-mist size-full opacity-40" style={{ background: "radial-gradient(30% 50% at 12% 60%, var(--ad-scene-mist), transparent 70%), radial-gradient(30% 50% at 90% 50%, var(--ad-scene-mist), transparent 70%)" }} />
         </div>
       )}
-      <svg aria-hidden="true" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax slice" className="pointer-events-none absolute inset-0 z-20 size-full">
-        <path d={PATHS.near} fill="var(--ad-scene-near)" />
-        <path d={PATHS.pines} fill="var(--ad-scene-near)" />
-      </svg>
+      {!image && (
+        <svg aria-hidden="true" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax slice" className="pointer-events-none absolute inset-0 z-20 size-full">
+          <path d={PATHS.near} fill="var(--ad-scene-near)" />
+          <path d={PATHS.pines} fill="var(--ad-scene-near)" />
+        </svg>
+      )}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-30 opacity-[0.07] mix-blend-overlay" style={{ backgroundImage: GRAIN }} />
     </section>
   );

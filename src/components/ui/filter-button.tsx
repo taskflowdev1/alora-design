@@ -65,7 +65,7 @@ export function FilterButton({ count = 0, onClear, children, label = "Filter", d
   return (
     <Popover
       align="end"
-      className="w-[340px] max-w-[calc(100vw-16px)]"
+      className="max-h-(--radix-popover-content-available-height) w-[340px] max-w-[calc(100vw-16px)] overflow-y-auto overscroll-contain"
       onOpenAutoFocus={(e) => {
         e.preventDefault();
         (e.currentTarget as HTMLElement | null)?.focus();

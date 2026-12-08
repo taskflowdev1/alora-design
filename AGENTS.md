@@ -25,7 +25,7 @@ Update this map in the same PR when you add, move or remove a top-level area, en
 | A component | `src/components/ui/<name>.tsx`, registry entry in `src/lib/registry.ts` | `npm run unit`, then `npm run docs` |
 | Phone set, Mobile tab | `src/components/mobile/`, `src/site/mobile-*.tsx` (tab: `mobile-page.tsx`, PWA scenes: `mobile-pwa.tsx`), `src/site/phone.tsx` | `npm run unit` |
 | AI, backgrounds | `src/components/ai/`, `src/components/backgrounds/`, `src/site/collections.tsx`, the assistant in `src/site/agent*.tsx` | `npm run typecheck` |
-| Landing ideas (`/landing`) | items in `src/components/landing/` + `src/lib/landing.ts` (each with a `recipe`), the page in `src/site/landing-ideas.tsx` + `src/site/landing-ideas/` | `npm run typecheck`, smoke `landing-ideas` |
+| Landing ideas (`/landing`) | items in `src/components/landing/` + `src/lib/landing.ts` (each with a `recipe`), the page in `src/site/landing-ideas.tsx` + `src/site/landing-ideas/`; its site grid (`sites.tsx`) reads `src/site/landing-sites.json` + `public/sites/`, both made by `uv run --with pillow scripts/landing-sites.py` from the landing-research captures | `npm run typecheck`, smoke `landing-ideas` |
 | Tokens, theme | `src/lib/config.ts`, `src/styles/theme.css`, `src/lib/ad.ts`, kit in `src/lib/kit.ts` | `npm run greys`, `npm run unit` |
 | Shared helpers | `src/lib/ad.ts`, `src/lib/ad-hooks.ts` (ship as the `ad` item) | `npm run unit`, `npm run knip` |
 | UI rules | `src/lib/encyclopedia.ts` (page: `src/site/encyclopedia.tsx`), then `node scripts/gen-docs.mjs` | `npm run docs:check` |

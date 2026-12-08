@@ -4,6 +4,7 @@ import { cn, formatNumber } from "@/lib/ad";
 import { findItem, itemPath } from "@/lib/registry";
 import { Button } from "@/components/ui/button";
 import { SLink } from "../config";
+import { DAFOE_PHOTOS } from "../data";
 
 /** One pattern on /landing: its letter and name, the live piece, then when to use it and how it goes wrong. */
 export function Idea({ letter, title, item, recipe, children }: { letter: string; title: string; item?: string; recipe?: { when: string; wrong: string }; children: React.ReactNode }) {
@@ -60,7 +61,7 @@ export function Chapter({ id, title, children }: { id: string; title: string; ch
 }
 
 /** Gudang, the made-up product every pattern sells: a shelf of three boxes. */
-export function GudangMark({ size = 20, className }: { size?: number; className?: string }) {
+function GudangMark({ size = 20, className }: { size?: number; className?: string }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" width={size} height={size} className={className}>
       <rect x="3" y="13" width="8" height="8" rx="2.4" fill="currentColor" />
@@ -82,11 +83,11 @@ export function Gudang({ className, size = 18 }: { className?: string; size?: nu
 const RAIL = [Home, ShoppingBag, Box, Truck, BarChart2, Settings];
 const BARS = [42, 58, 51, 66, 61, 74, 69, 83, 77, 92, 88, 100];
 export const DASH_ORDERS = [
-  { id: "GD-2291", name: "Gelas kopi tanah liat", shop: "Kemang", status: "Packed", amount: 185000 },
-  { id: "GD-2290", name: "Tote kanvas", shop: "Dago", status: "Paid", amount: 240000 },
-  { id: "GD-2288", name: "Lilin aromaterapi", shop: "Senopati", status: "Shipped", amount: 129000 },
-  { id: "GD-2287", name: "Toples kaca 1L", shop: "Darmo", status: "Paid", amount: 96000 },
-  { id: "GD-2285", name: "Teko keramik", shop: "Kemang", status: "Packed", amount: 310000 },
+  { id: "GD-2291", name: "Goldfish print", pose: 0, shop: "Kemang", status: "Packed", amount: 185000 },
+  { id: "GD-2290", name: "Tightrope print", pose: 4, shop: "Dago", status: "Paid", amount: 240000 },
+  { id: "GD-2288", name: "Red wall print", pose: 2, shop: "Senopati", status: "Shipped", amount: 129000 },
+  { id: "GD-2287", name: "Turtleneck print", pose: 7, shop: "Darmo", status: "Paid", amount: 96000 },
+  { id: "GD-2285", name: "Crouch print", pose: 5, shop: "Kemang", status: "Packed", amount: 310000 },
 ];
 
 /**
@@ -150,7 +151,7 @@ export function MockDashboard({ step = -1, fill = 1, compact, className }: { ste
         <div className={cn("grid gap-1 rounded-card bg-surface p-1.5 shadow-card transition-opacity duration-300", lit(3))}>
           {DASH_ORDERS.slice(0, compact ? 3 : 4).map((o) => (
             <div key={o.id} className="flex h-10 items-center gap-3 rounded-item px-2.5 text-body">
-              <ProductArt kind={o.id} className="size-7 shrink-0 rounded-small" />
+              <Pose n={o.pose} decorative className="size-7 shrink-0 rounded-small" />
               <span className="min-w-0 flex-1 truncate text-ink">{o.name}</span>
               <span className="hidden w-20 truncate text-ink-muted sm:block">{o.shop}</span>
               <span className="hidden w-20 items-center gap-1.5 text-ink sm:flex">
@@ -166,71 +167,33 @@ export function MockDashboard({ step = -1, fill = 1, compact, className }: { ste
   );
 }
 
-const ART = ["mug", "bottle", "jar", "tote", "candle", "teapot"] as const;
-export type ArtKind = (typeof ART)[number];
+/** The eight Dafoe portraits the components page uses, with a short name and line each. */
+export const POSES = [
+  { id: "goldfish", title: "Goldfish", line: "The cover, a goldfish in his mouth." },
+  { id: "ceiling", title: "Upside down", line: "Standing on the ceiling of a room." },
+  { id: "red-wall", title: "Red wall", line: "Face, hand and feet through a red wall." },
+  { id: "chair", title: "Under the chair", line: "Folded upside down beneath a chair." },
+  { id: "tightrope", title: "Tightrope", line: "One leg up on a tightrope." },
+  { id: "crouch", title: "Crouch", line: "Crouched low, grinning." },
+  { id: "arms-out", title: "Arms out", line: "In black, arms out, legs crossed." },
+  { id: "turtleneck", title: "Turtleneck", line: "A stare over a black turtleneck." },
+].map((p, i) => ({ ...p, ...DAFOE_PHOTOS[i] }));
 
-const hash = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
-
-/** A product drawn in shades of the accent on a soft ground: a mug, bottle, jar, tote, candle or teapot. */
-export function ProductArt({ kind, className }: { kind: ArtKind | string; className?: string }) {
-  const k: ArtKind = (ART as readonly string[]).includes(kind) ? (kind as ArtKind) : ART[hash(kind) % ART.length];
-  const gid = React.useId();
+/** One of the portraits, cropped to its box. `decorative` drops the alt when a name sits beside it. */
+export function Pose({ n, decorative, eager, className, style }: { n: number; decorative?: boolean; eager?: boolean; className?: string; style?: React.CSSProperties }) {
+  const p = POSES[((n % POSES.length) + POSES.length) % POSES.length];
   return (
-    <span aria-hidden="true" className={cn("relative block overflow-hidden bg-brand-soft", className)}>
-      <svg viewBox="0 0 100 100" className="absolute inset-0 size-full">
-        <defs>
-          <linearGradient id={`${gid}-b`} x1="0" x2="1">
-            <stop offset="0" stopColor="var(--ad-brand-7)" />
-            <stop offset=".55" stopColor="var(--ad-brand-5)" />
-            <stop offset="1" stopColor="var(--ad-brand-8)" />
-          </linearGradient>
-        </defs>
-        <ellipse cx="50" cy="86" rx="30" ry="5" fill="var(--ad-brand-soft-ink)" opacity=".16" />
-        {k === "mug" && (
-          <g>
-            <path d="M66 42 h6 a10 10 0 0 1 0 20 h-6" fill="none" stroke="var(--ad-brand-7)" strokeWidth="6" />
-            <rect x="28" y="34" width="40" height="52" rx="9" fill={`url(#${gid}-b)`} />
-            <ellipse cx="48" cy="36" rx="20" ry="4" fill="var(--ad-brand-8)" />
-          </g>
-        )}
-        {k === "bottle" && (
-          <g>
-            <rect x="44" y="14" width="12" height="14" rx="3" fill="var(--ad-brand-8)" />
-            <path d="M40 30 q10 -6 20 0 l4 10 v40 a6 6 0 0 1 -6 6 h-16 a6 6 0 0 1 -6 -6 v-40 z" fill={`url(#${gid}-b)`} />
-            <rect x="40" y="52" width="20" height="16" rx="3" fill="var(--ad-brand-2)" opacity=".9" />
-          </g>
-        )}
-        {k === "jar" && (
-          <g>
-            <rect x="34" y="24" width="32" height="10" rx="3" fill="var(--ad-brand-8)" />
-            <rect x="28" y="32" width="44" height="54" rx="12" fill={`url(#${gid}-b)`} opacity=".9" />
-            <rect x="36" y="44" width="6" height="30" rx="3" fill="var(--ad-brand-2)" opacity=".5" />
-          </g>
-        )}
-        {k === "tote" && (
-          <g>
-            <path d="M38 40 v-8 a12 12 0 0 1 24 0 v8" fill="none" stroke="var(--ad-brand-8)" strokeWidth="4" />
-            <path d="M26 40 h48 l-4 46 h-40 z" fill={`url(#${gid}-b)`} />
-          </g>
-        )}
-        {k === "candle" && (
-          <g>
-            <path d="M50 16 q6 8 0 14 q-6 -6 0 -14" fill="var(--ad-brand-4)" />
-            <rect x="48.5" y="28" width="3" height="8" rx="1.5" fill="var(--ad-brand-9)" />
-            <rect x="32" y="36" width="36" height="50" rx="8" fill={`url(#${gid}-b)`} />
-            <ellipse cx="50" cy="38" rx="18" ry="3.5" fill="var(--ad-brand-3)" />
-          </g>
-        )}
-        {k === "teapot" && (
-          <g>
-            <path d="M28 54 q-12 -4 -14 -14" fill="none" stroke="var(--ad-brand-7)" strokeWidth="5" strokeLinecap="round" />
-            <path d="M72 50 a9 9 0 0 1 0 18" fill="none" stroke="var(--ad-brand-7)" strokeWidth="5" />
-            <ellipse cx="50" cy="62" rx="24" ry="24" fill={`url(#${gid}-b)`} />
-            <rect x="44" y="34" width="12" height="6" rx="3" fill="var(--ad-brand-8)" />
-          </g>
-        )}
-      </svg>
-    </span>
+    <img
+      src={p.src}
+      alt={decorative ? "" : p.alt}
+      width={800}
+      height={1000}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+      draggable={false}
+      className={cn("block bg-fill object-cover", className)}
+      style={style}
+    />
   );
 }
 

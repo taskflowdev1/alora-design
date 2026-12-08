@@ -20,11 +20,13 @@ export const ITEMS: Item[] = [
       { key: "rise", label: "Rise on scroll", type: "range", min: 0, max: 160, default: 72, unit: "px" },
       { key: "horizon", label: "Window top", type: "range", min: 0.4, max: 0.72, step: 0.01, default: 0.56 },
       { key: "mist", label: "Mist", type: "toggle", default: true },
+      { key: "photo", label: "Photo instead of ridges", type: "toggle", default: true },
     ],
     usage: `import { SceneHero } from "@/components/ui/scene-hero";
 
 <SceneHero
   title="Close the day before dinner."
+  image="/photos/your-place.webp"
   actions={<><Button variant="primary">Try it</Button><Button>Watch a day</Button></>}
 >
   <YourAppWindow />
