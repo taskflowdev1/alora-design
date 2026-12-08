@@ -317,11 +317,11 @@ section("landing-ideas", async ({ page, open }) => {
   const heroes = await loaded("[data-sites] > li:nth-child(-n+6) img");
   check(grid.length === 60 && grid[0] === sites[0].domain && grid.join() === sites.slice(0, 60).map((s) => s.domain).join() && heroes.length === 6 && heroes.every(Boolean), `site grid: best 60 first, heroes load (${grid.length}, ${heroes})`);
   await page.locator("[data-sites] > li").first().getByRole("button").first().click();
-  await page.waitForSelector("[role=dialog] img");
-  const frames0 = await loaded("[role=dialog] img");
-  const title0 = await page.textContent("[role=dialog] h2");
+  await page.waitForSelector("[data-site-frames] img");
+  const frames0 = await loaded("[data-site-frames] img");
+  const title0 = await page.textContent("[role=dialog]:has([data-site-frames]) h2");
   await page.keyboard.press("ArrowRight");
-  await page.waitForFunction((d) => document.querySelector("[role=dialog] h2")?.textContent === d, sites[1].domain);
+  await page.waitForFunction((d) => document.querySelector("[role=dialog]:has([data-site-frames]) h2")?.textContent === d, sites[1].domain);
   check(title0 === sites[0].domain && frames0.length === 2 + sites[0].frames && frames0.every(Boolean), `site dialog: hero, ${sites[0].frames} frames and the phone shot load, arrows step (${frames0})`);
   await page.keyboard.press("Escape");
   await page.locator("[data-filter-button]").click();

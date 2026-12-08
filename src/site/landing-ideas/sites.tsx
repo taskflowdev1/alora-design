@@ -231,7 +231,7 @@ function SiteDialog({ site: s, onClose, onStep }: { site?: Site; onClose: () => 
         </>
       }
     >
-      <div ref={body} className="-mx-pad min-h-0 overflow-y-auto overscroll-contain px-pad">
+      <div ref={body} data-site-frames className="-mx-pad min-h-0 overflow-y-auto overscroll-contain px-pad">
         <div className="grid items-start gap-4 md:grid-cols-[minmax(0,1fr)_minmax(180px,240px)]">
           <div className="grid gap-3">
             {["hero.webp", ...frames].map((f, i) => (
