@@ -25,6 +25,7 @@ Update this map in the same PR when you add, move or remove a top-level area, en
 | A component | `src/components/ui/<name>.tsx`, registry entry in `src/lib/registry.ts` | `npm run unit`, then `npm run docs` |
 | Phone set, Mobile tab | `src/components/mobile/`, `src/site/mobile-*.tsx` (tab: `mobile-page.tsx`, PWA scenes: `mobile-pwa.tsx`), `src/site/phone.tsx` | `npm run unit` |
 | AI, backgrounds | `src/components/ai/`, `src/components/backgrounds/`, `src/site/collections.tsx`, the assistant in `src/site/agent*.tsx` | `npm run typecheck` |
+| Landing ideas (`/landing`) | items in `src/components/landing/` + `src/lib/landing.ts` (each with a `recipe`), the page in `src/site/landing-ideas.tsx` + `src/site/landing-ideas/` | `npm run typecheck`, smoke `landing-ideas` |
 | Tokens, theme | `src/lib/config.ts`, `src/styles/theme.css`, `src/lib/ad.ts`, kit in `src/lib/kit.ts` | `npm run greys`, `npm run unit` |
 | Shared helpers | `src/lib/ad.ts`, `src/lib/ad-hooks.ts` (ship as the `ad` item) | `npm run unit`, `npm run knip` |
 | UI rules | `src/lib/encyclopedia.ts` (page: `src/site/encyclopedia.tsx`), then `node scripts/gen-docs.mjs` | `npm run docs:check` |
@@ -47,7 +48,8 @@ Full file-by-file layout: [docs/agent-notes/layout.md](docs/agent-notes/layout.m
   `/tokens.css` endpoint is generated from `config.ts`.
 - Mobile components import each other relatively and the kit rewrites `../mobile/` to `./`; shared parts take
   `size="touch"` instead of a copy. `ai/` and `backgrounds/` are ported from an agent assistant and self-contained by
-  design (keyframes in the file); don't extract shared hooks from them.
+  design (keyframes in the file); don't extract shared hooks from them. `landing/` is self-contained the same way (each
+  scroll piece carries its own `scrollRoot`, so it scrubs in the page and in a preview box).
 - `api/` functions import `src/lib/*` and read component sources from disk (`includeFiles` in `vercel.json`). Scripts
   import `src/` TypeScript through `scripts/lib/load-lib.mjs`; `unit.mjs` keeps formatter goldens in `unit-goldens.json`;
   review sheets use a shot list kept with the round's output.
@@ -102,7 +104,7 @@ Full file-by-file layout: [docs/agent-notes/layout.md](docs/agent-notes/layout.m
 - Phone: a floating button for the create action on list screens, a pinned action bar on forms and details.
   `PhoneFrame` (390 × 844) is the containing block for fixed bars and the portal target for sheets.
 - Routes: `/components` (desktop; `/gallery` redirects), `/mobile` (its own tab: PWA scenes, then the app's screens; plus
-  `/mobile/<name>`, `/mobile/screens`, `/mobile/app/<screen>`), `/ai`, `/backgrounds`, `/examples/*`, `/encyclopedia`, `/harness`, `/export`. The
+  `/mobile/<name>`, `/mobile/screens`, `/mobile/app/<screen>`), `/ai`, `/backgrounds`, `/landing` (lettered landing-page patterns; items at `/landing/<name>`), `/examples/*`, `/encyclopedia`, `/harness`, `/export`. The
   sticky header is one box on every page; below lg its tabs scroll sideways in a second row. Ctrl/Cmd+K opens the palette.
 - Page top: one title, then at most `PageSearch`, one `FilterButton` (all filters, with a count), `MoreMenu` (⋯) and one
   primary action, on one row (`layout.page-top`). On a phone: logo, profile, bottom nav; metrics in one snap row.
@@ -111,7 +113,7 @@ Full file-by-file layout: [docs/agent-notes/layout.md](docs/agent-notes/layout.m
 - Gallery per-component overrides go on `<body>` (portalled menus live there); `#root` keeps the global tokens.
 - /components is a bento: every component appears exactly once in a `Mark` (smoke checks it against the registry); a new
   component needs a place in a tile, and a new tile a place in `BANDS` (`showcase/index.tsx`), which is the page's layout
-  and separate from registry groups. `showcase: false` keeps an item off the bento. AI/Backgrounds item = one file + one
+  and separate from registry groups. `showcase: false` keeps an item off the bento. AI/Backgrounds/Landing item = one file + one
   registry entry; keyframes live in the file; each pauses off screen and honours reduced motion.
 - Menu is custom (not Radix DropdownMenu) for a debounced safe triangle (`menu.tsx`). Toasts read `data-toast-avoid`.
 - Scrollbars: nothing sits under one; page widths come from `clientWidth` / `100cqw`, never `innerWidth` / `100vw`.

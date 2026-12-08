@@ -3,7 +3,7 @@ import { useParams, useSearchParams } from "react-router";
 import { Search as SearchIcon } from "react-feather";
 import { cn } from "@/lib/ad";
 import type { Config } from "@/lib/config";
-import { ITEMS, findItem, sectionOf, type Item, type Param, type Section } from "@/lib/registry";
+import { ITEMS, findItem, sectionOf, type Group, type Item, type Param, type Section } from "@/lib/registry";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Input } from "@/components/ui/input";
@@ -16,18 +16,20 @@ import { GalleryLayout, ItemTabs, SpotGroups, TileSpot, installCommand, useBodyT
 import { Composer } from "@/components/ai/composer-glow";
 import { AgentApp, NewChat } from "./agent";
 import { AI_DEMOS } from "./agent-demos";
+import { LANDING_DEMOS } from "./landing-ideas/demos";
 
 type Values = Record<string, number | string | boolean>;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnyComponent = React.ComponentType<any>;
 
-const MODULES = import.meta.glob("../components/{ai,backgrounds}/*.tsx", { eager: true }) as Record<string, Record<string, unknown>>;
+const MODULES = import.meta.glob("../components/{ai,backgrounds,landing}/*.tsx", { eager: true }) as Record<string, Record<string, unknown>>;
 
 /** The component an item's registry entry names (`export`) in its file. */
 const componentOf = (item: Item) => MODULES[`../components/${item.dir}/${item.files[0]}`]?.[item.export ?? ""] as AnyComponent | undefined;
 
 export type CollectionSection = Exclude<Section, "components" | "mobile">;
-const SECTION_TITLE: Record<CollectionSection, string> = { ai: "AI", backgrounds: "Backgrounds" };
+const SECTION_TITLE: Record<CollectionSection, string> = { ai: "AI", backgrounds: "Backgrounds", landing: "Landing" };
+const SECTION_GROUP: Record<CollectionSection, Group> = { ai: "AI", backgrounds: "Backgrounds", landing: "Landing" };
 const itemsOf = (section: Section) => ITEMS.filter((i) => sectionOf(i) === section);
 
 /** Param defaults, overridden by matching URL params (?size=48), so any state has a link. */
@@ -53,6 +55,14 @@ function CollectionPreview({ item, values, tall }: { item: Item; values: Values;
   if (!C) return null;
   const Demo = AI_DEMOS[item.name];
   if (Demo) return <Demo {...values} />;
+  const landing = LANDING_DEMOS[item.name];
+  if (landing && item.stage === "scroll")
+    return (
+      <div data-scroll-stage className="h-[560px] w-full overflow-y-auto overscroll-contain rounded-sheet bg-page px-4 sm:px-6">
+        {landing(values)}
+      </div>
+    );
+  if (landing) return <div className="grid w-full min-w-0">{landing(values)}</div>;
   if (item.stage === "composer")
     return (
       <div className="w-full max-w-[520px] px-2 py-4">
@@ -194,7 +204,7 @@ export function CollectionItem({ section }: { section: CollectionSection }) {
     setOverrides({});
     setValues(it ? paramValues(it, new URLSearchParams(window.location.search)) : {});
   }, [name]);
-  const groups = [section === "ai" ? "AI" : "Backgrounds"] as const;
+  const groups = [SECTION_GROUP[section]];
 
   if (!ok || !item) {
     return (
@@ -212,11 +222,26 @@ export function CollectionItem({ section }: { section: CollectionSection }) {
         <TokenScope
           data-stage
           config={merged}
-          className={cn("flex min-h-[380px] items-center justify-center overflow-hidden rounded-sheet", item.stage === "field" ? "" : "bg-surface p-6 shadow-card sm:p-10")}
+          className={cn(
+            "flex min-h-[380px] items-center justify-center overflow-hidden rounded-sheet",
+            item.stage === "field" || item.stage === "bleed" || item.stage === "scroll" ? "" : "bg-surface p-6 shadow-card sm:p-10",
+          )}
         >
           <CollectionPreview item={item} values={values} tall />
         </TokenScope>
         <Card className="grid content-start gap-4 self-start">
+          {item.recipe && (
+            <div data-recipe className="grid gap-2 text-body leading-[1.5] text-ink-muted">
+              <p className="m-0">
+                <span className="font-medium text-ink">Use it when </span>
+                {item.recipe.when[0].toLowerCase() + item.recipe.when.slice(1)}
+              </p>
+              <p className="m-0">
+                <span className="font-medium text-ink">It goes wrong with </span>
+                {item.recipe.wrong[0].toLowerCase() + item.recipe.wrong.slice(1)}
+              </p>
+            </div>
+          )}
           {(item.params ?? []).map((p) => (
             <ParamControl key={p.key} p={p} value={values[p.key]} onChange={(v) => setValues((o) => ({ ...o, [p.key]: v }))} />
           ))}

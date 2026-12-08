@@ -66,6 +66,8 @@ export const router = createBrowserRouter([
       { path: "/ai/:name", element: <CollectionItem section="ai" /> },
       { path: "/backgrounds", element: <CollectionIndex section="backgrounds" /> },
       { path: "/backgrounds/:name", element: <CollectionItem section="backgrounds" /> },
+      { path: "/landing", lazy: async () => ({ Component: (await import("./landing-ideas")).LandingIdeasPage }) },
+      { path: "/landing/:name", element: <CollectionItem section="landing" /> },
       { path: "/gallery", element: <FromGallery /> },
       { path: "/gallery/:name", element: <FromGallery /> },
       { path: "/examples", element: <ToDashboard /> },

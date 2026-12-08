@@ -5267,3 +5267,331 @@ Sliders on its page:
 | `grain` | `number` | `0.11` | How much of the fade shows as sand grains rather than a plain dim, 0 to 1. |
 | `lightStrength` | `number` | `0.39` | On a light ground the sand darkens instead of lighting up, this much. |
 | `className` | `string` |  | The ground: a background class, default the page colour. The field blends into it. |
+
+## Landing
+
+### Scene hero
+
+<a id="scene-hero"></a>Page: https://design.alorawork.com/landing/scene-hero
+
+```sh
+npx shadcn@latest add "https://design.alorawork.com/r/scene-hero.json"
+```
+
+Files: `src/components/landing/scene-hero.tsx`.
+
+Sliders on its page:
+
+| Control | Prop | Default | Range or values |
+| --- | --- | --- | --- |
+| Headline | `title` | `Close the day before dinner.` | text |
+| Time | `time` | `day` | `day`, `dusk` |
+| Rise on scroll | `rise` | `72` | 0–160 px |
+| Window top | `horizon` | `0.56` | 0.4–0.72 |
+| Mist | `mist` | `true` | toggle |
+
+`SceneHero`: A landing hero where the product sits in a place: a sky, layered ridges in shades of the accent and a valley the app window rises out of, cropped by the bottom edge, with the nearest ridge and its pines in front of it. While the hero scrolls away the ridges drift at different depths and the window climbs. Drawn in SVG, no photo needed. Mist pauses off screen; reduced motion keeps everything still.
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `title` (required) | `ReactNode` |  | The headline, set big in the sky. |
+| `actions` | `ReactNode` |  | Buttons under the headline. |
+| `children` | `ReactNode` |  | The product: a real app window, rising out of the valley and cropped by the bottom edge. |
+| `time` | `"day" \| "dusk"` | `"day"` | Day is a pale sky with dark type; dusk a deep sky with light type. Both are drawn in shades of the accent. |
+| `rise` | `number` | `72` | How far the window climbs while the hero scrolls away, in px. 0 keeps it still. |
+| `horizon` | `number` | `0.56` | Where the window's top edge sits, as a share of the hero's height. |
+| `mist` | `boolean` | `true` | Mist drifts slowly across the valley. |
+| `height` | `string` | `"clamp(560px, 92dvh, 880px)"` | The hero's height (CSS length). |
+| `as` | `"h1" \| "h2"` | `"h1"` | The headline's element. |
+| `className` | `string` |  |  |
+
+### Giant headline
+
+<a id="giant-headline"></a>Page: https://design.alorawork.com/landing/giant-headline
+
+```sh
+npx shadcn@latest add "https://design.alorawork.com/r/giant-headline.json"
+```
+
+Files: `src/components/landing/giant-headline.tsx`.
+
+Sliders on its page:
+
+| Control | Prop | Default | Range or values |
+| --- | --- | --- | --- |
+| Lines (split with /) | `text` | `Stock moves. / Your numbers / move with it.` | text |
+| Grey from line | `mutedFrom` | `1` | 0–4 |
+| Stagger | `stagger` | `85` | 40–200 ms |
+| Rise | `duration` | `900` | 300–1400 ms |
+
+`GiantHeadline`: A statement set huge and tight: each line rises out of its own mask when the headline comes into view, one after another. Give it a sentence with a turn; lines from `mutedFrom` on go grey for a two-tone statement. Plays once; reduced motion fades it in.
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `lines` (required) | `string[]` |  | One string per line. Keep it to two to four short lines. |
+| `mutedFrom` | `number` |  | Lines from this index on are set in the muted ink: the two-tone statement. Leave out for one tone. |
+| `size` | `string` | `"clamp(48px, 11cqw, 200px)"` | Font size (CSS length). Clamp it to the container for a fluid headline. |
+| `stagger` | `number` | `85` | Gap between line starts, in ms. |
+| `duration` | `number` | `900` | One line's rise, in ms. |
+| `align` | `"start" \| "center"` | `"start"` |  |
+| `as` | `"h1" \| "h2" \| "p"` | `"h2"` | The heading element. |
+| `className` | `string` |  |  |
+
+### Marquee
+
+<a id="marquee"></a>Page: https://design.alorawork.com/landing/marquee
+
+```sh
+npx shadcn@latest add "https://design.alorawork.com/r/marquee.json"
+```
+
+Files: `src/components/landing/marquee.tsx`.
+
+Sliders on its page:
+
+| Control | Prop | Default | Range or values |
+| --- | --- | --- | --- |
+| Speed | `speed` | `40` | 10–120 px/s |
+| Gap | `gap` | `48` | 16–96 px |
+| Edge fade | `fade` | `64` | 0–160 px |
+| Reverse | `reverse` | `false` | toggle |
+| Pause on hover | `pauseOnHover` | `true` | toggle |
+
+`Marquee`: A band that slides one row of items sideways forever: logos, chips, a line of words or example cards. Speed is set in px per second, so it reads the same at any length; the edges fade and it pauses off screen. Reduced motion stops it and lets the row scroll by hand.
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `children` (required) | `ReactNode` |  | The items, in order. They repeat as often as the width needs. |
+| `speed` | `number` | `40` | Pixels per second. Logos and chips read at 40–65; a wall of quotes or cards at 15–30. |
+| `reverse` | `boolean` | `false` | Runs right to left by default; true runs it the other way (alternate rows). |
+| `gap` | `number` | `48` | Space between items, in px. |
+| `fade` | `number` | `64` | How far the edges fade, in px. 0 cuts hard. |
+| `pauseOnHover` | `boolean` | `true` | Stops while the pointer is over it. |
+| `aria-label` | `string` |  | Name for assistive tech; the repeats are hidden from it. |
+| `className` | `string` |  |  |
+
+### Card stack
+
+<a id="card-stack"></a>Page: https://design.alorawork.com/landing/card-stack
+
+```sh
+npx shadcn@latest add "https://design.alorawork.com/r/card-stack.json"
+```
+
+Files: `src/components/landing/card-stack.tsx`.
+
+Sliders on its page:
+
+| Control | Prop | Default | Range or values |
+| --- | --- | --- | --- |
+| Covered card | `mode` | `stack` | `stack`, `tumble` |
+| Peek | `step` | `16` | 0–32 px |
+| Shrink | `depth` | `0.05` | 0–0.15 |
+
+`CardStack`: Sticky cards that stack as you scroll: each next card slides up over the last and stops a step lower, so the deck reads as dealt. Covered cards shrink and dim (stack) or tip back and fade (tumble), scrubbed by the scroll, never timed. Pure position: sticky underneath, so it keeps working without script; reduced motion drops the scrub.
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `children` (required) | `ReactNode` |  | The cards, in order. Each is a full card (its own background, radius and height); give them 60–90% of the screen. |
+| `top` | `string` | `"0px"` | Where the first card sticks, below a sticky header (CSS length). |
+| `step` | `number` | `16` | How much lower each next card stops, in px, so the covered ones peek out above. |
+| `mode` | `"stack" \| "tumble"` | `"stack"` | stack: a covered card shrinks and dims a little. tumble: it tips back in 3D, shrinks and fades as the next lands. |
+| `depth` | `number` | `0.05` | stack mode: how much a covered card shrinks (0.05 = to 95%). |
+| `className` | `string` |  |  |
+
+### Deal in
+
+<a id="deal-in"></a>Page: https://design.alorawork.com/landing/deal-in
+
+```sh
+npx shadcn@latest add "https://design.alorawork.com/r/deal-in.json"
+```
+
+Files: `src/components/landing/deal-in.tsx`.
+
+Sliders on its page:
+
+| Control | Prop | Default | Range or values |
+| --- | --- | --- | --- |
+| Stagger | `stagger` | `85` | 40–200 ms |
+| Rise | `rise` | `16` | 0–48 px |
+| Duration | `duration` | `500` | 200–1200 ms |
+| Tip up in 3D | `tip` | `false` | toggle |
+
+`DealIn`: Cards dealt in with a stagger when the group comes into view: each rises a little and fades in, a beat after the one before, on a strong ease-out. `tip` deals them up from lying back instead. Plays once (change `replay` to deal again); reduced motion fades them in together.
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `children` (required) | `ReactNode` |  | The cards. Each child is dealt in its own turn, in reading order. |
+| `stagger` | `number` | `85` | Time between one card and the next, in ms. The whole deal is capped at 600 ms so the last card is never late. |
+| `rise` | `number` | `16` | How far each card rises, in px. |
+| `duration` | `number` | `500` | One card's entrance, in ms. |
+| `tip` | `boolean` | `false` | Cards tip up from lying back (a 3D deal) instead of rising flat. |
+| `replay` | `number` | `0` | Change this to deal again (a replay button outside the piece). |
+| `className` | `string` |  | Layout classes for the wrapper (a grid or a row). |
+
+### Tilt card
+
+<a id="tilt-card"></a>Page: https://design.alorawork.com/landing/tilt-card
+
+```sh
+npx shadcn@latest add "https://design.alorawork.com/r/tilt-card.json"
+```
+
+Files: `src/components/landing/tilt-card.tsx`.
+
+Sliders on its page:
+
+| Control | Prop | Default | Range or values |
+| --- | --- | --- | --- |
+| Effect | `effect` | `tilt` | `tilt`, `lift` |
+| Lift | `lift` | `4` | 0–8 px |
+| Lean | `tilt` | `8` | 0–20 ° |
+| Glare | `glare` | `true` | toggle |
+
+`TiltCard`: A card that answers the pointer: it lifts a few px on hover and shrinks a touch while pressed; with `effect="tilt"` it also leans toward the pointer in 3D with a soft glare, easing back when the pointer leaves. Tilt only for cards that are objects (a membership card, a product, a specimen), never text-heavy ones. Touch gets the press only; reduced motion keeps it flat.
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `effect` | `"lift" \| "tilt"` | `"lift"` | lift: rises a few px on hover (any clickable card). tilt: also leans toward the pointer (cards that are objects). |
+| `lift` | `number` | `4` | Hover rise, in px. |
+| `tilt` | `number` | `8` | tilt: the largest lean, in degrees. |
+| `glare` | `boolean` | `true` | tilt: a soft light that follows the pointer across the face. |
+
+Also takes the native props of the element it renders.
+
+### Card fan
+
+<a id="card-fan"></a>Page: https://design.alorawork.com/landing/card-fan
+
+```sh
+npx shadcn@latest add "https://design.alorawork.com/r/card-fan.json"
+```
+
+Files: `src/components/landing/card-fan.tsx`.
+
+Sliders on its page:
+
+| Control | Prop | Default | Range or values |
+| --- | --- | --- | --- |
+| Spread | `spread` | `10` | 2–16 ° |
+| Arc | `pivot` | `1100` | 400–2000 px |
+
+`CardFan`: A hand of cards fanned on an arc: they spread out of a pile when the fan comes into view, and the card under the pointer (or keyboard focus) rises out of the hand. For a collection of distinct, real things, never blank rectangles. Reduced motion shows the fan already spread.
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `children` (required) | `ReactNode` |  | Three to seven cards, each a real item (a template, a document, a product). Left to right. |
+| `spread` | `number` | `10` | Degrees between neighbouring cards. On a narrow screen the fan closes up a little before it shrinks. |
+| `pivot` | `number` | `1100` | How far below the cards the fan pivots, in px: smaller is a tighter arc. |
+| `cardWidth` | `number` | `220` | One card's size, in px. |
+| `cardHeight` | `number` | `290` |  |
+| `className` | `string` |  |  |
+
+### Strip cards
+
+<a id="strip-cards"></a>Page: https://design.alorawork.com/landing/strip-cards
+
+```sh
+npx shadcn@latest add "https://design.alorawork.com/r/strip-cards.json"
+```
+
+Files: `src/components/landing/strip-cards.tsx`.
+
+Sliders on its page:
+
+| Control | Prop | Default | Range or values |
+| --- | --- | --- | --- |
+| Height | `height` | `380` | 260–520 px |
+
+`StripCards`: A row of tall cards where all but one are folded into slim strips with their title read sideways. Pointing at a strip (or clicking, tapping, or moving focus to it) opens it into the wide card. For four to eight categories that each need one picture. On a phone it becomes a vertical accordion.
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `items` (required) | `StripItem[]` |  |  |
+| `defaultOpen` | `string` |  | The id open at first. |
+| `height` | `number` | `380` | The row's height, in px. |
+| `aria-label` | `string` |  |  |
+| `className` | `string` |  |  |
+
+### Pinned story
+
+<a id="pinned-story"></a>Page: https://design.alorawork.com/landing/pinned-story
+
+```sh
+npx shadcn@latest add "https://design.alorawork.com/r/pinned-story.json"
+```
+
+Files: `src/components/landing/pinned-story.tsx`.
+
+`PinnedStory`: A pinned storytelling section: the screen holds still while you scroll through its beats. One stage (a product window, an object) stays in place and changes once per beat; the beat's line rises in beside it and the ticks show where you are. Scrubbed by scroll position, never timed. Reduced motion swaps the lines without movement.
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `beats` (required) | `StoryBeat[]` |  | Three to six beats, in order. |
+| `stage` (required) | `(active: number, progress: number) => ReactNode` |  | The stage that stays put while the beats change: draw it for the active beat (and its 0–1 progress to scrub with). |
+| `top` | `string` | `"0px"` | Where the pinned screen sticks, below a sticky header (CSS length). |
+| `beatLength` | `string` | `"90dvh"` | Scroll distance per beat (CSS length). About one screen keeps every beat a visible change. |
+| `height` | `string` |  | The pinned screen's height (CSS length). |
+| `label` | `string` | `"Progress"` | Name for the progress ticks. |
+| `className` | `string` |  |  |
+
+### Scroll highlight
+
+<a id="scroll-highlight"></a>Page: https://design.alorawork.com/landing/scroll-highlight
+
+```sh
+npx shadcn@latest add "https://design.alorawork.com/r/scroll-highlight.json"
+```
+
+Files: `src/components/landing/scroll-highlight.tsx`.
+
+Sliders on its page:
+
+| Control | Prop | Default | Range or values |
+| --- | --- | --- | --- |
+| Unread | `unread` | `0.25` | 0.1–0.6 |
+| Starts at | `start` | `0.85` | 0.5–1 |
+| Ends at | `end` | `0.45` | 0.1–0.7 |
+
+`ScrollHighlight`: A statement paragraph that fills in word by word as you scroll through it: faint words turn solid in reading order, scrubbed by the scroll position. For one short, sharp statement after a hero, never body copy. Reduced motion shows it fully read.
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `text` (required) | `string` |  | One statement of 25–60 words. |
+| `accent` | `string[]` | `[]` | Words (as written in the text) that fill in the accent instead of the ink. Keep it to one. |
+| `unread` | `number` | `0.25` | How faint a word is before it is read, 0–1. |
+| `start` | `number` | `0.85` | Where filling starts: the paragraph's top at this share of the screen's height. |
+| `end` | `number` | `0.45` | Where filling ends: the paragraph's bottom at this share of the screen's height. |
+| `as` | `"h2" \| "p"` | `"p"` | The element. |
+| `className` | `string` |  |  |
+
+### Horizontal track
+
+<a id="horizontal-track"></a>Page: https://design.alorawork.com/landing/horizontal-track
+
+```sh
+npx shadcn@latest add "https://design.alorawork.com/r/horizontal-track.json"
+```
+
+Files: `src/components/landing/horizontal-track.tsx`.
+
+Sliders on its page:
+
+| Control | Prop | Default | Range or values |
+| --- | --- | --- | --- |
+| Hold | `hold` | `0.12` | 0–0.3 |
+| Gap | `gap` | `16` | 8–48 px |
+
+`HorizontalTrack`: A pinned section whose panels slide sideways while you scroll down: the screen holds, the row of panels moves left, and a slim bar shows how far along you are. It holds still a moment before and after the slide. On phones and with reduced motion it is a plain row you swipe or scroll, snapping to each panel.
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `children` (required) | `ReactNode` |  | Four to six panels that are naturally sideways: a timeline, a line-up, a walk through a day. |
+| `top` | `string` | `"0px"` | Where the pinned screen sticks, below a sticky header (CSS length). |
+| `height` | `string` |  | The pinned screen's height (CSS length). |
+| `panelWidth` | `string` | `"min(78cqw, 560px)"` | One panel's width (CSS length; cqw is the section's width). Leave part of the next panel showing at the edge. |
+| `gap` | `number` | `16` | Space between panels, in px. |
+| `hold` | `number` | `0.12` | Share of the scroll held still before and after the slide, 0–0.3. |
+| `label` | `string` | `"Track"` | Name for the region and its progress bar. |
+| `className` | `string` |  |  |

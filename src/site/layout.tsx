@@ -1,6 +1,6 @@
 import * as React from "react";
 import { Link, Outlet, ScrollRestoration, useLocation, useNavigate } from "react-router";
-import { BookOpen, Box, Cpu, Download, Grid, Home, Image, Layout, MessageSquare, Moon, RotateCcw, Search as SearchIcon, Sliders, Smartphone, Sun, X } from "react-feather";
+import { BookOpen, Box, Cpu, Download, Grid, Home, Image, Layers, Layout, MessageSquare, Moon, RotateCcw, Search as SearchIcon, Sliders, Smartphone, Sun, X } from "react-feather";
 import { cn, prefersReducedMotion } from "@/lib/ad";
 import { serializeConfig } from "@/lib/config";
 import { Button, buttonClass } from "@/components/ui/button";
@@ -21,6 +21,7 @@ export const TABS = [
   { to: "/mobile", label: "Mobile" },
   { to: "/ai", label: "AI" },
   { to: "/backgrounds", label: "Backgrounds" },
+  { to: "/landing", label: "Landing" },
   { to: "/examples", label: "Examples" },
   { to: "/encyclopedia", label: "Encyclopedia" },
   { to: "/harness", label: "Harness" },
@@ -136,6 +137,7 @@ function HeaderSearch() {
           { id: "components", label: "Components", icon: Grid, onSelect: () => go("/components") },
           { id: "ai", label: "AI", icon: Cpu, onSelect: () => go("/ai") },
           { id: "backgrounds", label: "Backgrounds", icon: Image, onSelect: () => go("/backgrounds") },
+          { id: "landing", label: "Landing", keywords: "hero marquee scroll cards colour type ideas", icon: Layers, onSelect: () => go("/landing") },
           { id: "mobile", label: "Mobile", keywords: "phone touch pwa install", icon: Smartphone, onSelect: () => go("/mobile") },
           { id: "mobile-screens", label: "Mobile screens", keywords: "phone app", icon: Smartphone, onSelect: () => go("/mobile/screens") },
           { id: "examples", label: "Examples", icon: Layout, onSelect: () => go("/examples/dashboard") },
@@ -148,7 +150,7 @@ function HeaderSearch() {
         label: "Examples",
         items: EXAMPLE_PAGES.map(([page, label]) => ({ id: `example-${page}`, label: `Examples › ${label}`, keywords: page, icon: Layout, onSelect: () => go(`/examples/${page}`) })),
       },
-      ...[...GROUPS, ...MOBILE_GROUPS, "AI", "Backgrounds"].map((g) => ({
+      ...[...GROUPS, ...MOBILE_GROUPS, "AI", "Backgrounds", "Landing"].map((g) => ({
         label: (MOBILE_GROUPS as string[]).includes(g) ? `Mobile › ${g}` : g,
         items: ITEMS.filter((i) => i.group === (g as Group)).map((i) => ({ id: i.name, label: i.title, keywords: i.name, icon: Box, onSelect: () => go(itemPath(i)) })),
       })),
@@ -628,6 +630,7 @@ const PAGE_NAMES: Record<string, string> = {
   mobile: "Mobile",
   ai: "AI",
   backgrounds: "Backgrounds",
+  landing: "Landing",
   examples: "Examples",
   encyclopedia: "Encyclopedia",
   harness: "Harness",
