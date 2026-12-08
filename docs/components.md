@@ -5302,7 +5302,7 @@ Sliders on its page:
 | `rise` | `number` | `72` | How far the window climbs while the hero scrolls away, in px. 0 keeps it still. |
 | `horizon` | `number` | `0.56` | Where the window's top edge sits, as a share of the hero's height. |
 | `mist` | `boolean` | `true` | Mist drifts slowly across the valley. |
-| `image` | `string` |  | A photo for the place instead of the drawn ridges: it fills the hero and drifts on scroll. |
+| `image` | `string` |  | A photo for the place instead of the drawn ridges: it fills the hero, drifts on scroll and fades to the sky behind the headline. |
 | `imagePosition` | `string` | `"50% 50%"` | Which part of the photo stays in view when it is cropped (CSS object-position). |
 | `height` | `string` | `"clamp(560px, 92dvh, 880px)"` | The hero's height (CSS length). |
 | `as` | `"h1" \| "h2"` | `"h1"` | The headline's element. |
