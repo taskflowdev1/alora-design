@@ -7,7 +7,7 @@ import { PinnedStory } from "@/components/landing/pinned-story";
 import { ScrollHighlight } from "@/components/landing/scroll-highlight";
 import { HorizontalTrack } from "@/components/landing/horizontal-track";
 import { Marquee } from "@/components/landing/marquee";
-import { DASH_ORDERS, MARKS, MockDashboard, ProductArt, ShopMark } from "./parts";
+import { DASH_ORDERS, MARKS, MockDashboard, Pose, POSES, ShopMark } from "./parts";
 
 const BEATS = [
   { id: "orders", title: "06:00  Orders land", body: "Last night's orders from four shops, already in one list." },
@@ -157,13 +157,7 @@ export function RollingCount() {
   );
 }
 
-const KINDS = [
-  { id: "cafe", title: "Cafés", art: "mug", line: "Beans by the gram, cups by the hour." },
-  { id: "homeware", title: "Homeware", art: "teapot", line: "Breakables tracked from shelf to box." },
-  { id: "pantry", title: "Pantry", art: "jar", line: "Expiry dates before they bite." },
-  { id: "gifts", title: "Gift shops", art: "candle", line: "Bundles that count as one." },
-  { id: "delis", title: "Delis", art: "bottle", line: "Oils and sauces by the bottle." },
-];
+const KINDS = POSES.slice(0, 6).map((p, i) => ({ ...p, n: i }));
 
 export function HoverList() {
   const [on, setOn] = React.useState(KINDS[0].id);
@@ -198,12 +192,13 @@ export function HoverList() {
         ))}
       </ul>
       <div className="grid gap-4">
-        <div data-instant={instant || undefined} className="relative grid aspect-[4/3] overflow-hidden rounded-card [&[data-instant]>*]:transition-none">
+        <div data-instant={instant || undefined} className="relative grid aspect-[4/5] overflow-hidden rounded-card [&[data-instant]>*]:transition-none">
           {KINDS.map((k) => (
-            <ProductArt
+            <Pose
               key={k.id}
-              kind={k.art}
-              className={cn("absolute inset-0 transition-[opacity,scale] duration-300 ease-out motion-reduce:transition-none", k.id === on ? "scale-100 opacity-100" : "scale-[0.98] opacity-0")}
+              n={k.n}
+              decorative={k.id !== on}
+              className={cn("absolute inset-0 size-full transition-[opacity,scale] duration-300 ease-out motion-reduce:transition-none", k.id === on ? "scale-100 opacity-100" : "scale-[0.98] opacity-0")}
             />
           ))}
         </div>
@@ -228,7 +223,7 @@ function CashierPanel() {
       <div className="grid gap-1">
         {cart.map((o) => (
           <div key={o.id} className="flex h-12 items-center gap-3 rounded-item bg-fill px-2.5 text-body">
-            <ProductArt kind={o.id} className="size-8 shrink-0 rounded-small" />
+            <Pose n={o.pose} decorative className="size-8 shrink-0 rounded-small" />
             <span className="min-w-0 flex-1 truncate text-ink">{o.name}</span>
             <span className="tabular-nums text-ink">{formatNumber(o.amount)}</span>
           </div>

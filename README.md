@@ -399,7 +399,7 @@ Generated from the source by `scripts/gen-docs.mjs`; `scripts/verify` fails when
 
 | Component | Install name | Exports | Props (`=default`) |
 | --- | --- | --- | --- |
-| [Scene hero](https://design.alorawork.com/landing/scene-hero) | `scene-hero` | `SceneHero` | `title`, `actions`, `children`, `time="day"`, `rise=72`, `horizon=0.56`, `mist=true`, `height="clamp(560px, 92dvh, 880px)"`, `as="h1"`, `className` |
+| [Scene hero](https://design.alorawork.com/landing/scene-hero) | `scene-hero` | `SceneHero` | `title`, `actions`, `children`, `time="day"`, `rise=72`, `horizon=0.56`, `mist=true`, `image`, `imagePosition="50% 50%"`, `height="clamp(560px, 92dvh, 880px)"`, `as="h1"`, `className` |
 | [Giant headline](https://design.alorawork.com/landing/giant-headline) | `giant-headline` | `GiantHeadline` | `lines`, `mutedFrom`, `size="clamp(48px, 11cqw, 200px)"`, `stagger=85`, `duration=900`, `align="start"`, `as="h2"`, `className` |
 | [Marquee](https://design.alorawork.com/landing/marquee) | `marquee` | `Marquee` | `children`, `speed=40`, `reverse=false`, `gap=48`, `fade=64`, `pauseOnHover=true`, `aria-label`, `className` |
 | [Card stack](https://design.alorawork.com/landing/card-stack) | `card-stack` | `CardStack` | `children`, `top="0px"`, `step=16`, `mode="stack"`, `depth=0.05`, `className` |

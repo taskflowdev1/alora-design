@@ -10,7 +10,7 @@ import { SLink } from "../config";
 import { CardFan } from "@/components/landing/card-fan";
 import { StripCards } from "@/components/landing/strip-cards";
 import { Marquee } from "@/components/landing/marquee";
-import { DaySheet, Gudang, GudangMark, ProductArt } from "./parts";
+import { DaySheet, Gudang, Pose, POSES } from "./parts";
 
 const STEPS = [
   { id: "count", n: "01", title: "Count", line: "Every shelf, every shop, before 07:00.", ground: "bg-brand-2", ink: "text-brand-9", rows: ["Kemang 412 items", "Dago 388 items", "Senopati 297 items"] },
@@ -53,18 +53,18 @@ export function CardStackDemo({ mode = "stack", step = 16, depth = 0.05, top = "
 }
 
 const PRODUCTS = [
-  { id: "mug", name: "Gelas kopi tanah liat", price: 85000, stock: 42 },
-  { id: "teapot", name: "Teko keramik", price: 310000, stock: 6 },
-  { id: "jar", name: "Toples kaca 1L", price: 96000, stock: 120 },
-  { id: "candle", name: "Lilin aromaterapi", price: 129000, stock: 18 },
-  { id: "tote", name: "Tote kanvas", price: 240000, stock: 33 },
-  { id: "bottle", name: "Botol minyak zaitun", price: 175000, stock: 0 },
+  { id: "goldfish", pose: 0, name: "Goldfish print", price: 185000, stock: 42 },
+  { id: "ceiling", pose: 1, name: "Upside down print", price: 310000, stock: 6 },
+  { id: "red-wall", pose: 2, name: "Red wall print", price: 96000, stock: 120 },
+  { id: "chair", pose: 3, name: "Under the chair print", price: 129000, stock: 18 },
+  { id: "tightrope", pose: 4, name: "Tightrope print", price: 240000, stock: 33 },
+  { id: "crouch", pose: 5, name: "Crouch print", price: 175000, stock: 0 },
 ];
 
 function ProductCard({ p }: { p: (typeof PRODUCTS)[number] }) {
   return (
     <div className="grid gap-3 rounded-card bg-surface p-2 shadow-card">
-      <ProductArt kind={p.id} className="aspect-square w-full rounded-item" />
+      <Pose n={p.pose} decorative className="aspect-[4/5] w-full rounded-item" />
       <div className="grid gap-0.5 px-2 pb-2">
         <span className="truncate text-body font-medium text-ink">{p.name}</span>
         <span className="flex items-baseline justify-between gap-2 text-body">
@@ -98,11 +98,12 @@ export function DealInDemo({ stagger = 85, rise = 16, duration = 500, tip = fals
   );
 }
 
+const ON_PHOTO = "text-white"; // grey-ok
+
 function MemberCard() {
   return (
-    <div className="relative grid aspect-[1.586] w-full content-between overflow-hidden rounded-[inherit] p-5 text-brand-1" style={{ background: "linear-gradient(135deg, var(--ad-brand-8), var(--ad-brand-6) 55%, var(--ad-brand-9))" }}>
-      <div aria-hidden="true" className="absolute -right-10 -top-16 size-56 rounded-full bg-brand-5 opacity-40" />
-      <div aria-hidden="true" className="absolute -bottom-20 -left-10 size-56 rounded-full bg-brand-9 opacity-50" />
+    <div className={cn("relative grid aspect-[1.586] w-full content-between overflow-hidden rounded-[inherit] p-5", ON_PHOTO)}>
+      <Pose n={2} decorative className="absolute inset-0 size-full [object-position:50%_18%]" />
       <div className="relative flex items-center justify-between">
         <Gudang size={16} />
         <span className="text-small font-medium opacity-80">Member</span>
@@ -133,7 +134,7 @@ export function TiltDemo({ effect = "tilt", lift = 4, tilt = 8, glare = true, so
         {PRODUCTS.slice(0, 3).map((p) => (
           <TiltCard key={p.id} effect="lift" lift={lift} className="rounded-card bg-page">
             <SLink to="/landing/tilt-card" className="flex items-center gap-4 rounded-card p-2.5 pr-4 outline-none transition-colors duration-[160ms] focus-visible:bg-fill">
-              <ProductArt kind={p.id} className="size-14 shrink-0 rounded-item" />
+              <Pose n={p.pose} decorative className="size-14 shrink-0 rounded-item [object-position:50%_25%]" />
               <span className="min-w-0 flex-1 truncate text-title font-medium text-ink">{p.name}</span>
               <ArrowRight size={16} className="shrink-0 text-ink-muted" />
             </SLink>
@@ -144,34 +145,11 @@ export function TiltDemo({ effect = "tilt", lift = 4, tilt = 8, glare = true, so
   );
 }
 
-const DOCS = [
-  { id: "invoice", title: "Invoice", lines: ["Teko keramik", "Tote kanvas", "Toples kaca"] },
-  { id: "receipt", title: "Receipt", lines: ["Gelas kopi", "Lilin", "Total"] },
-  { id: "label", title: "Shipping label", lines: ["Kemang → Bandung", "2,4 kg", "Fragile"] },
-  { id: "price", title: "Price tag", lines: ["Rp 85.000", "Gelas kopi", "GD-0142"] },
-  { id: "slip", title: "Packing slip", lines: ["6 items", "Order GD-2291", "Gift wrap"] },
-];
-
-function DocCard({ doc, i }: { doc: (typeof DOCS)[number]; i: number }) {
+function PoseCard({ n }: { n: number }) {
   return (
-    <div className="grid h-full content-start gap-3 rounded-card bg-surface p-4 text-left shadow-dialog">
-      <div className="flex items-center justify-between">
-        <GudangMark size={16} className="text-brand" />
-        <span className="text-small tabular-nums text-ink-muted">0{i + 1}</span>
-      </div>
-      <span className="text-title font-semibold text-ink">{doc.title}</span>
-      <div className="grid gap-1">
-        {doc.lines.map((l, n) => (
-          <span key={l} className={cn("rounded-item px-2.5 py-1.5 text-small", n === 0 ? "bg-brand-soft text-brand-soft-ink" : "bg-fill text-ink-muted")}>
-            {l}
-          </span>
-        ))}
-      </div>
-      <div className="mt-2 grid gap-1.5" aria-hidden="true">
-        {[86, 64, 72].map((w) => (
-          <span key={w} className="h-2 rounded-full bg-fill" style={{ width: `${w}%` }} />
-        ))}
-      </div>
+    <div className="grid h-full grid-rows-[minmax(0,1fr)_auto] gap-1.5 rounded-card bg-surface p-1.5 text-left shadow-dialog">
+      <Pose n={n} className="size-full rounded-item" />
+      <span className="truncate px-1.5 pb-0.5 text-body font-medium text-ink">{POSES[n].title}</span>
     </div>
   );
 }
@@ -180,8 +158,8 @@ export function CardFanDemo({ spread = 10, pivot = 1100 }: { spread?: number; pi
   return (
     <div className="grid justify-items-center overflow-hidden rounded-sheet bg-fill px-4 pb-0 pt-8">
       <CardFan spread={spread} pivot={pivot} cardWidth={210} cardHeight={280} className="translate-y-8">
-        {DOCS.map((d, i) => (
-          <DocCard key={d.id} doc={d} i={i} />
+        {[1, 3, 0, 4, 6].map((n) => (
+          <PoseCard key={POSES[n].id} n={n} />
         ))}
       </CardFan>
     </div>
@@ -232,15 +210,6 @@ export function StripDemo({ height = 380 }: { height?: number }) {
   );
 }
 
-const USES = [
-  { id: "cafe", title: "Cafés", line: "Beans by the gram, cups by the hour.", art: "mug" },
-  { id: "homeware", title: "Homeware", line: "Breakables tracked from shelf to box.", art: "teapot" },
-  { id: "pantry", title: "Pantry", line: "Expiry dates before they bite.", art: "jar" },
-  { id: "gifts", title: "Gift shops", line: "Bundles that count as one.", art: "candle" },
-  { id: "fashion", title: "Bags and goods", line: "Colours and sizes, one row each.", art: "tote" },
-  { id: "deli", title: "Delis", line: "Oils and sauces by the bottle.", art: "bottle" },
-];
-
 export function CardRail() {
   const ref = React.useRef<HTMLDivElement>(null);
   const [edge, setEdge] = React.useState({ start: true, end: false });
@@ -279,12 +248,12 @@ export function CardRail() {
         onScroll={sync}
         className="-mr-4 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-2 pr-4 [scrollbar-width:none] sm:-mr-6 sm:pr-6 [&::-webkit-scrollbar]:hidden"
       >
-        {USES.map((u) => (
-          <div key={u.id} className="grid w-[clamp(220px,28vw,320px)] shrink-0 snap-start gap-3 rounded-card bg-surface p-2 shadow-card">
-            <ProductArt kind={u.art} className="aspect-[4/5] w-full rounded-item" />
+        {POSES.map((p, i) => (
+          <div key={p.id} className="grid w-[clamp(220px,28vw,320px)] shrink-0 snap-start gap-3 rounded-card bg-surface p-2 shadow-card">
+            <Pose n={i} decorative className="aspect-[4/5] w-full rounded-item" />
             <div className="grid gap-1 px-2 pb-2">
-              <span className="text-title font-semibold text-ink">{u.title}</span>
-              <span className="text-body text-ink-muted">{u.line}</span>
+              <span className="text-title font-semibold text-ink">{p.title}</span>
+              <span className="text-body text-ink-muted">{p.line}</span>
             </div>
           </div>
         ))}

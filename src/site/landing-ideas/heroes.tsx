@@ -4,9 +4,9 @@ import { cn, prefersReducedMotion } from "@/lib/ad";
 import { Button } from "@/components/ui/button";
 import { SceneHero } from "@/components/landing/scene-hero";
 import { GiantHeadline } from "@/components/landing/giant-headline";
-import { DaySheet, MockDashboard, ProductArt } from "./parts";
+import { DaySheet, MockDashboard, Pose, POSES } from "./parts";
 
-export function SceneHeroDemo({ title = "Close the day before dinner.", time = "day", rise = 72, horizon = 0.56, mist = true, height }: { title?: string; time?: "day" | "dusk"; rise?: number; horizon?: number; mist?: boolean; height?: string }) {
+export function SceneHeroDemo({ title = "Close the day before dinner.", time = "day", rise = 72, horizon = 0.56, mist = true, photo = true, height }: { title?: string; time?: "day" | "dusk"; rise?: number; horizon?: number; mist?: boolean; photo?: boolean; height?: string }) {
   return (
     <SceneHero
       as="h2"
@@ -15,6 +15,8 @@ export function SceneHeroDemo({ title = "Close the day before dinner.", time = "
       rise={rise}
       horizon={horizon}
       mist={mist}
+      image={photo ? POSES[1].src : undefined}
+      imagePosition="50% 24%"
       height={height}
       actions={
         <>
@@ -82,8 +84,8 @@ export function WordmarkBleed() {
         </Button>
       </div>
       <div className="relative self-end">
-        <div className="pointer-events-none absolute bottom-[34%] right-[6%] z-10 w-[min(300px,52%)] rotate-[-4deg] max-sm:bottom-[46%]">
-          <DaySheet stamp="Closed 21:14" />
+        <div className="pointer-events-none absolute bottom-[30%] right-[7%] z-10 w-[min(260px,44%)] rotate-[-4deg] max-sm:bottom-[42%]">
+          <Pose n={0} eager className="aspect-[4/5] w-full rounded-card shadow-dialog" />
         </div>
         <FitWord className="translate-y-[6%] text-brand-2">gudang</FitWord>
       </div>
@@ -138,9 +140,8 @@ export function InlineObjectsHeadline() {
   return (
     <div className="grid justify-items-start gap-8 [container-type:inline-size]">
       <p className="m-0 text-[length:clamp(36px,7.4cqw,104px)] font-semibold leading-[1.1] tracking-[-0.045em] text-ink">
-        Know every
-        <ProductArt kind="jar" className="mx-[0.14em] inline-block h-[0.86em] w-[1.3em] rounded-full align-[-0.1em]" />
-        shelf
+        Know every print
+        <Pose n={7} decorative className="mx-[0.14em] inline-block h-[0.86em] w-[1.3em] rounded-full align-[-0.1em] [object-position:50%_30%]" />
         <br className="max-sm:hidden" /> in
         <CyclingShop />
         by
