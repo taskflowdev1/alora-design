@@ -16,7 +16,7 @@ export interface SceneHeroProps {
   horizon?: number;
   /** Mist drifts slowly across the valley. */
   mist?: boolean;
-  /** A photo for the place instead of the drawn ridges: it fills the hero and drifts on scroll. */
+  /** A photo for the place instead of the drawn ridges: it fills the hero, drifts on scroll and fades to the sky behind the headline. */
   image?: string;
   /** Which part of the photo stays in view when it is cropped (CSS object-position). */
   imagePosition?: string;
@@ -191,15 +191,18 @@ export function SceneHero({ title, actions, children, time = "day", rise = 72, h
         {CSS}
       </style>
       {image ? (
-        <img
-          src={image}
-          alt=""
-          aria-hidden="true"
-          decoding="async"
-          draggable={false}
-          className="ad-scene-layer pointer-events-none absolute inset-x-0 -top-[12%] h-[112%] w-full object-cover"
-          style={{ objectPosition: imagePosition, "--ad-scene-depth": 10 } as React.CSSProperties}
-        />
+        <>
+          <img
+            src={image}
+            alt=""
+            aria-hidden="true"
+            decoding="async"
+            draggable={false}
+            className="ad-scene-layer pointer-events-none absolute inset-x-0 -top-[12%] h-[112%] w-full object-cover"
+            style={{ objectPosition: imagePosition, "--ad-scene-depth": 10 } as React.CSSProperties}
+          />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[62%]" style={{ background: "linear-gradient(to bottom, color-mix(in oklab, var(--ad-scene-low) 88%, transparent) 0%, color-mix(in oklab, var(--ad-scene-low) 70%, transparent) 45%, transparent 100%)" }} />
+        </>
       ) : (
         <svg aria-hidden="true" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax slice" className="ad-scene-layer pointer-events-none absolute inset-0 size-full" style={{ "--ad-scene-depth": 22 } as React.CSSProperties}>
           <path d={PATHS.far} fill="var(--ad-scene-far)" />

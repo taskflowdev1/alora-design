@@ -16,7 +16,7 @@ export function SceneHeroDemo({ title = "Close the day before dinner.", time = "
       horizon={horizon}
       mist={mist}
       image={photo ? POSES[1].src : undefined}
-      imagePosition="50% 24%"
+      imagePosition="50% 14%"
       height={height}
       actions={
         <>
@@ -141,7 +141,7 @@ export function InlineObjectsHeadline() {
     <div className="grid justify-items-start gap-8 [container-type:inline-size]">
       <p className="m-0 text-[length:clamp(36px,7.4cqw,104px)] font-semibold leading-[1.1] tracking-[-0.045em] text-ink">
         Know every print
-        <Pose n={7} decorative className="mx-[0.14em] inline-block h-[0.86em] w-[1.3em] rounded-full align-[-0.1em] [object-position:50%_30%]" />
+        <Pose n={0} decorative className="mx-[0.14em] inline-block h-[0.86em] w-[1.3em] rounded-full align-[-0.1em] [object-position:50%_32%]" />
         <br className="max-sm:hidden" /> in
         <CyclingShop />
         by
