@@ -6,6 +6,7 @@ import { Tooltip } from "@/components/ui/tooltip";
 import { CardStack } from "@/components/landing/card-stack";
 import { DealIn } from "@/components/landing/deal-in";
 import { TiltCard } from "@/components/landing/tilt-card";
+import { SLink } from "../config";
 import { CardFan } from "@/components/landing/card-fan";
 import { StripCards } from "@/components/landing/strip-cards";
 import { Marquee } from "@/components/landing/marquee";
@@ -130,12 +131,12 @@ export function TiltDemo({ effect = "tilt", lift = 4, tilt = 8, glare = true, so
       <div className="grid place-items-center py-4">{member}</div>
       <div className="grid gap-3">
         {PRODUCTS.slice(0, 3).map((p) => (
-          <TiltCard key={p.id} effect="lift" lift={lift} tabIndex={0} role="link" aria-label={p.name} className="cursor-pointer rounded-card bg-page outline-none focus-visible:bg-fill">
-            <div className="flex items-center gap-4 p-2.5 pr-4">
+          <TiltCard key={p.id} effect="lift" lift={lift} className="rounded-card bg-page">
+            <SLink to="/landing/tilt-card" className="flex items-center gap-4 rounded-card p-2.5 pr-4 outline-none transition-colors duration-[160ms] focus-visible:bg-fill">
               <ProductArt kind={p.id} className="size-14 shrink-0 rounded-item" />
               <span className="min-w-0 flex-1 truncate text-title font-medium text-ink">{p.name}</span>
               <ArrowRight size={16} className="shrink-0 text-ink-muted" />
-            </div>
+            </SLink>
           </TiltCard>
         ))}
       </div>
@@ -279,13 +280,13 @@ export function CardRail() {
         className="-mr-4 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-2 pr-4 [scrollbar-width:none] sm:-mr-6 sm:pr-6 [&::-webkit-scrollbar]:hidden"
       >
         {USES.map((u) => (
-          <TiltCard key={u.id} effect="lift" className="grid w-[clamp(220px,28vw,320px)] shrink-0 snap-start gap-3 rounded-card bg-surface p-2 shadow-card">
+          <div key={u.id} className="grid w-[clamp(220px,28vw,320px)] shrink-0 snap-start gap-3 rounded-card bg-surface p-2 shadow-card">
             <ProductArt kind={u.art} className="aspect-[4/5] w-full rounded-item" />
             <div className="grid gap-1 px-2 pb-2">
               <span className="text-title font-semibold text-ink">{u.title}</span>
               <span className="text-body text-ink-muted">{u.line}</span>
             </div>
-          </TiltCard>
+          </div>
         ))}
       </div>
     </div>

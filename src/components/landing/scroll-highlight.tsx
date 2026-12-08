@@ -72,9 +72,11 @@ export function ScrollHighlight({ text, accent = [], unread = 0.25, start = 0.85
       { root, rootMargin: "20% 0px" },
     );
     io.observe(el);
+    window.addEventListener("resize", onScroll);
     return () => {
       io.disconnect();
       target.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
       cancelAnimationFrame(frame);
     };
   }, [words, start, end]);
@@ -82,13 +84,13 @@ export function ScrollHighlight({ text, accent = [], unread = 0.25, start = 0.85
   return (
     <Tag
       ref={ref}
-      aria-label={text}
       className={cn("m-0 text-[length:clamp(26px,3.6vw,48px)] font-semibold leading-[1.18] tracking-[-0.025em] text-ink", className)}
       style={{ "--ad-hl-unread": unread } as React.CSSProperties}
     >
       <style href="ad-scroll-highlight" precedence="default">
         {CSS}
       </style>
+      <span className="sr-only">{text}</span>
       {words.map((w, i) => (
         <React.Fragment key={`${i}-${w}`}>
           <span aria-hidden="true" className={cn("ad-hl-word", marked.has(w.toLowerCase().replace(/[^\p{L}\p{N}-]/gu, "")) && "text-brand")}>

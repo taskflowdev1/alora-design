@@ -25,16 +25,19 @@ function scrollRoot(el: HTMLElement) {
 }
 
 function useMatch(query: string) {
-  const [on, setOn] = React.useState(false);
-  React.useEffect(() => {
-    const m = window.matchMedia?.(query);
-    if (!m) return;
-    const set = () => setOn(m.matches);
-    set();
-    m.addEventListener("change", set);
-    return () => m.removeEventListener("change", set);
-  }, [query]);
-  return on;
+  const subscribe = React.useCallback(
+    (change: () => void) => {
+      const m = window.matchMedia?.(query);
+      m?.addEventListener("change", change);
+      return () => m?.removeEventListener("change", change);
+    },
+    [query],
+  );
+  return React.useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia?.(query).matches ?? false,
+    () => false,
+  );
 }
 
 /**
@@ -117,7 +120,7 @@ export function HorizontalTrack({ children, top = "0px", height, panelWidth = "m
     );
   return (
     <section ref={ref} aria-label={label} className={cn("relative", className)} style={{ height: `calc(${pinHeight} + ${Math.round(travel * (1 + 2 * hold))}px)` }}>
-      <div ref={pinRef} className="sticky grid grid-rows-[minmax(0,1fr)_auto] gap-5 overflow-hidden py-4 [container-type:inline-size]" style={{ top, height: pinHeight }}>
+      <div ref={pinRef} className="sticky grid grid-rows-[minmax(0,1fr)_auto] gap-5 overflow-clip py-4 [container-type:inline-size]" style={{ top, height: pinHeight }}>
         <div className="flex min-h-0 items-center">
           <div ref={trackRef} className="flex h-full max-h-[620px] w-max will-change-transform" style={{ gap }}>
             {panels}

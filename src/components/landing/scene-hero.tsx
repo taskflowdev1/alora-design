@@ -167,9 +167,11 @@ export function SceneHero({ title, actions, children, time = "day", rise = 72, h
       { root },
     );
     io.observe(el);
+    window.addEventListener("resize", onScroll);
     return () => {
       io.disconnect();
       target.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
       cancelAnimationFrame(frame);
     };
   }, []);

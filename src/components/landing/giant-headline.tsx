@@ -52,13 +52,13 @@ export function GiantHeadline({ lines, mutedFrom, size = "clamp(48px, 11cqw, 200
   return (
     <Tag
       ref={ref}
-      aria-label={lines.join(" ")}
       className={cn("ad-giant m-0 font-semibold leading-[0.92] tracking-[-0.05em] text-ink", align === "center" && "text-center", className)}
       style={{ fontSize: size, "--ad-giant-s": `${stagger}ms`, "--ad-giant-d": `${duration}ms` } as React.CSSProperties}
     >
       <style href="ad-giant-headline" precedence="default">
         {CSS}
       </style>
+      <span className="sr-only">{lines.join(" ")}</span>
       {lines.map((line, i) => (
         <span key={`${i}-${line}`} aria-hidden="true" className={cn("ad-giant-line", mutedFrom !== undefined && i >= mutedFrom && "text-ink-muted")}>
           <span style={{ "--i": i } as React.CSSProperties}>{line}</span>

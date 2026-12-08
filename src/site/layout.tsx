@@ -244,10 +244,10 @@ function SiteHeader() {
     >
       <div className="relative mx-auto flex h-16 w-full max-w-[1280px] items-center gap-1 px-4 sm:px-6">
         <SkipLink />
-        <SLink to="/" data-logo className="mr-3 flex rounded-control px-1 py-1 transition-colors duration-[160ms] focus-visible:bg-fill sm:mr-6">
+        <SLink to="/" data-logo className="mr-3 flex rounded-control px-1 py-1 transition-colors duration-[160ms] focus-visible:bg-fill sm:mr-6 lg:mr-4">
           <Wordmark />
         </SLink>
-        <nav aria-label="Sections" className="relative flex items-center gap-1 max-lg:hidden">
+        <nav aria-label="Sections" className="relative flex items-center max-lg:hidden">
           <SlidingPill selector='a[aria-current="page"]' className="rounded-control bg-fill-strong" />
           {TABS.map((t) => (
             <NavItem key={t.to} to={t.to}>

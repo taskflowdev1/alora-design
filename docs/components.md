@@ -5319,7 +5319,7 @@ Sliders on its page:
 
 | Control | Prop | Default | Range or values |
 | --- | --- | --- | --- |
-| Lines (split with /) | `text` | `Stock moves. / Your numbers / move with it.` | text |
+| Lines (split with /) | `lines` | `Stock moves. / Your numbers / move with it.` | text |
 | Grey from line | `mutedFrom` | `1` | 0–4 |
 | Stagger | `stagger` | `85` | 40–200 ms |
 | Rise | `duration` | `900` | 300–1400 ms |

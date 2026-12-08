@@ -46,11 +46,10 @@ export function CardStack({ children, top = "0px", step = 16, mode = "stack", de
       frame = 0;
       const outer = [...el.querySelectorAll<HTMLElement>(":scope > .ad-stack-card")];
       const inner = outer.map((o) => o.firstElementChild as HTMLElement);
-      outer.forEach((card, i) => {
-        const next = outer[i + 1];
-        if (!next) return;
-        const a = card.getBoundingClientRect();
-        const b = next.getBoundingClientRect();
+      const rects = outer.map((o) => o.getBoundingClientRect());
+      rects.forEach((a, i) => {
+        const b = rects[i + 1];
+        if (!b) return;
         const p = Math.min(1, Math.max(0, 1 - (b.top - a.top - step) / Math.max(1, a.height)));
         const s = inner[i].style;
         if (mode === "tumble") {
@@ -75,9 +74,11 @@ export function CardStack({ children, top = "0px", step = 16, mode = "stack", de
       { root },
     );
     io.observe(el);
+    window.addEventListener("resize", onScroll);
     return () => {
       io.disconnect();
       target.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
       cancelAnimationFrame(frame);
     };
   }, [cards.length, depth, mode, step]);

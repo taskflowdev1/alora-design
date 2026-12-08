@@ -8,8 +8,7 @@ type Values = Record<string, any>;
 
 const SCREEN = "560px";
 
-/** Each Landing item on its own page, fed by its sliders. Scroll pieces get a screen of their own to scroll in. */
-export const LANDING_DEMOS: Record<string, (v: Values) => React.ReactNode> = {
+const LANDING_DEMOS: Record<string, (v: Values) => React.ReactNode> = {
   "scene-hero": (v) => <SceneHeroDemo {...v} height="clamp(480px, 70dvh, 640px)" />,
   "giant-headline": (v) => <GiantHeadlineDemo key={JSON.stringify(v)} {...v} />,
   marquee: (v) => <MarqueeDemo {...v} />,
@@ -23,3 +22,7 @@ export const LANDING_DEMOS: Record<string, (v: Values) => React.ReactNode> = {
   "horizontal-track": (v) => <HorizontalTrackDemo {...v} top="0px" height={SCREEN} />,
 };
 
+/** A Landing item on its own page, fed by its sliders. Scroll pieces get a screen of their own to scroll in. */
+export function LandingDemo({ name, values }: { name: string; values: Values }) {
+  return LANDING_DEMOS[name]?.(values) ?? null;
+}

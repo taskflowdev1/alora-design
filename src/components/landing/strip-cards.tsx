@@ -24,6 +24,7 @@ const CSS = `
 .ad-strip[data-open] { flex: 6 1 0; }
 .ad-strip-label { writing-mode: vertical-rl; rotate: 180deg; transition: opacity 150ms ease-out; }
 .ad-strip[data-open] .ad-strip-label { opacity: 0; }
+.ad-strip:has(.ad-strip-label:focus-visible) { background-color: var(--ad-fill-strong); }
 .ad-strip-body { opacity: 0; transition: opacity 200ms ease-out; }
 .ad-strip[data-open] .ad-strip-body { opacity: 1; transition-delay: 120ms; }
 @media (max-width: 639px) {
@@ -66,14 +67,14 @@ export function StripCards({ items, defaultOpen, height = 380, className, ...ari
               onClick={() => setOpen(item.id)}
               onFocus={() => setOpen(item.id)}
               className={cn(
-                "ad-strip-label flex w-full items-center justify-between rounded-[inherit] px-5 py-5 text-left text-title font-semibold text-ink outline-none focus-visible:bg-fill-strong",
+                "ad-strip-label flex w-full items-center justify-between rounded-[inherit] px-5 py-5 text-left text-title font-semibold text-ink outline-none",
                 "sm:absolute sm:inset-0 sm:px-0 sm:py-6",
-                on && "sm:pointer-events-none",
+                on ? "sm:pointer-events-none" : "sm:z-10",
               )}
             >
               {item.title}
             </button>
-            <div className="ad-strip-body min-h-0 overflow-hidden sm:absolute sm:inset-0">
+            <div inert={!on} aria-hidden={!on || undefined} className="ad-strip-body min-h-0 overflow-hidden sm:absolute sm:inset-0">
               <div className="grid h-full content-start gap-4 p-5 sm:min-w-[320px] sm:p-6">
                 <h3 aria-hidden="true" className="m-0 hidden text-heading font-semibold text-ink sm:block">
                   {item.title}

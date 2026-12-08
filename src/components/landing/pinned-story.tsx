@@ -104,15 +104,22 @@ export function PinnedStory({ beats, stage, top = "0px", beatLength = "90dvh", h
               <span key={b.id} className={cn("ad-story-tick h-1 flex-1 rounded-full", i <= state.active ? "bg-ink" : "bg-fill-strong")} />
             ))}
           </div>
-          <div className="grid">
+          <ol className="sr-only">
+            {beats.map((b) => (
+              <li key={b.id}>
+                {b.title}
+                {b.body && `. ${b.body}`}
+              </li>
+            ))}
+          </ol>
+          <div aria-hidden="true" className="grid">
             {beats.map((b, i) => (
               <div
                 key={b.id}
-                aria-hidden={i !== state.active}
                 data-state={i < state.active ? "before" : i > state.active ? "after" : "active"}
                 className="ad-beat col-start-1 row-start-1 grid content-start gap-3"
               >
-                <h3 className="m-0 text-[length:clamp(26px,3.2vw,44px)] font-semibold leading-[1.05] tracking-[-0.03em] text-ink">{b.title}</h3>
+                <p className="m-0 text-[length:clamp(26px,3.2vw,44px)] font-semibold leading-[1.05] tracking-[-0.03em] text-ink">{b.title}</p>
                 {b.body && <p className="m-0 max-w-[40ch] text-[15px] leading-[1.5] text-ink-muted">{b.body}</p>}
               </div>
             ))}

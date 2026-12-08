@@ -6,12 +6,12 @@ import { FitWord } from "./heroes";
 type Palette = { id: string; name: string; bg: string; ink: string; muted: string; accent: string; onAccent: string; card: string; ground?: string };
 
 const PALETTES: Palette[] = [
-  { id: "paper", name: "Ink on warm paper", bg: "#f3eee4", ink: "#1e1a15", muted: "#7a6c5c", accent: "#b4441c", onAccent: "#fff8f0", card: "#fbf8f2" }, // grey-ok
+  { id: "paper", name: "Ink on warm paper", bg: "#f3eee4", ink: "#1e1a15", muted: "#756858", accent: "#b4441c", onAccent: "#fff8f0", card: "#fbf8f2" }, // grey-ok
   { id: "signal", name: "Near-black, one signal", bg: "#0e0e0d", ink: "#f2f1eb", muted: "#8b8a84", accent: "#d4ff3a", onAccent: "#0e0e0d", card: "#1b1b19" }, // grey-ok
-  { id: "concrete", name: "Concrete, one hot accent", bg: "#e8e8e5", ink: "#151515", muted: "#6e6e6a", accent: "#ff4f1f", onAccent: "#ffffff", card: "#f6f6f4" }, // grey-ok
-  { id: "flood", name: "Brand colour flood", bg: "#2447d6", ink: "#ffffff", muted: "#b9c6ff", accent: "#ffd23f", onAccent: "#13235f", card: "#1b37aa" }, // grey-ok
-  { id: "earth", name: "Earth tones", bg: "#e6decd", ink: "#2a281f", muted: "#6f6a58", accent: "#56683a", onAccent: "#f4f1e6", card: "#f2ece0" }, // grey-ok
-  { id: "sky", name: "Light that is a gradient", bg: "#dfe9ff", ink: "#0f2140", muted: "#4f6286", accent: "#0f2140", onAccent: "#ffffff", card: "#ffffff", ground: "linear-gradient(180deg, #8fb6ff 0%, #dfe9ff 55%, #f7e9dc 100%)" }, // grey-ok
+  { id: "concrete", name: "Concrete, one hot accent", bg: "#e8e8e5", ink: "#151515", muted: "#676764", accent: "#ff4f1f", onAccent: "#151515", card: "#f6f6f4" }, // grey-ok
+  { id: "flood", name: "Brand colour flood", bg: "#2447d6", ink: "#ffffff", muted: "#c3ceff", accent: "#ffd23f", onAccent: "#13235f", card: "#1b37aa" }, // grey-ok
+  { id: "earth", name: "Earth tones", bg: "#e6decd", ink: "#2a281f", muted: "#645f4f", accent: "#56683a", onAccent: "#f4f1e6", card: "#f2ece0" }, // grey-ok
+  { id: "sky", name: "Light that is a gradient", bg: "#dfe9ff", ink: "#0f2140", muted: "#2c3d5e", accent: "#0f2140", onAccent: "#ffffff", card: "#ffffff", ground: "linear-gradient(180deg, #8fb6ff 0%, #dfe9ff 55%, #f7e9dc 100%)" }, // grey-ok
 ];
 
 function Swatch({ color, label }: { color: string; label: string }) {
@@ -64,13 +64,17 @@ function AccentWorld() {
           <br />
           <span className="text-brand-4">from one colour.</span>
         </p>
-        <div className="grid grid-cols-9 gap-1.5">
-          {steps.map((n) => (
-            <span key={n} className="grid gap-1.5 text-center text-small tabular-nums text-brand-3">
-              <span className="h-16 rounded-item shadow-card ring-1 ring-inset ring-brand-6" style={{ background: `var(--ad-brand-${n})` }} />
-              {n}
-            </span>
-          ))}
+        <div className="grid gap-1.5">
+          <div className="grid h-16 grid-cols-9 overflow-hidden rounded-item shadow-card">
+            {steps.map((n) => (
+              <span key={n} style={{ background: `var(--ad-brand-${n})` }} />
+            ))}
+          </div>
+          <div className="grid grid-cols-9 text-center text-small tabular-nums text-brand-3">
+            {steps.map((n) => (
+              <span key={n}>{n}</span>
+            ))}
+          </div>
         </div>
       </div>
     </figure>

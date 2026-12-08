@@ -325,7 +325,7 @@ section("landing-ideas", async ({ page, open }) => {
   const story = await scrub(page, "N", () => document.querySelector("[data-idea=N] [role=progressbar]").getAttribute("aria-valuenow"));
   check(story[0] === "1" && Number(story[1]) > 1, `pinned story moves through its beats (${JSON.stringify(story)})`);
   const track = await scrub(page, "P", () => document.querySelector("[data-idea=P] [role=progressbar]")?.getAttribute("aria-valuenow"));
-  check(Number(track[1]) > Number(track[0] ?? 0), `horizontal track travels sideways as the page scrolls (${JSON.stringify(track)})`);
+  check(track.every((v) => v != null) && Number(track[1]) > Number(track[0]), `horizontal track travels sideways as the page scrolls (${JSON.stringify(track)})`);
   await page.locator("[data-idea=J]").scrollIntoViewIfNeeded();
   await sleep(1200);
   const fan = await page.evaluate(() => [...document.querySelectorAll("[data-idea=J] .ad-fan-card")].map((c) => Number(getComputedStyle(c).opacity)));
@@ -337,7 +337,9 @@ section("landing-ideas", async ({ page, open }) => {
     const fit = await phone.evaluate(() => ({
       scroll: document.scrollingElement.scrollWidth,
       client: document.documentElement.clientWidth,
-      clipped: [...document.querySelectorAll("[data-idea] > div:first-child, [data-idea] > div:last-child p")].filter((e) => e.getBoundingClientRect().right > innerWidth + 0.5).map((e) => e.closest("[data-idea]").dataset.idea),
+      clipped: [...document.querySelectorAll("[data-idea] > div:first-child, [data-idea] > div:last-child p, [data-idea] h3, [data-idea] p, [data-idea] button")]
+        .filter((e) => !e.closest(".overflow-x-auto, [aria-roledescription], [inert], .ad-marquee, .ad-fan, [data-scroll-stage]") && e.getBoundingClientRect().width > 0 && e.getBoundingClientRect().right > innerWidth + 0.5)
+        .map((e) => e.closest("[data-idea]").dataset.idea),
       fanCard: Math.round(document.querySelector("[data-idea=J] .ad-fan-card")?.getBoundingClientRect().width ?? 0),
     }));
     check(fit.scroll <= fit.client && fit.clipped.length === 0 && fit.fanCard >= 110, `landing ideas fit at ${w}${reduced ? ", reduced motion" : ""} (${JSON.stringify(fit)})`);
@@ -350,6 +352,7 @@ section("landing-ideas", async ({ page, open }) => {
 
   const item = await open({ viewport: { width: 1440, height: 900 } });
   await item.goto(BASE + "/landing/card-stack");
+  await item.waitForSelector("[data-scroll-stage] .ad-stack-inner", { timeout: 8000 });
   const inBox = await item.evaluate(async () => {
     const box = document.querySelector("[data-scroll-stage]");
     const read = () => document.querySelector("[data-scroll-stage] .ad-stack-inner").style.transform;

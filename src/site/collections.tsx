@@ -16,12 +16,12 @@ import { GalleryLayout, ItemTabs, SpotGroups, TileSpot, installCommand, useBodyT
 import { Composer } from "@/components/ai/composer-glow";
 import { AgentApp, NewChat } from "./agent";
 import { AI_DEMOS } from "./agent-demos";
-import { LANDING_DEMOS } from "./landing-ideas/demos";
 
 type Values = Record<string, number | string | boolean>;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnyComponent = React.ComponentType<any>;
 
+const LandingDemo = React.lazy(() => import("./landing-ideas/demos").then((m) => ({ default: m.LandingDemo })));
 const MODULES = import.meta.glob("../components/{ai,backgrounds,landing}/*.tsx", { eager: true }) as Record<string, Record<string, unknown>>;
 
 /** The component an item's registry entry names (`export`) in its file. */
@@ -55,14 +55,20 @@ function CollectionPreview({ item, values, tall }: { item: Item; values: Values;
   if (!C) return null;
   const Demo = AI_DEMOS[item.name];
   if (Demo) return <Demo {...values} />;
-  const landing = LANDING_DEMOS[item.name];
-  if (landing && item.stage === "scroll")
-    return (
-      <div data-scroll-stage className="h-[560px] w-full overflow-y-auto overscroll-contain rounded-sheet bg-page px-4 sm:px-6">
-        {landing(values)}
-      </div>
+  if (item.group === "Landing") {
+    const landing = (
+      <React.Suspense fallback={null}>
+        <LandingDemo name={item.name} values={values} />
+      </React.Suspense>
     );
-  if (landing) return <div className="grid w-full min-w-0">{landing(values)}</div>;
+    if (item.stage === "scroll")
+      return (
+        <div data-scroll-stage className="h-[560px] w-full overflow-y-auto overscroll-contain rounded-sheet bg-page px-4 sm:px-6">
+          {landing}
+        </div>
+      );
+    return <div className="grid w-full min-w-0">{landing}</div>;
+  }
   if (item.stage === "composer")
     return (
       <div className="w-full max-w-[520px] px-2 py-4">

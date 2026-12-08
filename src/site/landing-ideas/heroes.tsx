@@ -31,7 +31,7 @@ export function SceneHeroDemo({ title = "Close the day before dinner.", time = "
   );
 }
 
-export function GiantHeadlineDemo({ text = "Stock moves. / Your numbers / move with it.", mutedFrom = 1, stagger = 85, duration = 900 }: { text?: string; mutedFrom?: number; stagger?: number; duration?: number }) {
+export function GiantHeadlineDemo({ lines: text = "Stock moves. / Your numbers / move with it.", mutedFrom = 1, stagger = 85, duration = 900 }: { lines?: string; mutedFrom?: number; stagger?: number; duration?: number }) {
   const lines = text
     .split("/")
     .map((l) => l.trim())

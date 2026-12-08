@@ -39,7 +39,7 @@ const STATEMENT =
 
 export function ScrollHighlightDemo({ unread = 0.25, start = 0.85, end = 0.45, framed }: { unread?: number; start?: number; end?: number; framed?: boolean }) {
   return (
-    <div className={cn("grid", framed ? "px-6 py-[70%]" : "py-[12dvh]")}>
+    <div className={cn("grid", framed ? "px-6 py-[340px]" : "py-[12dvh]")}>
       <ScrollHighlight text={STATEMENT} accent={["dinner"]} unread={unread} start={start} end={end} className="max-w-[24ch]" />
     </div>
   );
@@ -167,6 +167,7 @@ const KINDS = [
 
 export function HoverList() {
   const [on, setOn] = React.useState(KINDS[0].id);
+  const [instant, setInstant] = React.useState(false);
   const active = KINDS.find((k) => k.id === on) ?? KINDS[0];
   return (
     <div className="grid items-center gap-6 rounded-sheet bg-surface p-[clamp(16px,4vw,48px)] shadow-card md:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] md:gap-12">
@@ -176,11 +177,18 @@ export function HoverList() {
             <button
               type="button"
               aria-pressed={k.id === on}
-              onPointerEnter={(e) => e.pointerType === "mouse" && setOn(k.id)}
-              onFocus={() => setOn(k.id)}
+              onPointerEnter={(e) => {
+                if (e.pointerType !== "mouse") return;
+                setInstant(false);
+                setOn(k.id);
+              }}
+              onFocus={() => {
+                setInstant(true);
+                setOn(k.id);
+              }}
               onClick={() => setOn(k.id)}
               className={cn(
-                "-mx-3 w-[calc(100%+24px)] rounded-card px-3 py-1 text-left text-[length:clamp(32px,5vw,64px)] font-semibold leading-[1.05] tracking-[-0.045em] outline-none transition-colors duration-200 ease-out focus-visible:bg-fill",
+                "-mx-3 w-[calc(100%+24px)] rounded-card px-3 py-1 text-left text-[length:clamp(32px,5vw,64px)] font-semibold leading-[1.05] tracking-[-0.045em] outline-none transition-[color] duration-200 ease-out focus-visible:bg-fill",
                 k.id === on ? "text-ink" : "text-ink-muted hover:text-ink",
               )}
             >
@@ -190,7 +198,7 @@ export function HoverList() {
         ))}
       </ul>
       <div className="grid gap-4">
-        <div className="relative grid aspect-[4/3] overflow-hidden rounded-card">
+        <div data-instant={instant || undefined} className="relative grid aspect-[4/3] overflow-hidden rounded-card [&[data-instant]>*]:transition-none">
           {KINDS.map((k) => (
             <ProductArt
               key={k.id}

@@ -67,7 +67,7 @@ export interface Item {
   recipe?: { when: string; wrong: string };
   /** false: kept off the landing and the Components overview (no tile shows it in real use); its page and install stay. */
   showcase?: false;
-  /** AI only: the usage snippet, for pieces whose props are data rather than sliders. */
+  /** AI and Landing only: the usage snippet, for pieces whose props are data rather than sliders. */
   usage?: string;
 }
 

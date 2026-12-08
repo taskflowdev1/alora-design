@@ -63,7 +63,6 @@ export function CardFan({ children, spread = 10, pivot = 1100, cardWidth = 220, 
     },
     [mid, pivot, cardWidth, cardHeight],
   );
-  const height = cardHeight + 40;
   const [fit, setFit] = React.useState({ spread, scale: 1 });
   const boxRef = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => {
@@ -80,6 +79,8 @@ export function CardFan({ children, spread = 10, pivot = 1100, cardWidth = 220, 
     return () => ro.disconnect();
   }, [spread, span]);
   const width = span(fit.spread);
+  const outer = (Math.abs(mid) * fit.spread * Math.PI) / 180;
+  const height = Math.ceil(Math.max(cardHeight, pivot + (cardHeight - pivot) * Math.cos(outer) + (Math.sin(outer) * cardWidth) / 2)) + 40;
   const scale = fit.scale;
   return (
     <div ref={boxRef} className={cn("relative w-full min-w-0", className)} style={{ height: height * scale }}>
