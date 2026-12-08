@@ -394,6 +394,22 @@ Generated from the source by `scripts/gen-docs.mjs`; `scripts/verify` fails when
 | Component | Install name | Exports | Props (`=default`) |
 | --- | --- | --- | --- |
 | [Sand field](https://design.alorawork.com/backgrounds/sand-field) | `sand-field` | `SandField` | `brightness=0.21`, `size=89`, `trail=0.2`, `hold=1`, `refill=1.5`, `grain=0.11`, `lightStrength=0.39`, `className` |
+
+### Landing
+
+| Component | Install name | Exports | Props (`=default`) |
+| --- | --- | --- | --- |
+| [Scene hero](https://design.alorawork.com/landing/scene-hero) | `scene-hero` | `SceneHero` | `title`, `actions`, `children`, `time="day"`, `rise=72`, `horizon=0.56`, `mist=true`, `height="clamp(560px, 92dvh, 880px)"`, `as="h1"`, `className` |
+| [Giant headline](https://design.alorawork.com/landing/giant-headline) | `giant-headline` | `GiantHeadline` | `lines`, `mutedFrom`, `size="clamp(48px, 11cqw, 200px)"`, `stagger=85`, `duration=900`, `align="start"`, `as="h2"`, `className` |
+| [Marquee](https://design.alorawork.com/landing/marquee) | `marquee` | `Marquee` | `children`, `speed=40`, `reverse=false`, `gap=48`, `fade=64`, `pauseOnHover=true`, `aria-label`, `className` |
+| [Card stack](https://design.alorawork.com/landing/card-stack) | `card-stack` | `CardStack` | `children`, `top="0px"`, `step=16`, `mode="stack"`, `depth=0.05`, `className` |
+| [Deal in](https://design.alorawork.com/landing/deal-in) | `deal-in` | `DealIn` | `children`, `stagger=85`, `rise=16`, `duration=500`, `tip=false`, `replay=0`, `className` |
+| [Tilt card](https://design.alorawork.com/landing/tilt-card) | `tilt-card` | `TiltCard` | `effect="lift"`, `lift=4`, `tilt=8`, `glare=true` |
+| [Card fan](https://design.alorawork.com/landing/card-fan) | `card-fan` | `CardFan` | `children`, `spread=10`, `pivot=1100`, `cardWidth=220`, `cardHeight=290`, `className` |
+| [Strip cards](https://design.alorawork.com/landing/strip-cards) | `strip-cards` | `StripCards` | `items`, `defaultOpen`, `height=380`, `aria-label`, `className` |
+| [Pinned story](https://design.alorawork.com/landing/pinned-story) | `pinned-story` | `PinnedStory` | `beats`, `stage`, `top="0px"`, `beatLength="90dvh"`, `height`, `label="Progress"`, `className` |
+| [Scroll highlight](https://design.alorawork.com/landing/scroll-highlight) | `scroll-highlight` | `ScrollHighlight` | `text`, `accent=[]`, `unread=0.25`, `start=0.85`, `end=0.45`, `as="p"`, `className` |
+| [Horizontal track](https://design.alorawork.com/landing/horizontal-track) | `horizontal-track` | `HorizontalTrack` | `children`, `top="0px"`, `height`, `panelWidth="min(78cqw, 560px)"`, `gap=16`, `hold=0.12`, `label="Track"`, `className` |
 <!-- components:end -->
 
 ## Adding an AI loader or a background

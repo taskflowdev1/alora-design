@@ -5,7 +5,7 @@ export interface Assets {
   themeCss: string;
   baseCss: string;
   /**
-   * source key -> source: src/components/ui/* by file name, ai/*, backgrounds/* and mobile/* with their folder,
+   * source key -> source: src/components/ui/* by file name, ai/*, backgrounds/*, landing/* and mobile/* with their folder,
    * src/lib/ad.ts as "ad.ts" and src/lib/ad-hooks.ts as "ad-hooks.ts".
    */
   sources: Record<string, string>;

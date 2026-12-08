@@ -1,6 +1,7 @@
 const LANDING = "src/site/landing.tsx";
 const GALLERY = "src/site/gallery.tsx";
 const COLLECTIONS = "src/site/collections.tsx";
+const LANDING_IDEAS = "src/site/landing-ideas.tsx";
 const EXAMPLES = "src/site/examples/index.tsx";
 const ENCYCLOPEDIA = "src/site/encyclopedia.tsx";
 const EXPORT = "src/site/export.tsx";
@@ -16,6 +17,7 @@ export const SECTIONS = {
   flap: { entries: [LANDING] },
   landing: { entries: [LANDING] },
   "ai-composer": { entries: [COLLECTIONS] },
+  "landing-ideas": { entries: [LANDING_IDEAS, COLLECTIONS] },
   "phone-customize": { entries: [LANDING] },
   "inline-edit": { entries: [EXAMPLES] },
   "press-scale": { entries: [EXAMPLES, GALLERY] },
@@ -48,7 +50,8 @@ export const routeEntry = (path) => {
   if (path === "/mobile/screens") return MOBILE_SCREENS;
   if (/^\/mobile\/app(\/|$)/.test(path)) return MOBILE_APP;
   if (/^\/(components|gallery|mobile)(\/|$)/.test(path)) return GALLERY;
-  if (/^\/(ai|backgrounds)(\/|$)/.test(path)) return COLLECTIONS;
+  if (path === "/landing") return LANDING_IDEAS;
+  if (/^\/(ai|backgrounds|landing)(\/|$)/.test(path)) return COLLECTIONS;
   if (/^\/examples(\/|$)/.test(path)) return EXAMPLES;
   if (path === "/encyclopedia") return ENCYCLOPEDIA;
   if (path === "/harness") return HARNESS;

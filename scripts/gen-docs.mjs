@@ -103,6 +103,7 @@ const sections = [
   { title: "Mobile", items: ITEMS.filter((i) => MOBILE_GROUPS.includes(i.group)) },
   { title: "AI", items: ITEMS.filter((i) => i.group === "AI") },
   { title: "Backgrounds", items: ITEMS.filter((i) => i.group === "Backgrounds") },
+  { title: "Landing", items: ITEMS.filter((i) => i.group === "Landing") },
 ];
 
 const sharedWith = (i) => (parts[i.name]?.length ? undefined : ITEMS.find((o) => o !== i && parts[o.name]?.length && files(o).some((f) => files(i).includes(f))));

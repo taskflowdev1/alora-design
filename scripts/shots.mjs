@@ -138,6 +138,7 @@ async function run() {
 
   const pages = [
     ["L1", "landing", "/", true, true],
+    ["L2", "landing-ideas", "/landing", false, true],
     ["G0", "components-index", "/components", false, false],
     ["E1", "dashboard", "/examples/dashboard", false, true],
     ["E2", "orders", "/examples/orders", false, false],

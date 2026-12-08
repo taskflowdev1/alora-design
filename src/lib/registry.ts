@@ -8,6 +8,7 @@ import { ITEMS as SHOWPIECES_G } from "./showpieces/g.js";
 import { ITEMS as SHOWPIECES_H } from "./showpieces/h.js";
 import { ITEMS as SHOWPIECES_I } from "./showpieces/i.js";
 import { ITEMS as SHOWPIECES_J } from "./showpieces/j.js";
+import { ITEMS as LANDING } from "./landing.js";
 
 export type Group =
   | "Actions"
@@ -22,11 +23,12 @@ export type Group =
   | "Niche"
   | "AI"
   | "Backgrounds"
+  | "Landing"
   | MobileGroup;
 /** The Mobile half of the library (src/components/mobile and touch sizes of shared parts). */
 export type MobileGroup = "Installed app" | "Bars" | "Lists" | "Sheets" | "Touch inputs" | "Data" | "Feedback" | "Flows";
 /** The site section an item lives in. Each has its own header tab. */
-export type Section = "components" | "mobile" | "ai" | "backgrounds";
+export type Section = "components" | "mobile" | "ai" | "backgrounds" | "landing";
 
 /** A control on a collection item's page; its value is passed to the component as the prop `key`. */
 export type Param =
@@ -41,7 +43,7 @@ export interface Item {
   group: Group;
   /** Files under src/components/<dir> (default "ui"). Empty for foundation pages. */
   files: string[];
-  dir?: "ui" | "ai" | "backgrounds" | "mobile";
+  dir?: "ui" | "ai" | "backgrounds" | "mobile" | "landing";
   /** For a renamed item: the current name. Its install is a re-export of that item, and its page redirects there. */
   alias?: string;
   deps?: string[];
@@ -49,18 +51,23 @@ export interface Item {
   registryDeps?: string[];
   /** Items installed alongside that the files don't import: the parts a usage example puts next to this one. */
   companions?: string[];
-  /** AI and Backgrounds only: the component the file exports, and the controls its page shows. */
+  /** AI, Backgrounds and Landing only: the component the file exports, and the controls its page shows. */
   export?: string;
   params?: Param[];
-  /** AI and Backgrounds only: the small heading it sits under on its section page ("Loaders", "Composer"…). */
+  /** AI, Backgrounds and Landing only: the small heading it sits under on its section page ("Loaders", "Composer"…). */
   kind?: string;
-  /** AI and Backgrounds only: props for its live spot on the section page, over the param defaults. */
+  /** AI, Backgrounds and Landing only: props for its live spot on the section page, over the param defaults. */
   preview?: Record<string, number | string | boolean>;
-  /** AI and Backgrounds only: how the site shows it ("inline" alone, "composer" around a message box, "field" behind a new-chat screen). */
-  stage?: "inline" | "composer" | "field";
+  /**
+   * Collections only: how the site shows it ("inline" alone, "composer" around a message box, "field" behind a new-chat
+   * screen, "bleed" edge to edge with no padding, "scroll" inside its own scrolling screen).
+   */
+  stage?: "inline" | "composer" | "field" | "bleed" | "scroll";
+  /** Landing only: when to reach for it, and how it goes wrong. */
+  recipe?: { when: string; wrong: string };
   /** false: kept off the landing and the Components overview (no tile shows it in real use); its page and install stay. */
   showcase?: false;
-  /** AI only: the usage snippet, for pieces whose props are data rather than sliders. */
+  /** AI and Landing only: the usage snippet, for pieces whose props are data rather than sliders. */
   usage?: string;
 }
 
@@ -467,6 +474,7 @@ import { Composer, ComposerGlow } from "@/components/ui/composer-glow";
   ...SHOWPIECES_H,
   ...SHOWPIECES_I,
   ...SHOWPIECES_J,
+  ...LANDING,
 ];
 
 export const GROUPS: Group[] = ["Foundations", "Actions", "Inputs", "Display", "Charts", "Navigation", "Overlays", "Layout", "Chat", "Niche"];
@@ -478,10 +486,11 @@ const SECTIONS: { id: Section; title: string; path: string; groups: Group[] }[] 
   { id: "mobile", title: "Mobile", path: "/mobile", groups: MOBILE_GROUPS },
   { id: "ai", title: "AI", path: "/ai", groups: ["AI"] },
   { id: "backgrounds", title: "Backgrounds", path: "/backgrounds", groups: ["Backgrounds"] },
+  { id: "landing", title: "Landing", path: "/landing", groups: ["Landing"] },
 ];
 
 export const sectionOf = (i: Item): Section =>
-  i.group === "AI" ? "ai" : i.group === "Backgrounds" ? "backgrounds" : (MOBILE_GROUPS as Group[]).includes(i.group) ? "mobile" : "components";
+  i.group === "AI" ? "ai" : i.group === "Backgrounds" ? "backgrounds" : i.group === "Landing" ? "landing" : (MOBILE_GROUPS as Group[]).includes(i.group) ? "mobile" : "components";
 /** The item's page on the site, e.g. /components/button, /ai/thinking-orbs. */
 export const itemPath = (i: Item) => `${SECTIONS.find((s) => s.id === sectionOf(i))!.path}/${i.name}`;
 /** Source key for a file: "button.tsx" for ui, "ai/thinking-orbs.tsx" for the collections. */
@@ -493,5 +502,5 @@ export const SITE = "https://design.alorawork.com";
 export const REGISTRY_ITEMS = ITEMS.filter((i) => i.files.length);
 
 export const findItem = (name: string) => ITEMS.find((i) => i.name === name);
-/** Items in the Components section (desktop: everything but Mobile, AI and Backgrounds). */
+/** Items in the Components section (desktop: everything but Mobile, AI, Backgrounds and Landing). */
 export const COMPONENT_ITEMS = ITEMS.filter((i) => sectionOf(i) === "components");

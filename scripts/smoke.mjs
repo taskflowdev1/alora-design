@@ -131,6 +131,8 @@ section("routes", async ({ page }) => {
     ["/ai/composer-glow", "Composer glow"],
     ["/backgrounds", "Where should we start?"],
     ["/backgrounds/sand-field", "Sand field"],
+    ["/landing", "Echo the promise, wordmark last"],
+    ["/landing/pinned-story", "Pinned story"],
     ["/examples/dashboard", "Dashboard"],
     ["/examples/orders", "Orders"],
     ["/examples/products", "Products"],
@@ -291,7 +293,7 @@ section("phone-widths", async ({ errors, open }) => {
 
   const small = await open({ viewport: { width: 360, height: 780 }, isMobile: true, hasTouch: true });
   small.on("pageerror", (e) => errors.push(e.message));
-  for (const path of ["/", "/components", "/components/select", "/ai", "/ai/thinking-orbs", "/backgrounds", "/backgrounds/sand-field", "/examples/dashboard", "/examples/orders", "/encyclopedia", "/harness", "/export"]) {
+  for (const path of ["/", "/components", "/components/select", "/ai", "/ai/thinking-orbs", "/backgrounds", "/backgrounds/sand-field", "/landing", "/landing/card-fan", "/examples/dashboard", "/examples/orders", "/encyclopedia", "/harness", "/export"]) {
     await small.goto(BASE + path);
     const w = await small.evaluate(() => ({
       scroll: document.scrollingElement.scrollWidth,
@@ -301,6 +303,66 @@ section("phone-widths", async ({ errors, open }) => {
     check(w.scroll <= w.client && w.logo <= 32, `360 ${path}: no horizontal scroll, logo on one line (${JSON.stringify(w)})`);
   }
   await small.close();
+});
+
+section("landing-ideas", async ({ page, open }) => {
+  await page.goto(BASE + "/landing");
+  const letters = await page.$$eval("[data-idea]", (els) => els.map((e) => e.getAttribute("data-idea")).join(""));
+  check(letters === "ABCDEFGHIJKLMNOPQRSTUVW", `landing ideas A to W, in order (${letters})`);
+  const scrub = async (pg, idea, read) => {
+    const top = await pg.$eval(`[data-idea=${idea}]`, (el) => el.getBoundingClientRect().top + scrollY);
+    const at = async (y) => {
+      await pg.evaluate((y) => window.scrollTo(0, y), y);
+      await sleep(120);
+      await frames(pg);
+      return pg.evaluate(read);
+    };
+    const h = await pg.$eval(`[data-idea=${idea}]`, (el) => el.getBoundingClientRect().height);
+    return [await at(top), await at(top + h * 0.5)];
+  };
+  const stack = await scrub(page, "F", () => document.querySelector("[data-idea=F] .ad-stack-inner").style.transform);
+  check(stack[0] !== stack[1] && /scale\(0\.9/.test(stack[1]), `card stack scrubs with the page scroll (${JSON.stringify(stack)})`);
+  const story = await scrub(page, "N", () => document.querySelector("[data-idea=N] [role=progressbar]").getAttribute("aria-valuenow"));
+  check(story[0] === "1" && Number(story[1]) > 1, `pinned story moves through its beats (${JSON.stringify(story)})`);
+  const track = await scrub(page, "P", () => document.querySelector("[data-idea=P] [role=progressbar]")?.getAttribute("aria-valuenow"));
+  check(track.every((v) => v != null) && Number(track[1]) > Number(track[0]), `horizontal track travels sideways as the page scrolls (${JSON.stringify(track)})`);
+  await page.locator("[data-idea=J]").scrollIntoViewIfNeeded();
+  await sleep(1200);
+  const fan = await page.evaluate(() => [...document.querySelectorAll("[data-idea=J] .ad-fan-card")].map((c) => Number(getComputedStyle(c).opacity)));
+  check(fan.length >= 3 && fan.every((o) => o === 1), `card fan spreads in view (${fan.join()})`);
+
+  for (const [w, reduced] of [[360, false], [390, true]]) {
+    const phone = await open({ viewport: { width: w, height: 800 }, isMobile: true, hasTouch: true, reducedMotion: reduced ? "reduce" : "no-preference" });
+    await phone.goto(BASE + "/landing");
+    const fit = await phone.evaluate(() => ({
+      scroll: document.scrollingElement.scrollWidth,
+      client: document.documentElement.clientWidth,
+      clipped: [...document.querySelectorAll("[data-idea] > div:first-child, [data-idea] > div:last-child p, [data-idea] h3, [data-idea] p, [data-idea] button")]
+        .filter((e) => !e.closest(".overflow-x-auto, [inert], .ad-marquee, .ad-fan, [data-scroll-stage]") && e.getBoundingClientRect().width > 0 && e.getBoundingClientRect().right > innerWidth + 0.5)
+        .map((e) => e.closest("[data-idea]").dataset.idea),
+      fanCard: Math.round(document.querySelector("[data-idea=J] .ad-fan-card")?.getBoundingClientRect().width ?? 0),
+    }));
+    check(fit.scroll <= fit.client && fit.clipped.length === 0 && fit.fanCard >= 110, `landing ideas fit at ${w}${reduced ? ", reduced motion" : ""} (${JSON.stringify(fit)})`);
+    if (reduced) {
+      const still = await scrub(phone, "F", () => document.querySelector("[data-idea=F] .ad-stack-inner").style.transform);
+      const row = await phone.$eval("[data-idea=P]", (el) => !el.querySelector("[role=progressbar]") && !!el.querySelector(".overflow-x-auto"));
+      check(still.every((t) => !t) && row, `reduced motion: no scrubbed stack, the track is a plain swipe row (${JSON.stringify({ still, row })})`);
+    }
+  }
+
+  const item = await open({ viewport: { width: 1440, height: 900 } });
+  await item.goto(BASE + "/landing/card-stack");
+  await item.waitForSelector("[data-scroll-stage] .ad-stack-inner", { timeout: 8000 });
+  const inBox = await item.evaluate(async () => {
+    const box = document.querySelector("[data-scroll-stage]");
+    const read = () => document.querySelector("[data-scroll-stage] .ad-stack-inner").style.transform;
+    const before = read();
+    box.scrollTop = box.scrollHeight * 0.4;
+    await new Promise((r) => setTimeout(r, 150));
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    return { before, after: read(), page: scrollY, recipe: !!document.querySelector("[data-recipe]") };
+  });
+  check(inBox.before !== inBox.after && inBox.page === 0 && inBox.recipe, `item page: the stack scrubs inside its preview box, with its recipe (${JSON.stringify(inBox)})`);
 });
 
 section("phone-customize", async ({ open }) => {
@@ -339,7 +401,7 @@ section("defaults", async ({ page }) => {
   check(def.dark && rgb.length === 3 && Math.max(...rgb) - Math.min(...rgb) <= 1, `dark and neutral by default (page ${def.page}, brand ${def.brand})`);
 
   const boxes = new Set();
-  for (const path of ["/", "/components", "/ai", "/backgrounds", "/examples/dashboard", "/encyclopedia", "/export"]) {
+  for (const path of ["/", "/components", "/ai", "/backgrounds", "/landing", "/examples/dashboard", "/encyclopedia", "/export"]) {
     await page.goto(BASE + path);
     boxes.add(await page.evaluate(() => JSON.stringify([document.querySelector("header")?.getBoundingClientRect(), document.querySelector("header a")?.getBoundingClientRect()])));
   }
@@ -460,7 +522,7 @@ section("nav-tabs", async ({ page }) => {
     const nav = document.querySelector("header nav[aria-label=Sections]");
     return { labels: [...nav.querySelectorAll("a")].map((a) => a.textContent), active: nav.querySelector("[aria-current=page]")?.textContent };
   });
-  check(tabs.labels.join() === "Components,Mobile,AI,Backgrounds,Examples,Encyclopedia,Harness,Export" && tabs.active === "Components", `header tabs (${JSON.stringify(tabs)})`);
+  check(tabs.labels.join() === "Components,Mobile,AI,Backgrounds,Landing,Examples,Encyclopedia,Harness,Export" && tabs.active === "Components", `header tabs (${JSON.stringify(tabs)})`);
 });
 
 section("encyclopedia", async ({ page }) => {
