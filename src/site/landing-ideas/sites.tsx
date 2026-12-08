@@ -108,7 +108,7 @@ export function LandingSites() {
   }, [q, filters]);
   const narrowed = !!q.trim() || count > 0;
   const list = all || narrowed ? shown : shown.slice(0, FIRST);
-  const at = open ? shown.findIndex((s) => s.domain === open) : -1;
+  const at = open ? list.findIndex((s) => s.domain === open) : -1;
   return (
     <section aria-label="Landing pages" className="grid gap-[clamp(20px,3dvh,28px)]">
       <PageHeader title="Landing">
@@ -133,7 +133,7 @@ export function LandingSites() {
           <Button onClick={() => setAll(true)}>Show all {shown.length}</Button>
         </div>
       )}
-      <SiteDialog site={at >= 0 ? shown[at] : undefined} onClose={() => setOpen(null)} onStep={(d) => at >= 0 && setOpen(shown[(at + d + shown.length) % shown.length].domain)} />
+      <SiteDialog site={at >= 0 ? list[at] : undefined} onClose={() => setOpen(null)} onStep={(d) => at >= 0 && setOpen(list[(at + d + list.length) % list.length].domain)} />
     </section>
   );
 }
@@ -144,16 +144,16 @@ function SiteCard({ site: s, eager, onOpen }: { site: Site; eager?: boolean; onO
       <button
         type="button"
         onClick={onOpen}
-        aria-label={`${s.domain}: scroll frames`}
-        className="block aspect-[8/5] cursor-pointer overflow-hidden rounded-card bg-fill shadow-card outline-none ad-press focus-visible:shadow-dialog"
+        aria-label={s.domain}
+        className="relative block aspect-[8/5] cursor-pointer overflow-hidden rounded-card bg-fill shadow-card outline-none ad-press after:pointer-events-none after:absolute after:inset-0 after:content-[''] focus-visible:after:bg-fill-strong"
       >
         <img src={media(s, "hero.webp")} alt="" width={720} height={450} loading={eager ? "eager" : "lazy"} decoding="async" draggable={false} className="size-full object-cover object-top" />
       </button>
       <div className="grid min-w-0 gap-1.5 px-0.5">
         <div className="flex min-w-0 items-center gap-2">
-          <button type="button" onClick={onOpen} className="min-w-0 cursor-pointer truncate rounded-small text-left text-title font-semibold tracking-[-0.01em] text-ink outline-none hover:text-ink-muted focus-visible:bg-fill">
+          <span aria-hidden="true" onClick={onOpen} className="min-w-0 cursor-pointer truncate text-title font-semibold tracking-[-0.01em] text-ink hover:text-ink-muted">
             {s.domain}
-          </button>
+          </span>
           <Tooltip content="Open the live site">
             <a
               href={s.url}
@@ -183,24 +183,32 @@ function SiteDialog({ site: s, onClose, onStep }: { site?: Site; onClose: () => 
   const last = React.useRef(s);
   if (s) last.current = s;
   const v = s ?? last.current;
+  const step = React.useRef(onStep);
   React.useEffect(() => {
-    if (!s) return;
-    body.current?.scrollTo({ top: 0 });
+    step.current = onStep;
+  });
+  const domain = s?.domain;
+  React.useEffect(() => {
+    if (domain) body.current?.scrollTo({ top: 0 });
+  }, [domain]);
+  const isOpen = !!s;
+  React.useEffect(() => {
+    if (!isOpen) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.defaultPrevented || e.altKey || e.metaKey || e.ctrlKey) return;
-      if (e.key === "ArrowRight") onStep(1);
-      if (e.key === "ArrowLeft") onStep(-1);
+      if (e.key === "ArrowRight") step.current(1);
+      if (e.key === "ArrowLeft") step.current(-1);
     };
     addEventListener("keydown", onKey);
     return () => removeEventListener("keydown", onKey);
-  }, [s, onStep]);
+  }, [isOpen]);
   if (!v) return null;
   const frames = Array.from({ length: v.frames }, (_, i) => `f${i + 1}.webp`);
   return (
     <Dialog
       open={!!s}
       onOpenChange={(o) => !o && onClose()}
-      title={v.domain}
+      title={<span className="block max-w-[calc(100vw-128px)] truncate">{v.domain}</span>}
       className="max-h-[calc(100dvh-32px)] w-[min(1180px,calc(100vw-32px))] grid-rows-[auto_minmax(0,1fr)_auto]"
       footer={
         <>
@@ -216,7 +224,7 @@ function SiteDialog({ site: s, onClose, onStep }: { site?: Site; onClose: () => 
           </Tooltip>
           <Button asChild variant="primary">
             <a href={v.url} target="_blank" rel="noreferrer noopener">
-              Open {v.domain}
+              Open site
               <ArrowUpRight />
             </a>
           </Button>
@@ -233,7 +241,6 @@ function SiteDialog({ site: s, onClose, onStep }: { site?: Site; onClose: () => 
                 alt={i ? `${v.domain}, scroll frame ${i}` : `${v.domain}: ${v.signature}`}
                 width={i ? 1040 : 720}
                 height={i ? 650 : 450}
-                loading={i > 1 ? "lazy" : "eager"}
                 decoding="async"
                 className="w-full rounded-card bg-fill shadow-card"
               />

@@ -312,7 +312,7 @@ section("landing-ideas", async ({ page, open }) => {
   check(letters === "ABCDEFGHIJKLMNOPQRSTUVW", `landing ideas A to W, in order (${letters})`);
   const sites = JSON.parse(readFileSync(new URL("../src/site/landing-sites.json", import.meta.url), "utf8"));
   const loaded = (sel) =>
-    page.$$eval(sel, (imgs) => Promise.all(imgs.map((i) => (i.complete ? 0 : new Promise((r) => (i.onload = i.onerror = r))))).then(() => imgs.map((i) => i.naturalWidth > 0)));
+    page.$$eval(sel, (imgs) => Promise.race([Promise.all(imgs.map((i) => (i.complete ? 0 : new Promise((r) => (i.onload = i.onerror = r))))), new Promise((r) => setTimeout(r, 8000))]).then(() => imgs.map((i) => i.naturalWidth > 0)));
   const grid = await page.$$eval("[data-sites] > li", (els) => els.map((e) => e.dataset.site));
   const heroes = await loaded("[data-sites] > li:nth-child(-n+6) img");
   check(grid.length === 60 && grid[0] === sites[0].domain && grid.join() === sites.slice(0, 60).map((s) => s.domain).join() && heroes.length === 6 && heroes.every(Boolean), `site grid: best 60 first, heroes load (${grid.length}, ${heroes})`);
