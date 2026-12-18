@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath } from "node:url";
 
-const commit = (process.env.VERCEL_GIT_COMMIT_SHA ?? "local").slice(0, 7);
+const commit = (process.env.WORKERS_CI_COMMIT_SHA ?? process.env.ALORA_COMMIT ?? "local").slice(0, 7);
 
 export default defineConfig({
   plugins: [

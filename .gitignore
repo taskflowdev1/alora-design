@@ -1,7 +1,8 @@
 node_modules
 dist
 output
-.vercel
+.wrangler
+worker/assets.generated.json
 *.log
 .env*
 AGENTS.local.md

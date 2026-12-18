@@ -22,8 +22,8 @@ Moved verbatim from `AGENTS.md` to keep the always-loaded file short.
   page), shared demo data and formatters (`data.ts`), mobile
   (`mobile-page.tsx` is the Mobile tab, `mobile-pwa.tsx` its installed-app scenes, `mobile-overview.tsx`, `phone.tsx`, `mobile-app*.tsx`, `mobile-screens-*.tsx`, `mobile-data.ts`), `encyclopedia.tsx`
   (+ lazy `encyclopedia-demos.tsx`), `harness.tsx` (AI assistant guidelines, lazy), `export.tsx`, `layout.tsx` (header, footer, Customize flap).
-- `api/`: Vercel functions (`kit.ts`, `checklist.ts`, `r.ts`, `tokens.ts`) that import `src/lib/*` and read component
-  sources from disk (`includeFiles` in `vercel.json`).
+- `worker/`: the Cloudflare Worker (`index.ts`) behind the endpoints; it imports `src/lib/*` and reads component sources
+  from `assets.generated.json`, written by `scripts/worker-assets.mjs` on every `wrangler` build.
 - `scripts/`: `verify` (full, or `--changed [base]` scoped by `changed.mjs` and `lib/smoke-map.mjs`), `unit.mjs` (formatter goldens in `unit-goldens.json`, config round-trip, registry deps vs
   imports), `smoke.mjs`, `gen-docs.mjs` (README tables, `docs/components.md`, `docs/ui-checklist.md`), `greys.mjs`,
   `lib/load-lib.mjs` (imports `src/` TypeScript from Node scripts), `shots`, `review` + `review.mjs` (before/after

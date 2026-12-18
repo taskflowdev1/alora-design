@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "alora-design",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "build": { "command": "node scripts/worker-assets.mjs" },
+  "assets": {
+    "directory": "dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/r/*", "/api/*", "/tokens.css", "/tokens.json", "/tailwind.css", "/ui-checklist.md"]
+  },
+  "observability": { "enabled": true }
+}

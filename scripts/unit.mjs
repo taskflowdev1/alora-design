@@ -122,7 +122,7 @@ test("registry deps match the imports", () => {
   assert.deepEqual(problems, []);
 });
 
-test("api imports relative files with .js, all the way down", async () => {
+test("worker imports relative files with .js, all the way down", async () => {
   const { readdirSync } = await import("node:fs");
   const { dirname, relative } = await import("node:path");
   const seen = new Set();
@@ -139,7 +139,7 @@ test("api imports relative files with .js, all the way down", async () => {
       for (const cand of [`${ts}.ts`, `${ts}.tsx`, join(ts, "index.ts")]) if (existsSync(cand)) walk(cand);
     }
   };
-  for (const f of readdirSync(join(REPO, "api")).filter((f) => f.endsWith(".ts"))) walk(join(REPO, "api", f));
+  for (const f of readdirSync(join(REPO, "worker")).filter((f) => f.endsWith(".ts") && !f.endsWith(".d.ts"))) walk(join(REPO, "worker", f));
   assert.ok(seen.size > 5, `walked ${seen.size} files`);
   assert.deepEqual(bad, []);
 });

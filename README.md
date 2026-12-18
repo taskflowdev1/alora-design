@@ -446,7 +446,7 @@ deliberate oddities and landmines, for people and coding agents: [AGENTS.md](AGE
 | `src/lib/` | `config.ts` (settings → tokens), `color.ts`, `registry.ts` (every item), `kit.ts` (exports), `encyclopedia.ts` (UI rules), `ad.ts` (`cn()`, formatters, dates) and `ad-hooks.ts` (shared hooks), which ship with every component |
 | `src/styles/` | `theme.css` (Tailwind mapping), `base.css` (corner shape, scrollbar, keyframes); both ship in the theme |
 | `src/site/` | the gallery site: landing, Components, AI, Backgrounds, examples, encyclopedia, harness guidelines, export |
-| `api/` | Vercel functions behind `/r/*.json`, `/api/kit`, `/tokens.*`, `/ui-checklist.md` |
+| `worker/` | the Cloudflare Worker behind `/r/*.json`, `/api/kit`, `/tokens.*`, `/ui-checklist.md`; it serves the built site too |
 | `scripts/` | verify, unit checks, smoke test, docs generator, grey check, screenshots and before/after review sheets |
 | `docs/components.md` | generated props reference |
 | `docs/ui-checklist.md` | generated UI checklist (from `src/lib/encyclopedia.ts`) |

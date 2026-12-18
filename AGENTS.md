@@ -33,7 +33,7 @@ Update this map in the same PR when you add, move or remove a top-level area, en
 | Examples | `src/site/examples/` (one file per page), demo data in `src/site/data.ts` | `npm run typecheck` |
 | AI assistant guidelines | `src/site/harness.tsx` (`/harness`, the bullets live in the file) | `npm run typecheck` |
 | Site shell | `src/site/layout.tsx` (header, footer, Customize flap), `src/site/app-frame.tsx` (rounded app window), `src/site/routes.tsx`, `src/site/export.tsx` | `npm run typecheck` |
-| Endpoints | `api/kit.ts`, `api/checklist.ts`, `api/r.ts`, `api/tokens.ts`, `vercel.json` | `./scripts/check-endpoints [url]` |
+| Endpoints | `worker/index.ts` (routes), `scripts/worker-assets.mjs` (component sources it serves), `wrangler.jsonc` | `./scripts/check-endpoints [url]` |
 | Tooling | `scripts/` (`verify`, `changed.mjs`, `lib/smoke-map.mjs`, `unit.mjs`, `smoke.mjs`, `gen-docs.mjs`, `greys.mjs`, `shots`, `review`, `env.sh`) | `npm run lint` |
 
 Full file-by-file layout: [docs/agent-notes/layout.md](docs/agent-notes/layout.md).
@@ -50,7 +50,8 @@ Full file-by-file layout: [docs/agent-notes/layout.md](docs/agent-notes/layout.m
   `size="touch"` instead of a copy. `ai/` and `backgrounds/` are ported from an agent assistant and self-contained by
   design (keyframes in the file); don't extract shared hooks from them. `landing/` is self-contained the same way (each
   scroll piece carries its own `scrollRoot`, so it scrubs in the page and in a preview box).
-- `api/` functions import `src/lib/*` and read component sources from disk (`includeFiles` in `vercel.json`). Scripts
+- The Cloudflare Worker (`worker/index.ts`) imports `src/lib/*`; the component sources and CSS it ships come from
+  `worker/assets.generated.json`, which `scripts/worker-assets.mjs` writes before every `wrangler` build (not tracked). Scripts
   import `src/` TypeScript through `scripts/lib/load-lib.mjs`; `unit.mjs` keeps formatter goldens in `unit-goldens.json`;
   review sheets use a shot list kept with the round's output.
 
@@ -79,8 +80,9 @@ Full file-by-file layout: [docs/agent-notes/layout.md](docs/agent-notes/layout.m
 
 ## Deploy
 
-- GitHub `taskflowdev1/alora-design` (public). Vercel, Git-connected: a push to `main` deploys production at
-  `design.alorawork.com`, so never push unverified work. The deployed commit is in `<meta name="build">`.
+- GitHub `taskflowdev1/alora-design` (public). Production is the Cloudflare Worker `alora-design` with static assets at
+  `design.alorawork.com`. After pushing `main`, run `scripts/deploy` (needs `CLOUDFLARE_API_TOKEN` and
+  `CLOUDFLARE_ACCOUNT_ID`; it builds, deploys and runs `check-endpoints`). The deployed commit is in `<meta name="build">`.
 
 ## Deliberate oddities
 

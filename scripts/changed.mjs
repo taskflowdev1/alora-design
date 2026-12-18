@@ -23,7 +23,7 @@ try {
   full(`cannot diff against ${base}`);
 }
 
-const isDoc = (f) => !/^(src|api|public)\//.test(f) && (/\.md$/.test(f) || f.startsWith("docs/") || f === "LICENSE");
+const isDoc = (f) => !/^(src|worker|public)\//.test(f) && (/\.md$/.test(f) || f.startsWith("docs/") || f === "LICENSE");
 const SHARED = [/^src\/lib\//, /^src\/styles\//, /^src\/index\.css$/, /^src\/main\.tsx$/, /^src\/site\/(routes|layout|config|config-panel)\.tsx$/];
 const code = files.filter((f) => !isDoc(f));
 if (!code.length) finish("docs", [], files.length ? `${files.length} documentation file(s)` : "no changes");
