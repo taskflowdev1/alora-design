@@ -55,6 +55,7 @@ trap 'rm -rf "$SITE_DIST"' EXIT
 
 unset SMOKE_SECTIONS
 label=full
+scope_kind=full
 [ "$fast" = 1 ] && label="fast, no browser smoke"
 if [ "$changed" = 1 ]; then
   if ! scope=$(node scripts/changed.mjs ${base:+"$base"}); then
@@ -62,6 +63,7 @@ if [ "$changed" = 1 ]; then
     exit 1
   fi
   IFS=$'\t' read -r kind sections reason <<< "$scope"
+  scope_kind=$kind
   echo "== scope: $kind ($reason)"
   case $kind in
     full) ;;
@@ -85,7 +87,7 @@ cache_dir="node_modules/.cache/alora-design-verify"
 mkdir -p "$cache_dir"
 
 comment_check() {
-  if [ "$changed" = 1 ] && [ -e .git ]; then
+  if [ "$changed" = 1 ] && [ "$scope_kind" != full ] && [ -e .git ]; then
     node scripts/comment-check/check.mjs --changed "${base:-origin/main}"
     return $?
   fi
@@ -109,7 +111,13 @@ run() {
       ;;
     unit) node scripts/unit.mjs ;;
     comments) comment_check ;;
-    lint) ./node_modules/.bin/eslint . --max-warnings 0 --cache --cache-strategy content --cache-location "$cache_dir/eslint" ;;
+    lint)
+      if [ "$changed" = 1 ] || [ "$fast" = 1 ]; then
+        ./node_modules/.bin/eslint . --max-warnings 0 --cache --cache-strategy content --cache-location "$cache_dir/eslint"
+      else
+        ./node_modules/.bin/eslint . --max-warnings 0
+      fi
+      ;;
     docs) node scripts/gen-docs.mjs --check ;;
     greys) node scripts/greys.mjs --check ;;
     knip) ./node_modules/.bin/knip --no-progress ;;
