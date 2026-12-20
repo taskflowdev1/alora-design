@@ -3,13 +3,20 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 steps=(comments typecheck unit lint docs greys knip build smoke)
-usage() { echo "usage: $0 [--release | --changed [base] | --only <step>], steps: ${steps[*]}" >&2; exit 2; }
+usage() { echo "usage: $0 [--fast | --release | --changed [base] | --only <step>], steps: ${steps[*]}" >&2; exit 2; }
 only=
 changed=0
+fast=0
 base=
 case "${1:-}" in
   "") ;;
   --release) [ $# -eq 1 ] || usage ;;
+  --fast)
+    [ $# -eq 1 ] || usage
+    fast=1
+    steps=(comments typecheck unit lint docs greys knip build)
+    NEEDS_BROWSER=0
+    ;;
   --only)
     only=${2:-} known=0
     for step in "${steps[@]}"; do [ "$step" != "$only" ] || known=1; done
@@ -33,7 +40,7 @@ where() {
   elif [ "${JOBQ_HOST:-}" = mac ]; then echo "job log $JOBQ_ID"
   else echo "${JOBQ_STATE:-$HOME/.local/state/jobq}/logs/$JOBQ_ID-$JOBQ_ATTEMPT.files/${1#"$TMPDIR"/}"; fi
 }
-export NEEDS_BROWSER="${NEEDS_BROWSER:-1}"
+export NEEDS_BROWSER="${NEEDS_BROWSER:-0}"
 bash -c 'set -e; . scripts/env.sh' > "$logs/setup.log" 2>&1
 setup=$?
 if [ "$setup" -ne 0 ]; then
@@ -48,12 +55,15 @@ trap 'rm -rf "$SITE_DIST"' EXIT
 
 unset SMOKE_SECTIONS
 label=full
+scope_kind=full
+[ "$fast" = 1 ] && label="fast, no browser smoke"
 if [ "$changed" = 1 ]; then
   if ! scope=$(node scripts/changed.mjs ${base:+"$base"}); then
     echo "GATE FAIL alora-design-verify: changed-file scope | log: stderr above | rerun: ./scripts/verify"
     exit 1
   fi
   IFS=$'\t' read -r kind sections reason <<< "$scope"
+  scope_kind=$kind
   echo "== scope: $kind ($reason)"
   case $kind in
     full) ;;
@@ -63,7 +73,24 @@ if [ "$changed" = 1 ]; then
   esac
 fi
 
+wanted() { local s; for s in "${steps[@]}"; do [ "$s" != "$1" ] || return 0; done; return 1; }
+if wanted smoke; then
+  NEEDS_BROWSER=1 bash -c 'set -e; . scripts/env.sh' > "$logs/browser-setup.log" 2>&1
+  if [ $? -ne 0 ]; then
+    tail -n 25 "$logs/browser-setup.log"
+    echo "GATE FAIL alora-design-verify: browser-setup | log: $(where "$logs/browser-setup.log") | rerun: npx playwright-core install chromium-headless-shell"
+    exit 1
+  fi
+fi
+
+cache_dir="node_modules/.cache/alora-design-verify"
+mkdir -p "$cache_dir"
+
 comment_check() {
+  if [ "$changed" = 1 ] && [ "$scope_kind" != full ] && [ -e .git ]; then
+    node scripts/comment-check/check.mjs --changed "${base:-origin/main}"
+    return $?
+  fi
   local list status
   list=$(mktemp "$logs/comment-files.XXXXXX")
   if [ -d .git ] || git rev-parse --git-dir > /dev/null 2>&1; then git -c core.quotePath=false ls-files -co --exclude-standard > "$list"
@@ -75,14 +102,26 @@ comment_check() {
 }
 run() {
   case $1 in
-    typecheck) npx tsc -p tsconfig.json --noEmit ;;
+    typecheck)
+      if [ "$changed" = 1 ] || [ "$fast" = 1 ]; then
+        ./node_modules/.bin/tsc -p tsconfig.json --noEmit --incremental --tsBuildInfoFile "$cache_dir/tsc.tsbuildinfo"
+      else
+        ./node_modules/.bin/tsc -p tsconfig.json --noEmit
+      fi
+      ;;
     unit) node scripts/unit.mjs ;;
     comments) comment_check ;;
-    lint) npx eslint . --max-warnings 0 ;;
+    lint)
+      if [ "$changed" = 1 ] || [ "$fast" = 1 ]; then
+        ./node_modules/.bin/eslint . --max-warnings 0 --cache --cache-strategy content --cache-location "$cache_dir/eslint"
+      else
+        ./node_modules/.bin/eslint . --max-warnings 0
+      fi
+      ;;
     docs) node scripts/gen-docs.mjs --check ;;
     greys) node scripts/greys.mjs --check ;;
-    knip) npx knip --no-progress ;;
-    build) npx vite build --logLevel warn --outDir "$SITE_DIST" --emptyOutDir ;;
+    knip) ./node_modules/.bin/knip --no-progress ;;
+    build) ./node_modules/.bin/vite build --logLevel warn --outDir "$SITE_DIST" --emptyOutDir ;;
     smoke) node scripts/smoke.mjs ;;
   esac
 }
@@ -97,7 +136,6 @@ fail() {
   echo "GATE FAIL alora-design-verify: $name | log: $(where "$logs/$step.log") | rerun: ./scripts/verify --only $step"
   exit 1
 }
-wanted() { local s; for s in "${steps[@]}"; do [ "$s" != "$1" ] || return 0; done; return 1; }
 for group in "comments typecheck unit lint docs greys knip" build smoke; do
   members=()
   for step in $group; do wanted "$step" && members+=("$step"); done
