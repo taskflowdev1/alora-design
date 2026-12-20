@@ -5,7 +5,13 @@ cd "$(dirname "$0")/.."
 if [[ -n "$(git status --porcelain)" ]]; then echo "deploy: commit or stash changes first" >&2; exit 1; fi
 git fetch -q origin main
 if [[ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]]; then echo "deploy: HEAD is not origin/main" >&2; exit 1; fi
-npm ci --no-audit --no-fund --silent
-ALORA_COMMIT="$(git rev-parse HEAD)" npx vite build
-npx -y wrangler@4 deploy
+if [[ ! -d node_modules || package-lock.json -nt node_modules/.package-lock.json ]]; then
+  npm ci --prefer-offline --no-audit --no-fund --silent
+fi
+ALORA_COMMIT="$(git rev-parse HEAD)" ./node_modules/.bin/vite build
+if [[ -x ./node_modules/.bin/wrangler ]]; then
+  ./node_modules/.bin/wrangler deploy
+else
+  npx -y wrangler@4 deploy
+fi
 ./scripts/check-endpoints
