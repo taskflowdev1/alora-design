@@ -20,7 +20,8 @@ const RANGES = [
   [at(2025, 3, 1), at(2025, 3, 7)],
   [at(2025, 3, 30), at(2025, 4, 2)],
 ];
-const key = (d) => d.toISOString();
+const pad = (n) => String(n).padStart(2, "0");
+const key = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 
 async function outputs(root) {
   const [ad, card, chart, rangeDesktop, rangeMobile] = await loadModules(

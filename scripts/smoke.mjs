@@ -92,6 +92,18 @@ Page.goto = async function (url, options) {
   return response;
 };
 
+/** Frames of one motion on a virtual clock: the spring gets a full 60 Hz run however slowly the host paints. */
+const onClock = async (pg, act, read, ms) => {
+  await pg.clock.pauseAt(await pg.evaluate(() => Date.now() + 1000));
+  await act();
+  const seen = [];
+  for (let t = 0; t < ms; t += 16) {
+    await pg.clock.runFor(16);
+    seen.push(await read());
+  }
+  return seen;
+};
+
 const sections = [];
 /** Register a section. A name can have several parts (a long sweep split across workers). */
 const section = (name, run) => sections.push({ name, run });
@@ -330,6 +342,7 @@ section("landing-ideas", async ({ page, open }) => {
   const dark = await page.$$eval("[data-sites] > li", (els) => els.length);
   check(dark === sites.filter((s) => s.colour.includes("dark")).length, `site filter: Dark shows every dark site (${dark})`);
   await page.keyboard.press("Escape");
+  await page.waitForFunction(() => document.activeElement?.matches("[data-filter-button]") && !document.querySelector("[data-radix-popper-content-wrapper]"));
   const scrub = async (pg, idea, read) => {
     const top = await pg.$eval(`[data-idea=${idea}]`, (el) => el.getBoundingClientRect().top + scrollY);
     const at = async (y) => {
@@ -775,7 +788,7 @@ section("motion-set", async ({ page }) => {
   check(linkedTip.includes(rowDay), `linked highlight: hovering a row shows that day on the chart (${JSON.stringify(rowDay)} in ${JSON.stringify(linkedTip)})`);
 });
 
-section("chart-switch-pill", async ({ page }) => {
+section("chart-switch-pill", async ({ page, open }) => {
   await page.goto(BASE + "/components/line-chart");
   const svg = page.locator("[data-stage] figure svg").first();
   const sb = await svg.boundingBox();
@@ -812,7 +825,9 @@ section("chart-switch-pill", async ({ page }) => {
     }
   }
 
-  await page.goto(BASE + "/components/sliding-pill");
+  const still = await open({ viewport: { width: 1440, height: 900 } });
+  await still.clock.install();
+  await still.goto(BASE + "/components/sliding-pill");
   const pillCases = [
     ["Segmented", '[role=radiogroup][aria-label="Range"]', "Month", '[aria-checked="true"]'],
     ["chip group", '[role=group][aria-label="Order status"]', "Shipped", '[aria-pressed="true"]'],
@@ -820,7 +835,7 @@ section("chart-switch-pill", async ({ page }) => {
     ["pagination", 'nav[aria-label="Pages"] > div', "4", '[aria-current="page"]'],
   ];
   for (const [label, host, pick, sel] of pillCases) {
-    const h = page.locator(`[data-stage] ${host}`).first();
+    const h = still.locator(`[data-stage] ${host}`).first();
     const at = () =>
       h.evaluate((el, sel) => {
         const p = el.querySelector("[data-sliding-pill]").getBoundingClientRect();
@@ -828,17 +843,8 @@ section("chart-switch-pill", async ({ page }) => {
         return { p: Math.round(p.left * 10) / 10, o: Math.round(o.left * 10) / 10, w: Math.abs(p.width - o.width) < 0.6 };
       }, sel);
     const rest = await at();
-    const sampling = h.evaluate(
-      (el) =>
-        new Promise((done) => {
-          const xs = [];
-          const t0 = performance.now();
-          const f = () => (xs.push(el.querySelector("[data-sliding-pill]").getBoundingClientRect().left), performance.now() - t0 < 500 ? requestAnimationFrame(f) : done(xs));
-          requestAnimationFrame(f);
-        }),
-    );
-    await h.getByRole(label === "Segmented" ? "radio" : label === "toggle group" ? "radio" : "button", { name: pick, exact: true }).click();
-    const xs = await sampling;
+    const option = h.getByRole(label === "Segmented" || label === "toggle group" ? "radio" : "button", { name: pick, exact: true });
+    const xs = (await onClock(still, () => option.click(), at, 500)).map((x) => x.p);
     const end = await at();
     const mid = xs.filter((x) => Math.abs(x - rest.p) > 1 && Math.abs(x - end.o) > 1).length;
     check(Math.abs(rest.p - rest.o) < 0.6 && rest.w && Math.abs(end.p - end.o) < 0.6 && end.w && mid >= 2, `sliding pill ${label}: starts on the choice, slides (${mid} frames between), lands on ${pick} (${JSON.stringify({ rest, end })})`);
@@ -893,15 +899,16 @@ section("mobile-pwa", async ({ page }) => {
   check(true, "online: the queue drains to Synced");
 });
 
-section("mobile-gestures", async ({ page }) => {
-  await page.goto(BASE + "/mobile/mobile-tab-bar");
-  await page.locator("[data-mobile-tab-bar] button", { hasText: "Products" }).click();
-  await sleep(600);
-  const tabPill = await page.evaluate(() => {
+section("mobile-gestures", async ({ page, open }) => {
+  const tabs = await open({ viewport: { width: 1440, height: 900 } });
+  await tabs.clock.install();
+  await tabs.goto(BASE + "/mobile/mobile-tab-bar");
+  const readBar = () => tabs.evaluate(() => {
     const p = document.querySelector("[data-mobile-tab-bar] [data-sliding-pill]").getBoundingClientRect();
     const t = document.querySelector('[data-mobile-tab-bar] [aria-current="page"]').getBoundingClientRect();
     return { d: Math.round(Math.abs(p.left - t.left)), title: document.querySelector("[data-phone-screen] h1")?.textContent };
   });
+  const tabPill = (await onClock(tabs, () => tabs.locator("[data-mobile-tab-bar] button", { hasText: "Products" }).click(), readBar, 600)).at(-1);
   check(tabPill.d <= 1 && tabPill.title === "Products", `tab bar: the pill lands on the tapped tab and its screen opens (${JSON.stringify(tabPill)})`);
 
   await page.goto(BASE + "/mobile/mobile-sheet");
