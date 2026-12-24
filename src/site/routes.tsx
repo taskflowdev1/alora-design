@@ -1,16 +1,11 @@
-import { createBrowserRouter, Navigate, useLocation, useParams } from "react-router";
+import type { ReactNode } from "react";
+import { createBrowserRouter, createPath, Navigate, useLocation, useParams } from "react-router";
 import { ArrowLeft, Inbox } from "react-feather";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { SiteLayout } from "./layout";
 import { Landing } from "./landing";
-import { GalleryIndex, GalleryItem } from "./gallery";
-import { CollectionIndex, CollectionItem } from "./collections";
-import { Examples } from "./examples";
-import { ExportPage } from "./export";
-import { MobileAppPage } from "./mobile-app-page";
-import { MobilePage } from "./mobile-page";
-import { MobileScreensPage } from "./mobile-screens-page";
+import { fresh, warm } from "./fresh";
 
 function ToDashboard() {
   const { search } = useLocation();
@@ -49,33 +44,53 @@ function AppError() {
   );
 }
 
+const gallery = () => import("./gallery");
+const collections = () => import("./collections");
+const examples = () => import("./examples");
+const exportPage = () => import("./export");
+const mobile = () => import("./mobile-page");
+const mobileApp = () => import("./mobile-app-page");
+const mobileScreens = () => import("./mobile-screens-page");
+
+/** A route in its own file. If the file is gone after a deploy, the reload goes to the page being opened. */
+function page<T>(load: () => Promise<T>, render: (module: T) => ReactNode) {
+  const target = () => {
+    const to = router.state.navigation.location;
+    return to ? new URL(createPath(to), window.location.href).href : window.location.href;
+  };
+  return async () => ({ element: render(await fresh(load, target)) });
+}
+
 export const router = createBrowserRouter([
-  { path: "/mobile/app", element: <MobileAppPage />, errorElement: <AppError /> },
-  { path: "/mobile/app/:screen", element: <MobileAppPage />, errorElement: <AppError /> },
+  { path: "/mobile/app", hydrateFallbackElement: <></>, lazy: page(mobileApp, (m) => <m.MobileAppPage />), errorElement: <AppError /> },
+  { path: "/mobile/app/:screen", hydrateFallbackElement: <></>, lazy: page(mobileApp, (m) => <m.MobileAppPage />), errorElement: <AppError /> },
   {
     element: <SiteLayout />,
+    hydrateFallbackElement: <></>,
     errorElement: <EmptyState icon={Inbox} title="Something broke on this page" className="py-32" />,
     children: [
       { path: "/", element: <Landing /> },
-      { path: "/components", element: <GalleryIndex /> },
-      { path: "/components/:name", element: <GalleryItem /> },
-      { path: "/mobile", element: <MobilePage /> },
-      { path: "/mobile/screens", element: <MobileScreensPage /> },
-      { path: "/mobile/:name", element: <GalleryItem /> },
-      { path: "/ai", element: <CollectionIndex section="ai" /> },
-      { path: "/ai/:name", element: <CollectionItem section="ai" /> },
-      { path: "/backgrounds", element: <CollectionIndex section="backgrounds" /> },
-      { path: "/backgrounds/:name", element: <CollectionItem section="backgrounds" /> },
-      { path: "/landing", lazy: async () => ({ Component: (await import("./landing-ideas")).LandingIdeasPage }) },
-      { path: "/landing/:name", element: <CollectionItem section="landing" /> },
+      { path: "/components", lazy: page(gallery, (m) => <m.GalleryIndex />) },
+      { path: "/components/:name", lazy: page(gallery, (m) => <m.GalleryItem />) },
+      { path: "/mobile", lazy: page(mobile, (m) => <m.MobilePage />) },
+      { path: "/mobile/screens", lazy: page(mobileScreens, (m) => <m.MobileScreensPage />) },
+      { path: "/mobile/:name", lazy: page(gallery, (m) => <m.GalleryItem />) },
+      { path: "/ai", lazy: page(collections, (m) => <m.CollectionIndex section="ai" />) },
+      { path: "/ai/:name", lazy: page(collections, (m) => <m.CollectionItem section="ai" />) },
+      { path: "/backgrounds", lazy: page(collections, (m) => <m.CollectionIndex section="backgrounds" />) },
+      { path: "/backgrounds/:name", lazy: page(collections, (m) => <m.CollectionItem section="backgrounds" />) },
+      { path: "/landing", lazy: page(() => import("./landing-ideas"), (m) => <m.LandingIdeasPage />) },
+      { path: "/landing/:name", lazy: page(collections, (m) => <m.CollectionItem section="landing" />) },
       { path: "/gallery", element: <FromGallery /> },
       { path: "/gallery/:name", element: <FromGallery /> },
       { path: "/examples", element: <ToDashboard /> },
-      { path: "/examples/:page", element: <Examples /> },
-      { path: "/encyclopedia", lazy: async () => ({ Component: (await import("./encyclopedia")).EncyclopediaPage }) },
-      { path: "/harness", lazy: async () => ({ Component: (await import("./harness")).HarnessPage }) },
-      { path: "/export", element: <ExportPage /> },
+      { path: "/examples/:page", lazy: page(examples, (m) => <m.Examples />) },
+      { path: "/encyclopedia", lazy: page(() => import("./encyclopedia"), (m) => <m.EncyclopediaPage />) },
+      { path: "/harness", lazy: page(() => import("./harness"), (m) => <m.HarnessPage />) },
+      { path: "/export", lazy: page(exportPage, (m) => <m.ExportPage />) },
       { path: "*", element: <NotFound /> },
     ],
   },
 ]);
+
+warm([gallery, collections, examples, mobile, exportPage, mobileScreens, mobileApp]);

@@ -21,7 +21,8 @@ Moved verbatim from `AGENTS.md` to keep the always-loaded file short.
   `mark.tsx`, `demos*.tsx`), AI/Backgrounds (`collections.tsx`, `agent*.tsx`, `app-frame.tsx`), examples (`examples/`, one file per
   page), shared demo data and formatters (`data.ts`), mobile
   (`mobile-page.tsx` is the Mobile tab, `mobile-pwa.tsx` its installed-app scenes, `mobile-overview.tsx`, `phone.tsx`, `mobile-app*.tsx`, `mobile-screens-*.tsx`, `mobile-data.ts`), `encyclopedia.tsx`
-  (+ lazy `encyclopedia-demos.tsx`), `harness.tsx` (AI assistant guidelines, lazy), `export.tsx`, `layout.tsx` (header, footer, Customize flap).
+  (+ lazy `encyclopedia-demos.tsx`), `harness.tsx` (AI assistant guidelines, lazy), `export.tsx`, `layout.tsx` (header, footer, Customize flap),
+  `routes.tsx` (every page but the landing is its own file), `fresh.ts` (loads split files; reloads a tab from before a deploy). `vite.config.ts` lists which file each path opens, for the preload.
 - `worker/`: the Cloudflare Worker (`index.ts`) behind the endpoints; it imports `src/lib/*` and reads component sources
   from `assets.generated.json`, written by `scripts/worker-assets.mjs` on every `wrangler` build.
 - `scripts/`: `verify` (full, or `--changed [base]` scoped by `changed.mjs` and `lib/smoke-map.mjs`), `unit.mjs` (formatter goldens in `unit-goldens.json`, config round-trip, registry deps vs

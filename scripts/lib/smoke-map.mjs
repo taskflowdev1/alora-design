@@ -24,6 +24,7 @@ export const SECTIONS = {
   "nav-tabs": { entries: [GALLERY] },
   encyclopedia: { entries: [ENCYCLOPEDIA] },
   harness: { entries: [HARNESS] },
+  "stale-tab": { entries: [LANDING, GALLERY] },
   "components-index": { entries: [GALLERY, COLLECTIONS] },
   "footer-tablet": { entries: [LANDING, GALLERY, COLLECTIONS, EXPORT, EXAMPLES] },
   "examples-nav": { entries: [EXAMPLES] },

@@ -577,6 +577,26 @@ section("harness", async ({ page }) => {
   check(lists.length >= 6 && lists.every(([, c]) => c > 0) && bullets >= 50, `harness renders every group with bullets (${JSON.stringify(lists)})`);
 });
 
+section("stale-tab", async ({ open }) => {
+  const visit = async (gone) => {
+    const page = await open({ viewport: { width: 1280, height: 800 } });
+    await page.addInitScript(() => (window.requestIdleCallback = () => 0));
+    let misses = 0;
+    let loads = 0;
+    await page.route(/\/assets\/gallery-[^/]+\.js$/, (route) => (misses < gone ? (misses++, route.fulfill({ status: 404, body: "Not found" })) : route.continue()));
+    await page.goto(BASE + "/?r=16");
+    page.on("load", () => loads++);
+    await page.evaluate(() => [...document.querySelectorAll("header a")].find((a) => new URL(a.href).pathname === "/components").click());
+    const ready = gone === 1 ? "[data-components]" : "text=Something broke on this page";
+    const shown = await page.waitForSelector(ready, { timeout: 15000 }).then(() => true, () => false);
+    return { shown, loads, misses, at: page.url().slice(BASE.length) };
+  };
+  const old = await visit(1);
+  check(old.shown && old.loads === 1 && old.at === "/components?r=16", `a tab from before a deploy reloads once onto the page that was clicked (${JSON.stringify(old)})`);
+  const broken = await visit(Infinity);
+  check(broken.shown && broken.loads === 1 && broken.misses >= 2 && broken.misses <= 3, `a file that stays missing shows the error view after one reload (${JSON.stringify(broken)})`);
+});
+
 section("components-index", async ({ page }) => {
   await page.goto(BASE + "/components");
   const index = await page.evaluate(() => ({
