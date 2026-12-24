@@ -34,7 +34,7 @@ Update this map in the same PR when you add, move or remove a top-level area, en
 | AI assistant guidelines | `src/site/harness.tsx` (`/harness`, the bullets live in the file) | `npm run typecheck` |
 | Site shell | `src/site/layout.tsx` (header, footer, Customize flap), `src/site/app-frame.tsx` (rounded app window), `src/site/routes.tsx` + `src/site/fresh.ts` (split pages, stale-tab reload; a new page also goes in `PAGES` in `vite.config.ts`), `src/site/export.tsx` | `npm run typecheck` |
 | Endpoints | `worker/index.ts` (routes), `scripts/worker-assets.mjs` (component sources it serves), `wrangler.jsonc` | `./scripts/check-endpoints [url]` |
-| Tooling | `scripts/` (`verify`, `changed.mjs`, `lib/smoke-map.mjs`, `unit.mjs`, `smoke.mjs`, `gen-docs.mjs`, `greys.mjs`, `shots`, `review`, `env.sh`) | `npm run lint` |
+| Tooling | `scripts/` (`verify`, `changed.mjs`, `lib/smoke-map.mjs`, `unit.mjs`, `smoke.mjs`, `gen-docs.mjs`, `greys.mjs`, `ui-rules.mjs`, `shots`, `review`, `env.sh`) | `npm run lint` |
 
 Full file-by-file layout: [docs/agent-notes/layout.md](docs/agent-notes/layout.md).
 

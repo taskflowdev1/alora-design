@@ -1,4 +1,4 @@
-const VH = String.raw`/\dvh\b|(^|[\s:"'\u0060])(min-|max-)?h-screen\b/`;
+const VH = String.raw`/\dvh(?![A-Za-z0-9])|(^|[\s:!"'\u0060])(min-|max-)?h-screen\b/`;
 const APOSTROPHE = String.raw`/[A-Za-z]'(s|t|d|m|re|ve|ll)\b/`;
 
 const matching = (pattern, message, targets) => targets.map((target) => ({ selector: `${target}=${pattern}]`, message }));

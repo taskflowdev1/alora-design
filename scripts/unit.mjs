@@ -156,6 +156,8 @@ test("UI lint rules catch vh, browser tooltips and straight apostrophes", () => 
     'const a = <div className="top-[14vh]" />;': ["dvh"],
     "const a = <div className={cn(`max-h-[min(360px,56vh)] ${x}`)} />;": ["dvh"],
     'const a = <div className="flex md:min-h-screen" />;': ["dvh"],
+    'const a = <div className="h-[calc(100vh_-_4rem)]" />;': ["dvh"],
+    'const a = <div className="!h-screen" />;': ["dvh"],
     "const a = <span title={name}>{name}</span>;": ["title="],
     'const a = <p>{failed ? "Didn\'t upload" : ""}</p>;': ["apostrophe"],
     "const a = <p>You're offline</p>;": ["apostrophe"],
