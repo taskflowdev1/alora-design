@@ -81,7 +81,7 @@ text greys (`ink-muted` for secondary text and placeholders, `ink`). Role tokens
 bar and bottom nav are a dark island in both themes and take the dark ramp exactly (`side-*`), so both themes together
 use 12 greys. Shadows and the dialog scrim are
 black or ink at an alpha, so they darken what is under them rather than add a grey. The only other neutral is the white
-thumb of the switch and slider. `node scripts/greys.mjs --check` (in `scripts/verify`) fails on a raw grey, a palette
+thumb of the switch and slider. `npm run greys` (in `scripts/verify`) fails on a raw grey, a palette
 grey (`bg-black/5`, `text-white`…), an alpha or `color-mix` on a grey token, or a token that is off the ramp.
 
 <!-- greys:start -->
@@ -431,11 +431,10 @@ One file and one registry entry; the site builds its live spot, page and sliders
 ```sh
 npm ci
 npm run dev          # http://localhost:5190
-npx tsc -p tsconfig.json --noEmit && npx eslint . && npx vite build
+npm run verify       # everything a pull request needs
 node scripts/gen-docs.mjs   # after changing components, props, settings or the registry
 ```
 
-`npm run verify` runs typecheck, lint, unit checks, the docs check, the grey check, build and a headless smoke test.
 How to add a component and what every UI change is checked against: [CONTRIBUTING.md](CONTRIBUTING.md). Layout,
 deliberate oddities and landmines, for people and coding agents: [AGENTS.md](AGENTS.md).
 
