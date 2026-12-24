@@ -10,7 +10,7 @@ import { Marquee } from "@/components/landing/marquee";
 import { DASH_ORDERS, MARKS, MockDashboard, Pose, POSES, ShopMark } from "./parts";
 
 const BEATS = [
-  { id: "orders", title: "06:00  Orders land", body: "Last night's orders from four shops, already in one list." },
+  { id: "orders", title: "06:00  Orders land", body: "Last night’s orders from four shops, already in one list." },
   { id: "stock", title: "09:00  Stock moves", body: "Every sale takes its item off the right shelf." },
   { id: "money", title: "14:00  Money matches", body: "Cash, QRIS and transfers checked against the till." },
   { id: "close", title: "21:00  The day closes", body: "One sheet per shop. Nobody stays late to count." },

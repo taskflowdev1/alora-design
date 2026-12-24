@@ -2,6 +2,7 @@ import js from "@eslint/js";
 import tseslint from "typescript-eslint";
 import reactHooks from "eslint-plugin-react-hooks";
 import globals from "globals";
+import { uiRules } from "./scripts/ui-rules.mjs";
 
 export default tseslint.config(
   { ignores: ["dist", "output", "node_modules", ".wrangler", "worker/assets.generated.json", "scripts/comment-check"] },
@@ -20,5 +21,6 @@ export default tseslint.config(
     },
   },
   { files: ["src/**/*.{ts,tsx}"], rules: { "no-console": ["warn", { allow: ["warn", "error"] }] } },
+  { files: ["src/**/*.{ts,tsx}"], ignores: ["src/lib/encyclopedia.ts"], rules: { "no-restricted-syntax": ["error", ...uiRules] } },
   { files: ["scripts/**/*.mjs"], languageOptions: { globals: { ...globals.node, ...globals.browser } }, rules: { "no-empty": ["error", { allowEmptyCatch: true }], eqeqeq: ["error", "smart"] } },
 );

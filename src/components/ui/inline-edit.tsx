@@ -182,7 +182,7 @@ export function InlineEdit({
             caret.current = text.length;
             editing.current = true;
             setDraft(text);
-            setError(e instanceof Error && e.message ? e.message : "Couldn't save");
+            setError(e instanceof Error && e.message ? e.message : "Couldn’t save");
           },
         );
       } else setSaved(true);

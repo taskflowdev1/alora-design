@@ -15,7 +15,7 @@ import { DaySheet, Gudang, Pose, POSES } from "./parts";
 const STEPS = [
   { id: "count", n: "01", title: "Count", line: "Every shelf, every shop, before 07:00.", ground: "bg-brand-2", ink: "text-brand-9", rows: ["Kemang 412 items", "Dago 388 items", "Senopati 297 items"] },
   { id: "match", n: "02", title: "Match", line: "Sales against stock, line by line.", ground: "bg-brand-4", ink: "text-brand-9", rows: ["Teko keramik 2 short", "Tote kanvas matched", "Toples kaca matched"] },
-  { id: "pay", n: "03", title: "Pay out", line: "Each shop's takings, settled by noon.", ground: "bg-brand-6", ink: "text-brand-1", rows: ["Kemang Rp 14.120.000", "Dago Rp 9.860.000", "Senopati Rp 7.400.000"] },
+  { id: "pay", n: "03", title: "Pay out", line: "Each shop’s takings, settled by noon.", ground: "bg-brand-6", ink: "text-brand-1", rows: ["Kemang Rp 14.120.000", "Dago Rp 9.860.000", "Senopati Rp 7.400.000"] },
   { id: "close", n: "04", title: "Close", line: "One sheet per shop, signed at 21:00.", ground: "bg-brand-8", ink: "text-brand-1", rows: ["Kemang closed 21:14", "Dago closed 21:02", "Senopati closed 20:58"] },
 ];
 

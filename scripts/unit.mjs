@@ -2,7 +2,10 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import test from "node:test";
+import { Linter } from "eslint";
+import tseslint from "typescript-eslint";
 import { REPO, loadModules } from "./lib/load-lib.mjs";
+import { uiRules } from "./ui-rules.mjs";
 
 const args = process.argv.slice(2);
 const opt = (k) => (args.includes(k) ? args[args.indexOf(k) + 1] : undefined);
@@ -143,4 +146,27 @@ test("worker imports relative files with .js, all the way down", async () => {
   for (const f of readdirSync(join(REPO, "worker")).filter((f) => f.endsWith(".ts") && !f.endsWith(".d.ts"))) walk(join(REPO, "worker", f));
   assert.ok(seen.size > 5, `walked ${seen.size} files`);
   assert.deepEqual(bad, []);
+});
+
+test("UI lint rules catch vh, browser tooltips and straight apostrophes", () => {
+  const linter = new Linter();
+  const config = [{ files: ["**/*.tsx"], languageOptions: { parser: tseslint.parser }, rules: { "no-restricted-syntax": ["error", ...uiRules] } }];
+  const hits = (code) => linter.verify(code, config, "fixture.tsx").map((m) => m.message.match(/dvh|title=|apostrophe/)?.[0] ?? m.message);
+  const bad = {
+    'const a = <div className="top-[14vh]" />;': ["dvh"],
+    "const a = <div className={cn(`max-h-[min(360px,56vh)] ${x}`)} />;": ["dvh"],
+    'const a = <div className="flex md:min-h-screen" />;': ["dvh"],
+    "const a = <span title={name}>{name}</span>;": ["title="],
+    'const a = <p>{failed ? "Didn\'t upload" : ""}</p>;': ["apostrophe"],
+    "const a = <p>You're offline</p>;": ["apostrophe"],
+  };
+  const good = [
+    'const a = <div className="top-[14dvh] h-dvh max-w-screen-lg" />;',
+    'const a = <Dialog title="Edit product" />;',
+    'const a = <iframe title="Preview" src="/x" />;',
+    "const a = <p>You’re offline</p>;",
+    "const css = `/* the card's edge */ .x { content: 'a' }`;",
+  ];
+  for (const [code, expected] of Object.entries(bad)) assert.deepEqual(hits(code), expected, code);
+  for (const code of good) assert.deepEqual(hits(code), [], code);
 });

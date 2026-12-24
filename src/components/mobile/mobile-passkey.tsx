@@ -85,7 +85,7 @@ export function MobilePasskeySheet({ open, onOpenChange, name, avatar, onAuthent
           <Avatar name={name} src={avatar} size="lg" className="size-[72px] text-[24px]" />
         </span>
         <h2 className="text-[20px] font-semibold text-ink">{name}</h2>
-        <p role="status" className="h-5 text-[14px] text-danger">{failed ? "That didn't work" : ""}</p>
+        <p role="status" className="h-5 text-[14px] text-danger">{failed ? "That didn’t work" : ""}</p>
       </div>
     </MobileSheet>
   );
