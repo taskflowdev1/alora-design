@@ -180,7 +180,7 @@ export function PushScene() {
         onOpenChange={setSystem}
         title="“Rimba” would like to send you notifications"
         actions={[
-          { label: "Don't allow", tone: "cancel", onSelect: () => setStatus("blocked") },
+          { label: "Don’t allow", tone: "cancel", onSelect: () => setStatus("blocked") },
           {
             label: "Allow",
             tone: "default",
@@ -324,7 +324,7 @@ export function SyncScene({ online }: { online: boolean }) {
       <MobileAppHeader title="To pack" standalone={false} trailing={<MobileSyncPill online={online} items={q.items} onClick={() => setSheet(true)} />} />
       <div className="px-pad pb-2 pt-1 empty:hidden">
         <MobileBanner open={!online} icon={WifiOff}>
-          You're offline. Changes stay on this phone.
+          You’re offline. Changes stay on this phone.
         </MobileBanner>
       </div>
       <MobileList>

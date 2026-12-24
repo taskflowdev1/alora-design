@@ -57,7 +57,7 @@ function AccentWorld() {
   const steps = [1, 2, 3, 4, 5, 6, 7, 8, 9];
   return (
     <figure className="m-0 grid min-w-0 gap-5 overflow-hidden rounded-sheet bg-brand-8 p-5 text-brand-1 shadow-card sm:col-span-2 lg:col-span-3">
-      <figcaption className="text-body font-medium text-brand-3">One hue for everything: this site's accent, live</figcaption>
+      <figcaption className="text-body font-medium text-brand-3">One hue for everything: this site’s accent, live</figcaption>
       <div className="grid items-end gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
         <p className="m-0 text-[clamp(30px,3.6vw,48px)] font-semibold leading-[1.02] tracking-[-0.04em]">
           Every shade

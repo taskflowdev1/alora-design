@@ -131,7 +131,7 @@ export const ITEMS: Item[] = [
     stage: "inline",
     recipe: {
       when: "A card is clickable (lift), or is an object such as a membership card, a product or a specimen (tilt).",
-      wrong: "Tilting text-heavy cards, a big lift with a shadow bloom, or hover motion on cards you can't click.",
+      wrong: "Tilting text-heavy cards, a big lift with a shadow bloom, or hover motion on cards you can’t click.",
     },
     params: [
       { key: "effect", label: "Effect", type: "select", options: ["tilt", "lift"], default: "tilt" },
@@ -154,7 +154,7 @@ export const ITEMS: Item[] = [
     stage: "inline",
     recipe: {
       when: "You are showing a collection of distinct, real things (templates, documents, a team). Three to seven cards with something on each.",
-      wrong: "Blank tilted rectangles as decoration, the same picture on every card, or angles so steep the text can't be read.",
+      wrong: "Blank tilted rectangles as decoration, the same picture on every card, or angles so steep the text can’t be read.",
     },
     params: [
       { key: "spread", label: "Spread", type: "range", min: 2, max: 16, default: 10, unit: "°" },

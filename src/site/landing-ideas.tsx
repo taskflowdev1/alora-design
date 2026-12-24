@@ -11,19 +11,19 @@ const R = {
     wrong: "A default sans name stretched full width with a glow, or buttons and badges crowding the word so the scale is lost.",
   },
   inline: {
-    when: "The product is made of nouns (shops, times, people). One to three inline objects that finish the sentence's meaning.",
+    when: "The product is made of nouns (shops, times, people). One to three inline objects that finish the sentence’s meaning.",
     wrong: "Decorative faces or stock photos dropped between words, or more than three objects in one line.",
   },
   proof: {
     when: "The output is a thing (a sheet, a receipt, a phone screen). A dare of a headline, the object rising from the fold.",
-    wrong: "A generic dashboard under a glow in the same spot: that's the template, not the pattern.",
+    wrong: "A generic dashboard under a glow in the same spot: that’s the template, not the pattern.",
   },
   tumble: {
     when: "You have three to five big steps, each a moment. Big numerals, real UI on each card, scrubbed by scroll so the reader sets the pace.",
-    wrong: "Random tilts on a long list until it feels like a broken carousel, or small text that tips away before it's read.",
+    wrong: "Random tilts on a long list until it feels like a broken carousel, or small text that tips away before it’s read.",
   },
   rail: {
-    when: "You have five or more peers (use cases, templates) where people should sense there's more without a grid. The cut card is the cue.",
+    when: "You have five or more peers (use cases, templates) where people should sense there’s more without a grid. The cut card is the cue.",
     wrong: "Exactly three cards that fit the box, dots and autoplay: a static grid hiding content.",
   },
   belt: {
@@ -47,11 +47,11 @@ const R = {
     wrong: "Beige plus a random second and third accent, or the accent leaking onto icons, badges and backgrounds until it stops meaning click.",
   },
   type: {
-    when: "The page needs a voice: one sans family, set tight and big. A second voice (serif or mono) only when it's the concept's signature and approved.",
+    when: "The page needs a voice: one sans family, set tight and big. A second voice (serif or mono) only when it’s the concept’s signature and approved.",
     wrong: "Italic accent words, a serif headline with no reason, default type at loose tracking, or three faces fighting.",
   },
   closing: {
-    when: "The page ends: echo the hero's promise word for word and let the wordmark sit huge and quiet at the bottom.",
+    when: "The page ends: echo the hero’s promise word for word and let the wordmark sit huge and quiet at the bottom.",
     wrong: "A new slogan at the end, a link farm, or a wordmark with a gradient and glow.",
   },
 };
