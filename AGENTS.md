@@ -32,7 +32,7 @@ Update this map in the same PR when you add, move or remove a top-level area, en
 | Gallery, landing | `src/site/gallery.tsx`, `src/site/showcase/`, `src/site/mark.tsx`, `src/site/demos*.tsx`, `src/site/landing.tsx`, `src/site/moments/` | `npm run typecheck`, `./scripts/shots` |
 | Examples | `src/site/examples/` (one file per page), demo data in `src/site/data.ts` | `npm run typecheck` |
 | AI assistant guidelines | `src/site/harness.tsx` (`/harness`, the bullets live in the file) | `npm run typecheck` |
-| Site shell | `src/site/layout.tsx` (header, footer, Customize flap), `src/site/app-frame.tsx` (rounded app window), `src/site/routes.tsx`, `src/site/export.tsx` | `npm run typecheck` |
+| Site shell | `src/site/layout.tsx` (header, footer, Customize flap), `src/site/app-frame.tsx` (rounded app window), `src/site/routes.tsx` + `src/site/fresh.ts` (split pages, stale-tab reload; a new page also goes in `PAGES` in `vite.config.ts`), `src/site/export.tsx` | `npm run typecheck` |
 | Endpoints | `worker/index.ts` (routes), `scripts/worker-assets.mjs` (component sources it serves), `wrangler.jsonc` | `./scripts/check-endpoints [url]` |
 | Tooling | `scripts/` (`verify`, `changed.mjs`, `lib/smoke-map.mjs`, `unit.mjs`, `smoke.mjs`, `gen-docs.mjs`, `greys.mjs`, `shots`, `review`, `env.sh`) | `npm run lint` |
 
@@ -83,6 +83,10 @@ Full file-by-file layout: [docs/agent-notes/layout.md](docs/agent-notes/layout.m
 - GitHub `taskflowdev1/alora-design` (public). Production is the Cloudflare Worker `alora-design` with static assets at
   `design.alorawork.com`. After pushing `main`, run `scripts/deploy` (needs `CLOUDFLARE_API_TOKEN` and
   `CLOUDFLARE_ACCOUNT_ID`; it builds, deploys and runs `check-endpoints`). The deployed commit is in `<meta name="build">`.
+
+- Hashed files under `/assets/` are cached for a year (`public/_headers`). A missing one must stay a real `404 no-store` from
+  the Worker: never set `not_found_handling` back to `single-page-application`, which would serve the page's HTML under that
+  name and cache it for a year. Load split files through `fresh()` (`src/site/fresh.ts`), so a tab from before a deploy reloads.
 
 ## Deliberate oddities
 

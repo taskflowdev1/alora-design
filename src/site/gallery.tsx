@@ -14,6 +14,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { toast } from "@/components/ui/toast";
 import { CodeBlock as UICodeBlock } from "@/components/ui/code-block";
 import { applyTokens, SLink, TokenScope, shapedSupported, useConfig, useHref } from "./config";
+import { fresh } from "./fresh";
 import { COMPONENT_FIELDS, ConfigPanel } from "./config-panel";
 import { DEMOS, type Demo, type Props } from "./demos";
 import { ComponentBento } from "./showcase";
@@ -28,7 +29,7 @@ export function useSource(item?: Item) {
   React.useEffect(() => {
     const file = item?.files[0];
     const load = file ? sources[`../components/${item.dir ?? "ui"}/${file}`] : undefined;
-    if (load) void load().then(setSource);
+    if (load) void fresh(load).then(setSource);
     else setSource("");
   }, [item]);
   return source;

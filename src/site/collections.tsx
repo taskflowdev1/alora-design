@@ -11,6 +11,7 @@ import { Select } from "@/components/ui/select";
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
 import { TokenScope, useConfig } from "./config";
+import { fresh } from "./fresh";
 import { ConfigPanel } from "./config-panel";
 import { GalleryLayout, ItemTabs, SpotGroups, TileSpot, installCommand, useBodyTokens, useSource } from "./gallery";
 import { Composer } from "@/components/ai/composer-glow";
@@ -21,7 +22,7 @@ type Values = Record<string, number | string | boolean>;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnyComponent = React.ComponentType<any>;
 
-const LandingDemo = React.lazy(() => import("./landing-ideas/demos").then((m) => ({ default: m.LandingDemo })));
+const LandingDemo = React.lazy(() => fresh(() => import("./landing-ideas/demos")).then((m) => ({ default: m.LandingDemo })));
 const MODULES = import.meta.glob("../components/{ai,backgrounds,landing}/*.tsx", { eager: true }) as Record<string, Record<string, unknown>>;
 
 /** The component an item's registry entry names (`export`) in its file. */

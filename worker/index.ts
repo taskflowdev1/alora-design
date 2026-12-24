@@ -54,6 +54,7 @@ export default {
     if (path === "/api/kit") return send(200, "text/markdown", kitMarkdown(config, RULES));
     if (path === "/ui-checklist.md" || path === "/api/checklist") return send(200, "text/markdown", checklistMarkdown());
     if (path.startsWith("/api/")) return send(404, "application/json", JSON.stringify({ error: "Not found" }));
-    return env.ASSETS.fetch(request);
+    if (path.startsWith("/assets/")) return new Response("Not found", { status: 404, headers: { "Cache-Control": "no-store" } });
+    return env.ASSETS.fetch(new Request(new URL("/", url), request));
   },
 };

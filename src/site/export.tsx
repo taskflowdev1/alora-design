@@ -13,6 +13,7 @@ import { toast } from "@/components/ui/toast";
 import themeCss from "@/styles/theme.css?raw";
 import baseCss from "@/styles/base.css?raw";
 import { useConfig } from "./config";
+import { fresh } from "./fresh";
 import { CodeBlock } from "./gallery";
 
 /**
@@ -48,7 +49,7 @@ function CopyIcon({ done }: { done: boolean }) {
 
 /** The kit lists every must rule; the encyclopedia loads only when you ask for the file, so it stays out of the page. */
 async function downloadKit(config: Parameters<typeof kitMarkdown>[0]) {
-  const { RULES } = await import("@/lib/encyclopedia");
+  const { RULES } = await fresh(() => import("@/lib/encyclopedia"));
   download("alora-design-kit.md", "text/markdown", kitMarkdown(config, RULES));
 }
 
