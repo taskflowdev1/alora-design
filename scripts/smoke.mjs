@@ -2,7 +2,7 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import { spawn } from "node:child_process";
 import { createServer } from "node:net";
 import { readFileSync } from "node:fs";
-import { freemem } from "node:os";
+import { availableParallelism, freemem } from "node:os";
 import { chromium } from "playwright-core";
 import { SECTIONS, routeEntry } from "./lib/smoke-map.mjs";
 
@@ -34,8 +34,9 @@ if (!serving) {
   process.exit(1);
 }
 
-const freeGiB = freemem() / 1024 ** 3;
-const WORKERS = process.env.SMOKE_WORKERS ? Number(process.env.SMOKE_WORKERS) : freeGiB >= 5.5 ? 4 : freeGiB >= 4.5 ? 3 : 2;
+const freeGiB = (process.platform === "linux" ? Math.min(freemem(), process.availableMemory()) : process.availableMemory()) / 1024 ** 3;
+const ramWorkers = freeGiB >= 5.5 ? 4 : freeGiB >= 4.5 ? 3 : 2;
+const WORKERS = process.env.SMOKE_WORKERS ? Number(process.env.SMOKE_WORKERS) : Math.min(ramWorkers, Math.max(1, availableParallelism()));
 const ONLY = process.env.SMOKE_SECTIONS === undefined ? null : new Set(process.env.SMOKE_SECTIONS.split(",").filter(Boolean));
 if (!Number.isInteger(WORKERS) || WORKERS < 1 || ONLY?.size === 0) {
   console.log(`FAIL bad smoke settings (SMOKE_WORKERS=${process.env.SMOKE_WORKERS}, SMOKE_SECTIONS=${process.env.SMOKE_SECTIONS})`);
