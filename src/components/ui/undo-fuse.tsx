@@ -12,10 +12,11 @@ const EMPTY = "inset(0 100% 0 0)";
 const CSS = `
 .ad-undo { transition: opacity ${LEAVE_MS}ms var(--ad-ease), transform ${LEAVE_MS}ms var(--ad-ease); }
 .ad-undo[data-phase="leaving"], .ad-undo[data-phase="gone"] { opacity: 0; transform: scale(0.97); pointer-events: none; }
+.ad-undo[data-phase="gone"] { visibility: hidden; }
 .ad-undo-label { transition: opacity 140ms var(--ad-ease), filter 140ms var(--ad-ease); }
 .ad-undo-label:not([data-on]) { opacity: 0; filter: blur(2px); }
-.ad-undo-action { transition: opacity 140ms var(--ad-ease), transform 150ms var(--ad-ease), scale 150ms var(--ad-ease), background-color 150ms var(--ad-ease); }
-.ad-undo[data-phase="undone"] .ad-undo-action { opacity: 0; transform: scale(0.96); pointer-events: none; }
+.ad-undo-action { transition: opacity 140ms var(--ad-ease), visibility 140ms, transform 150ms var(--ad-ease), scale 150ms var(--ad-ease), background-color 150ms var(--ad-ease); }
+.ad-undo[data-phase="undone"] .ad-undo-action { opacity: 0; visibility: hidden; transform: scale(0.96); }
 @media (prefers-reduced-motion: reduce) {
   .ad-undo, .ad-undo[data-phase="leaving"], .ad-undo[data-phase="gone"] { transform: none; }
   .ad-undo-label:not([data-on]) { filter: none; }
@@ -167,7 +168,7 @@ export function UndoFuse({
         data-shape="round"
         tabIndex={phase === "running" ? undefined : -1}
         onClick={undo}
-        className="ad-undo-action ml-3 h-9 shrink-0 cursor-pointer select-none rounded-full bg-on px-4 text-body font-medium text-on-ink hover:bg-ink-muted focus-visible:bg-ink-muted active:scale-[0.97]"
+        className="ad-undo-action ml-3 h-9 shrink-0 cursor-pointer select-none whitespace-nowrap rounded-full bg-on px-4 text-body font-medium text-on-ink hover:bg-ink-muted focus-visible:bg-ink-muted active:scale-[0.97]"
       >
         {actionLabel}
       </button>

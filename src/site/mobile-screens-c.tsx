@@ -345,7 +345,7 @@ export function PosReceiptScreen({ params }: ScreenProps) {
       <MobileActionBar>
         <Button onClick={() => nav.snack("Receipt sent to the printer")}>
           <Printer />
-          Print
+          Print receipt
         </Button>
         <Button variant="primary" onClick={() => nav.pop()}>
           New sale
@@ -373,7 +373,7 @@ export function ApprovalsScreen({ back, state }: ScreenProps) {
       window.setTimeout(() => {
         setList((l) => l.filter((x) => x.id !== a.id));
         setLeaving((l) => l.filter((x) => x !== a.id));
-      }, 400),
+      }, 220),
     );
     nav.snack(`${ok ? "Approved" : "Rejected"}: ${a.title}`, () => {
       window.clearTimeout(timers.current.get(a.id));
@@ -410,7 +410,7 @@ export function ApprovalsScreen({ back, state }: ScreenProps) {
           {shown.map((a) => (
             <div
               key={a.id}
-              className={cn("grid transition-[grid-template-rows,opacity] duration-[220ms] ease-ad", leaving.includes(a.id) ? "grid-rows-[0fr] opacity-0" : "grid-rows-[1fr]")}
+              className={cn("grid transition-[grid-template-rows,opacity] duration-[200ms] ease-ad", leaving.includes(a.id) ? "grid-rows-[0fr] opacity-0" : "grid-rows-[1fr]")}
             >
             <div className={cn("min-h-0 pb-gap", leaving.includes(a.id) && "overflow-hidden")}>
             <SwipeRow
@@ -686,7 +686,7 @@ export function OtpScreen({ params, back }: ScreenProps) {
           banner ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-[140%] opacity-0",
         )}
         style={{ top: `calc(${SAFE_TOP} + 4px)` }}
-        tabIndex={banner ? 0 : -1}
+        inert={!banner}
       >
         <span className="grid size-[36px] shrink-0 place-items-center rounded-control bg-fill">
           <MessageCircle size={20} strokeWidth={1.75} />

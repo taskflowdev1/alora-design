@@ -149,7 +149,7 @@ export function CheckoutTile({ className }: { className?: string }) {
           </label>
         ))}
       </Mark>
-      <div className="grid gap-4 px-2 sm:grid-cols-2">
+      <div className="grid gap-x-4 gap-y-5 px-2 sm:grid-cols-2">
         <Mark name="checkbox" className="grid content-start gap-2.5">
           <span className="text-body text-ink-muted">Show</span>
           <CheckboxField label="Unpaid" defaultChecked />

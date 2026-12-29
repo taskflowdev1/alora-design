@@ -178,7 +178,7 @@ export function CurrencyInput({ value, onValueChange, currency = "Rp", placehold
               type="button"
               aria-label={`Add ${currency} ${group(n)}`}
               onClick={() => add(n)}
-              className="inline-flex h-item cursor-pointer items-center rounded-control bg-fill px-bubble-sm text-body tabular-nums text-ink ad-press hover:bg-fill-strong focus-visible:bg-fill-strong active:scale-[0.97]"
+              className="inline-flex h-item cursor-pointer items-center whitespace-nowrap rounded-control bg-fill px-bubble-sm text-body tabular-nums text-ink ad-press hover:bg-fill-strong focus-visible:bg-fill-strong active:scale-[0.97]"
             >
               +{group(n)}
             </button>

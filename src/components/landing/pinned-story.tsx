@@ -44,7 +44,7 @@ function scrollRoot(el: HTMLElement) {
  * window, an object) stays in place and changes once per beat; the beat's line rises in beside it and the ticks show
  * where you are. Scrubbed by scroll position, never timed. Reduced motion swaps the lines without movement.
  */
-export function PinnedStory({ beats, stage, top = "0px", beatLength = "90dvh", height, label = "Progress", className }: PinnedStoryProps) {
+export function PinnedStory({ beats, stage, top = "0px", beatLength = "90svh", height, label = "Progress", className }: PinnedStoryProps) {
   const ref = React.useRef<HTMLElement>(null);
   const pinRef = React.useRef<HTMLDivElement>(null);
   const [state, setState] = React.useState({ active: 0, progress: 0 });
@@ -87,7 +87,7 @@ export function PinnedStory({ beats, stage, top = "0px", beatLength = "90dvh", h
       cancelAnimationFrame(frame);
     };
   }, [n]);
-  const pinHeight = height ?? `calc(100dvh - ${top})`;
+  const pinHeight = height ?? `calc(100svh - ${top})`;
   return (
     <section ref={ref} className={cn("relative", className)} style={{ height: `calc(${pinHeight} + ${n} * ${beatLength})` }}>
       <style href="ad-pinned-story" precedence="default">
@@ -119,8 +119,8 @@ export function PinnedStory({ beats, stage, top = "0px", beatLength = "90dvh", h
                 data-state={i < state.active ? "before" : i > state.active ? "after" : "active"}
                 className="ad-beat col-start-1 row-start-1 grid content-start gap-3"
               >
-                <p className="m-0 text-[length:clamp(26px,3.2vw,44px)] font-semibold leading-[1.05] tracking-[-0.03em] text-ink">{b.title}</p>
-                {b.body && <p className="m-0 max-w-[40ch] text-[15px] leading-[1.5] text-ink-muted">{b.body}</p>}
+                <p className="m-0 text-balance text-[length:clamp(26px,3.2vw,44px)] font-semibold leading-[1.05] tracking-[-0.03em] text-ink">{b.title}</p>
+                {b.body && <p className="m-0 max-w-[40ch] text-pretty text-[15px] leading-[1.5] text-ink-muted">{b.body}</p>}
               </div>
             ))}
           </div>

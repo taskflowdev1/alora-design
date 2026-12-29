@@ -136,7 +136,7 @@ function FileRow({ f, leaving, fly, onRemove, onRetry }: { f: DropFile; leaving?
   const sent = uploading ? (f.size * (f.progress ?? 0)) / 100 : f.size;
   const showPct = uploading || finishing;
   return (
-    <li ref={wrap} data-file={f.id} className={cn("grid transition-[grid-template-rows,opacity] duration-[220ms] ease-ad", leaving ? "pointer-events-none grid-rows-[0fr] opacity-0" : "grid-rows-[1fr]")}>
+    <li ref={wrap} data-file={f.id} inert={leaving} className={cn("grid transition-[grid-template-rows,opacity] duration-[180ms] ease-ad", leaving ? "pointer-events-none grid-rows-[0fr] opacity-0" : "grid-rows-[1fr]")}>
       <div className="min-h-0 overflow-hidden">
         <div className="pb-2">
           <div className={cn("relative isolate flex min-h-[calc(var(--ad-control-h)+var(--ad-nest)*2)] items-center gap-3 overflow-hidden rounded-item bg-fill pr-1.5", f.thumb ? "p-nest" : "py-1.5 pl-3")}>
@@ -210,18 +210,19 @@ export function Dropzone({ onFiles, accept, multiple = true, files = [], onRemov
   const remove = useDoubleTapGuard(onRemove);
 
   const [gone, setGone] = React.useState<{ file: DropFile; index: number }[]>([]);
-  const before = React.useRef(files);
-  const ids = files.map((f) => f.id).join("\n");
-  React.useLayoutEffect(() => {
-    const now = new Set(ids ? ids.split("\n") : []);
-    const left = before.current.flatMap((file, index) => (now.has(file.id) ? [] : [{ file, index }]));
-    before.current = files;
-    for (const { file } of left) known.current.delete(file.id);
-    if (!left.length || prefersReducedMotion()) return;
-    setGone((g) => [...g, ...left]);
-    window.setTimeout(() => setGone((g) => g.filter((x) => !left.some((l) => l.file.id === x.file.id))), 240);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ids]);
+  const [before, setBefore] = React.useState(files);
+  if (before !== files) {
+    const now = new Set(files.map((f) => f.id));
+    const left = before.flatMap((file, index) => (now.has(file.id) ? [] : [{ file, index }]));
+    setBefore(files);
+    if (left.length && !prefersReducedMotion()) setGone((g) => [...g, ...left]);
+  }
+  React.useEffect(() => {
+    for (const { file } of gone) known.current.delete(file.id);
+    if (!gone.length) return;
+    const t = window.setTimeout(() => setGone((g) => g.filter((x) => !gone.includes(x))), 180);
+    return () => window.clearTimeout(t);
+  }, [gone]);
   const rows: { file: DropFile; leaving?: boolean }[] = files.map((file) => ({ file }));
   for (const g of [...gone].sort((a, b) => a.index - b.index)) {
     if (!rows.some((r) => r.file.id === g.file.id)) rows.splice(Math.min(g.index, rows.length), 0, { file: g.file, leaving: true });

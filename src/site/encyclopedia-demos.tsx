@@ -12,7 +12,7 @@ import { Chip } from "@/components/ui/status";
 import { InputOTP, type InputOTPStatus } from "@/components/ui/input-otp";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Kbd } from "@/components/ui/kbd";
-import { Menu, MenuItem, MenuSub } from "@/components/ui/menu";
+import { Menu, MenuGroup, MenuItem, MenuSub } from "@/components/ui/menu";
 import { InlineEdit, grouped } from "@/components/ui/inline-edit";
 import { Table, TBody, TD, TH, THead, TRow } from "@/components/ui/table";
 
@@ -159,12 +159,20 @@ function Stepper({ slide }: { slide: boolean }) {
         </div>
       </div>
       <div className="flex gap-gap">
-        <Button icon aria-label="Back" disabled={state.i === 0} onClick={() => go(-1)}>
-          <ChevronLeft />
-        </Button>
-        <Button icon aria-label="Next" disabled={state.i === STEPS.length - 1} onClick={() => go(1)}>
-          <ChevronRight />
-        </Button>
+        <Tooltip content={state.i === 0 ? "First step" : "Back"}>
+          <span className="inline-flex rounded-control focus-visible:bg-fill-strong" tabIndex={state.i === 0 ? 0 : undefined}>
+            <Button icon aria-label="Back" disabled={state.i === 0} onClick={() => go(-1)}>
+              <ChevronLeft />
+            </Button>
+          </span>
+        </Tooltip>
+        <Tooltip content={state.i === STEPS.length - 1 ? "Last step" : "Next"}>
+          <span className="inline-flex rounded-control focus-visible:bg-fill-strong" tabIndex={state.i === STEPS.length - 1 ? 0 : undefined}>
+            <Button icon aria-label="Next" disabled={state.i === STEPS.length - 1} onClick={() => go(1)}>
+              <ChevronRight />
+            </Button>
+          </span>
+        </Tooltip>
       </div>
     </div>
   );
@@ -207,7 +215,7 @@ function HeightAuto() {
     <div className="grid gap-1 text-ink-muted">
       <span>JNE Reguler, 2–3 days</span>
       <span>Jl. Riau 12, Bandung</span>
-      <span>Rp 18.000</span>
+      <span>{formatRp(18000)}</span>
     </div>
   );
   return (
@@ -217,6 +225,7 @@ function HeightAuto() {
         <div className="grid w-full">
           <button
             type="button"
+            aria-expanded={open}
             onClick={() => setOpen((o) => !o)}
             className="flex h-row cursor-pointer items-center rounded-item px-2.5 text-left font-medium hover:bg-fill focus-visible:bg-fill"
           >
@@ -343,12 +352,21 @@ function DeltaDigits() {
 
 function Ticker({ tabular }: { tabular: boolean }) {
   const [v, setV] = React.useState(1481200);
+  const ref = React.useRef<HTMLSpanElement>(null);
   React.useEffect(() => {
-    const id = window.setInterval(() => setV((x) => x + Math.round(Math.random() * 900) * 1000 - 300000), 450);
-    return () => window.clearInterval(id);
+    let on = false;
+    const io = new IntersectionObserver(([e]) => (on = e.isIntersecting));
+    if (ref.current) io.observe(ref.current);
+    const id = window.setInterval(() => {
+      if (on && !document.hidden) setV((x) => x + Math.round(Math.random() * 900) * 1000 - 300000);
+    }, 450);
+    return () => {
+      window.clearInterval(id);
+      io.disconnect();
+    };
   }, []);
   return (
-    <span className="text-heading font-semibold" style={{ fontVariantNumeric: tabular ? "tabular-nums" : "proportional-nums" }}>
+    <span ref={ref} className="text-heading font-semibold" style={{ fontVariantNumeric: tabular ? "tabular-nums" : "proportional-nums" }}>
       {formatRp(v)}
     </span>
   );
@@ -670,14 +688,15 @@ function SafeTriangle() {
           <MenuItem>Email</MenuItem>
         </MenuSub>
         <MenuItem icon={Copy}>Duplicate</MenuItem>
-        <MenuItem icon={Trash2}>Delete…</MenuItem>
+        <MenuGroup>
+          <MenuItem icon={Trash2}>Delete…</MenuItem>
+        </MenuGroup>
       </Menu>
       <span className="text-ink-muted">Open Share, then move down to it diagonally</span>
     </Cell>
   );
 }
 
-/** Rule id → demo. Only rules where trying it teaches more than reading it. */
 /** Click a price: the box, the text and the right edge stay put; "Rp" stays fixed and the dots regroup as you type. */
 function EditInPlace() {
   const [rows, setRows] = React.useState([
@@ -714,6 +733,7 @@ function EditInPlace() {
   );
 }
 
+/** Rule id → demo. Only rules where trying it teaches more than reading it. */
 export const DEMOS: Record<string, () => React.ReactNode> = {
   "motion.press-scale": PressScale,
   "motion.enter-scale": EnterScale,

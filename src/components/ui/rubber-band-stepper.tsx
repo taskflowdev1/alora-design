@@ -32,7 +32,7 @@ const CSS = `
   border-radius: max(0px, calc(var(--ad-radius-card) - ${INSET}px - var(--ad-rubber-press)));
   transition: background-color 150ms var(--ad-ease);
 }
-@media (hover: hover) { .ad-rubber-hit:hover:not(:disabled) > .ad-rubber-fill { background: var(--ad-fill-strong); } }
+@media (hover: hover) and (pointer: fine) { .ad-rubber-hit:hover:not(:disabled) > .ad-rubber-fill { background: var(--ad-fill-strong); } }
 .ad-rubber-hit:focus-visible > .ad-rubber-fill, .ad-rubber-hit:active:not(:disabled) > .ad-rubber-fill { background: var(--ad-fill-strong); }
 .ad-rubber-hit > svg { position: relative; transition: scale 150ms var(--ad-ease); }
 .ad-rubber-hit:active:not(:disabled) > svg { scale: 0.88; }

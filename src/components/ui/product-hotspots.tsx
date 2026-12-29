@@ -21,7 +21,7 @@ const STYLES = `
 .ad-hs-dot[aria-expanded="true"] svg { rotate: 45deg; }
 .ad-hs-dot:focus-visible { background: var(--ad-fill-strong); color: var(--ad-ink); }
 .ad-hs-dot:active { scale: 0.92; }
-@media (hover: hover) { .ad-hs-dot:hover:not(:active) { scale: 1.12; } }
+@media (hover: hover) and (pointer: fine) { .ad-hs-dot:hover:not(:active) { scale: 1.12; } }
 @keyframes ad-hs-pulse {
   0% { transform: scale(1); opacity: 0.6; }
   62%, 100% { transform: scale(2.4); opacity: 0; }

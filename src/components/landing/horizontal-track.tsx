@@ -52,7 +52,7 @@ export function HorizontalTrack({ children, top = "0px", height, panelWidth = "m
   const barRef = React.useRef<HTMLDivElement>(null);
   const plain = useMatch("(max-width: 639px), (prefers-reduced-motion: reduce)");
   const [travel, setTravel] = React.useState(0);
-  const pinHeight = height ?? `calc(100dvh - ${top})`;
+  const pinHeight = height ?? `calc(100svh - ${top})`;
   React.useEffect(() => {
     const el = ref.current;
     const pin = pinRef.current;

@@ -73,6 +73,8 @@ export function StockBattery({ product = "Gelas kopi tanah liat", value, default
     onValueChange?.(v);
   };
 
+  const focusRow = () => row.current?.focus({ preventScroll: true });
+
   const fromPointer = (e: React.PointerEvent<HTMLDivElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
     const f = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
@@ -114,6 +116,7 @@ export function StockBattery({ product = "Gelas kopi tanah liat", value, default
           data-paused={paused}
           onKeyDown={onKey}
           onPointerDown={(e) => {
+            if (e.button !== 0) return;
             e.currentTarget.setPointerCapture(e.pointerId);
             setDragging(true);
             fromPointer(e);
@@ -143,7 +146,13 @@ export function StockBattery({ product = "Gelas kopi tanah liat", value, default
         <span aria-hidden className="h-6 w-1.5 shrink-0 rounded-small bg-fill" />
       </div>
       <div className="flex items-center gap-gap">
-        <Button onClick={() => set(stock - sellStep)} disabled={out}>
+        <Button
+          onClick={() => {
+            set(stock - sellStep);
+            if (stock <= sellStep) focusRow();
+          }}
+          disabled={out}
+        >
           Sell {formatNumber(sellStep)}
         </Button>
         <Button
@@ -151,6 +160,7 @@ export function StockBattery({ product = "Gelas kopi tanah liat", value, default
           onClick={() => {
             set(capacity);
             onRestock?.();
+            focusRow();
           }}
           disabled={stock === capacity}
         >
@@ -163,9 +173,12 @@ export function StockBattery({ product = "Gelas kopi tanah liat", value, default
             variant="ghost"
             icon
             aria-label="Reset"
-            onClick={() => set(start)}
+            onClick={() => {
+              set(start);
+              focusRow();
+            }}
             tabIndex={stock === start ? -1 : undefined}
-            className={cn("text-ink-muted transition-[opacity,scale] duration-[160ms]", stock === start && "pointer-events-none opacity-0")}
+            className={cn("text-ink-muted transition-[opacity,scale,visibility] duration-[160ms]", stock === start && "invisible opacity-0")}
           >
             <RotateCcw strokeWidth={1.75} />
           </Button>

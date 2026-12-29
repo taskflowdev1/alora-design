@@ -53,7 +53,7 @@ export function PeriodStepper({ value, period, onValueChange, max, className }: 
           <ChevronLeft />
         </Button>
       </Tooltip>
-      <span className="inline-flex h-control min-w-32 items-center justify-center px-1 text-body tabular-nums text-ink">
+      <span className="inline-flex h-control min-w-32 items-center justify-center whitespace-nowrap px-1 text-body tabular-nums text-ink">
         {periodLabel(value, period)}
       </span>
       <Tooltip content={nextDisabled ? "No later period" : periodLabel(next, period)}>

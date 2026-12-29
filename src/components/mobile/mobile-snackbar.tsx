@@ -87,7 +87,7 @@ export function MobileSnackbar({ open, onOpenChange, message, action, duration =
         }}
         className={cn(
           "ad-on-dark flex min-h-touch w-full max-w-[480px] touch-none select-none items-center gap-3 rounded-[calc(var(--ad-radius-control)+6px)] bg-side-raised p-1.5 pl-4 text-[15px] text-side-ink shadow-dialog transition-[transform,opacity] duration-[200ms] ease-ad",
-          open ? "pointer-events-auto animate-[ad-snack-in_260ms_var(--ad-ease-page)]" : "pointer-events-none animate-[ad-snack-out_200ms_ease-in_forwards]",
+          open ? "pointer-events-auto animate-[ad-snack-in_260ms_var(--ad-ease-page)]" : "pointer-events-none animate-[ad-snack-out_200ms_var(--ad-ease)_forwards]",
           className,
         )}
       >
@@ -98,7 +98,7 @@ export function MobileSnackbar({ open, onOpenChange, message, action, duration =
             type="button"
             onPointerDown={(e) => e.stopPropagation()}
             onClick={() => open && (view.action!.onClick(), onOpenChange(false))}
-            className="h-touch shrink-0 cursor-pointer rounded-control bg-fill px-3.5 text-[15px] font-semibold text-ink ad-press focus-visible:bg-fill-strong active:scale-[0.97] data-pressed:scale-[0.97] [@media(hover:hover)]:hover:bg-fill-strong"
+            className="h-touch shrink-0 cursor-pointer whitespace-nowrap rounded-control bg-fill px-3.5 text-[15px] font-semibold text-ink ad-press focus-visible:bg-fill-strong active:scale-[0.97] data-pressed:scale-[0.97] [@media(hover:hover)]:hover:bg-fill-strong"
           >
             {view.action.label}
           </button>

@@ -200,7 +200,7 @@ function ProductEditor({ product: p, open, onOpenChange, isNew = false }: { prod
         open={open}
         onOpenChange={onOpenChange}
         title={isNew ? "New product" : "Edit product"}
-        saveLabel={isNew ? "Add product" : "Save"}
+        saveLabel={isNew ? "Add product" : "Save product"}
         dirty={dirty}
         onSave={() => {
           if (!name.trim()) {
@@ -333,7 +333,7 @@ export function StockCountScreen({ back }: ScreenProps) {
         message="Stock at Kemang will match what you counted."
         actions={[
           { label: "Keep counting", tone: "cancel" },
-          { label: "Save", tone: "primary", onSelect: () => (nav.pop(), nav.snack(`Count saved, ${counted.length} items`)) },
+          { label: "Save count", tone: "primary", onSelect: () => (nav.pop(), nav.snack(`Count saved, ${counted.length} items`)) },
         ]}
       />
     </>

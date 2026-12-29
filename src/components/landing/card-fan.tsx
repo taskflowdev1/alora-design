@@ -17,7 +17,8 @@ export interface CardFanProps {
 const CSS = `
 .ad-fan-card { position: absolute; left: 50%; top: 0; transform-origin: 50% var(--ad-fan-pivot, 900px); translate: -50% 0; rotate: 0deg; opacity: 0; transition: rotate 700ms cubic-bezier(0.22, 1, 0.36, 1), translate 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease-out; transition-delay: calc(var(--i) * 70ms), 0ms, calc(var(--i) * 70ms); }
 .ad-fan[data-in] .ad-fan-card { rotate: calc(var(--o) * var(--ad-fan-spread, 8deg)); opacity: 1; }
-.ad-fan[data-in] .ad-fan-card:is(:hover, :focus-within) { translate: -50% -28px; z-index: 50 !important; transition-delay: 0ms; }
+.ad-fan[data-in] .ad-fan-card:focus-within { translate: -50% -28px; z-index: 50 !important; transition-delay: 0ms; }
+@media (hover: hover) and (pointer: fine) { .ad-fan[data-in] .ad-fan-card:hover { translate: -50% -28px; z-index: 50 !important; transition-delay: 0ms; } }
 .ad-fan[data-settled] .ad-fan-card { transition-delay: 0ms; }
 @media (prefers-reduced-motion: reduce) {
   .ad-fan-card { transition: opacity 200ms ease-out; transition-delay: 0ms; rotate: calc(var(--o) * var(--ad-fan-spread, 8deg)); }

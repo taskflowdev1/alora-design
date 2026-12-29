@@ -143,7 +143,7 @@ function scrollRoot(el: HTMLElement) {
  * window in a photo instead.
  * Mist pauses off screen; reduced motion keeps everything still.
  */
-export function SceneHero({ title, actions, children, time = "day", rise = 72, horizon = 0.56, mist = true, image, imagePosition = "50% 50%", height = "clamp(560px, 92dvh, 880px)", as: Heading = "h1", className }: SceneHeroProps) {
+export function SceneHero({ title, actions, children, time = "day", rise = 72, horizon = 0.56, mist = true, image, imagePosition = "50% 50%", height = "clamp(560px, 92svh, 880px)", as: Heading = "h1", className }: SceneHeroProps) {
   const ref = React.useRef<HTMLElement>(null);
   React.useEffect(() => {
     const el = ref.current;
@@ -201,7 +201,7 @@ export function SceneHero({ title, actions, children, time = "day", rise = 72, h
             className="ad-scene-layer pointer-events-none absolute inset-x-0 -top-[12%] h-[112%] w-full object-cover"
             style={{ objectPosition: imagePosition, "--ad-scene-depth": 10 } as React.CSSProperties}
           />
-          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[62%]" style={{ background: "linear-gradient(to bottom, color-mix(in oklab, var(--ad-scene-low) 88%, transparent) 0%, color-mix(in oklab, var(--ad-scene-low) 70%, transparent) 45%, transparent 100%)" }} />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[62%]" style={{ background: "linear-gradient(to bottom, color-mix(in oklab, var(--ad-scene-low) 88%, transparent) 0%, color-mix(in oklab, var(--ad-scene-low) 84%, transparent) 20%, color-mix(in oklab, var(--ad-scene-low) 74%, transparent) 40%, color-mix(in oklab, var(--ad-scene-low) 54%, transparent) 58%, color-mix(in oklab, var(--ad-scene-low) 30%, transparent) 75%, color-mix(in oklab, var(--ad-scene-low) 10%, transparent) 90%, transparent 100%)" }} />
         </>
       ) : (
         <svg aria-hidden="true" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax slice" className="ad-scene-layer pointer-events-none absolute inset-0 size-full" style={{ "--ad-scene-depth": 22 } as React.CSSProperties}>
@@ -219,7 +219,7 @@ export function SceneHero({ title, actions, children, time = "day", rise = 72, h
         </svg>
       )}
       <div className="relative z-10 mx-auto grid max-w-[min(92%,980px)] justify-items-center gap-[clamp(20px,3.4cqw,36px)] pt-[clamp(48px,9cqw,112px)] text-center">
-        <Heading className="ad-scene-title m-0 text-[length:clamp(36px,7.2cqw,104px)] font-semibold leading-[0.98] tracking-[-0.045em]" style={{ color: "var(--ad-scene-ink)" }}>
+        <Heading className="ad-scene-title m-0 text-balance text-[length:clamp(36px,7.2cqw,104px)] font-semibold leading-[0.98] tracking-[-0.045em]" style={{ color: "var(--ad-scene-ink)" }}>
           {title}
         </Heading>
         {actions && <div className="ad-scene-title flex flex-wrap justify-center gap-2 [animation-delay:90ms]">{actions}</div>}

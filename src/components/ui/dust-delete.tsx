@@ -404,7 +404,7 @@ export function DustDelete({ title = "Gelas kopi tanah liat", price = "Rp 89.000
         </button>
       </div>
       <canvas ref={canvasRef} aria-hidden className={cn("pointer-events-none absolute", !dusting && "hidden")} />
-      <div className="ad-dust-undo absolute inset-0 grid place-items-center">
+      <div aria-hidden={!gone} className="ad-dust-undo absolute inset-0 grid place-items-center">
         <button ref={undoRef} type="button" className={buttonClass()} tabIndex={gone ? undefined : -1} onClick={undo}>
           <RotateCcw strokeWidth={1.75} aria-hidden />
           {undoLabel}

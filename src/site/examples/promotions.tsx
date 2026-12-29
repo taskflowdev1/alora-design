@@ -160,7 +160,7 @@ export function Promotions() {
             </DialogClose>
             <DialogClose asChild>
               <Button variant="primary" onClick={() => toast("Promotion scheduled")}>
-                Schedule
+                Schedule promotion
               </Button>
             </DialogClose>
           </>

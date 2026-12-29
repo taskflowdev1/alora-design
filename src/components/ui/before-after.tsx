@@ -184,10 +184,10 @@ export function BeforeAfter({
         <img src={before} alt={`${alt}, ${beforeLabel.toLowerCase()}`} draggable={false} style={{ filter: beforeFilter }} className="absolute inset-0 size-full object-cover" />
       </div>
 
-      <span aria-hidden className={cn("ad-ba-tag pointer-events-none absolute left-3 top-3 rounded-item bg-surface px-bubble-sm py-1 text-small font-medium text-ink shadow-sel", value < 0.16 && "opacity-0")}>
+      <span aria-hidden className={cn("ad-ba-tag pointer-events-none absolute left-3 top-3 rounded-item bg-surface px-bubble-sm py-1 whitespace-nowrap text-small font-medium text-ink shadow-sel", value < 0.16 && "opacity-0")}>
         {beforeLabel}
       </span>
-      <span aria-hidden className={cn("ad-ba-tag pointer-events-none absolute right-3 top-3 rounded-item bg-surface px-bubble-sm py-1 text-small font-medium text-ink shadow-sel", value > 0.84 && "opacity-0")}>
+      <span aria-hidden className={cn("ad-ba-tag pointer-events-none absolute right-3 top-3 rounded-item bg-surface px-bubble-sm py-1 whitespace-nowrap text-small font-medium text-ink shadow-sel", value > 0.84 && "opacity-0")}>
         {afterLabel}
       </span>
 

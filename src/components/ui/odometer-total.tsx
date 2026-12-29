@@ -197,6 +197,7 @@ export function OdometerTotal({ label = "Sales today", unit = "Rp", value, defau
   const [inner, setInner] = React.useState(defaultValue);
   const shown = value ?? inner;
   const [start] = React.useState(shown);
+  const actions = React.useRef<HTMLDivElement>(null);
   const places = String(Math.max(fitTo ?? start * 10, shown, 1)).length;
   const em = places * 0.6 + groupsIn(places) * SEP + (unit ? unit.length * 0.22 + 0.2 : 0);
 
@@ -222,7 +223,7 @@ export function OdometerTotal({ label = "Sales today", unit = "Rp", value, defau
         </div>
       </div>
       {steps.length ? (
-        <div className="flex items-center gap-gap">
+        <div ref={actions} className="flex items-center gap-gap">
           <div className="flex min-w-0 flex-1 flex-wrap gap-gap">
             {steps.map((s) => (
               <Button key={s} size="sm" className="tabular-nums" aria-label={`${s < 0 ? "Take off" : "Add"} ${formatRp(Math.abs(s))}`} onClick={() => set(shown + s)}>
@@ -236,8 +237,11 @@ export function OdometerTotal({ label = "Sales today", unit = "Rp", value, defau
               variant="ghost"
               icon
               aria-label="Reset"
-              onClick={() => set(start)}
-              className={cn("text-ink-muted transition-[opacity,scale] duration-[160ms]", shown === start && "pointer-events-none opacity-0")}
+              onClick={() => {
+                set(start);
+                actions.current?.querySelector("button")?.focus({ preventScroll: true });
+              }}
+              className={cn("text-ink-muted transition-[opacity,scale,visibility] duration-[160ms]", shown === start && "invisible opacity-0")}
               tabIndex={shown === start ? -1 : undefined}
             >
               <RotateCcw strokeWidth={1.75} />

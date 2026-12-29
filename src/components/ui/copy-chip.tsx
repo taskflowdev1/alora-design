@@ -57,7 +57,7 @@ function CopyMorph({ done, size }: { done: boolean; size: number }) {
         d="M4 12.5 9.5 18 20 6.5"
         pathLength={1}
         strokeDasharray="1 1"
-        className={cn(STROKE, "duration-[240ms]", done ? "opacity-100 [stroke-dashoffset:0] delay-[110ms]" : "opacity-0 [stroke-dashoffset:1]")}
+        className={cn(STROKE, "duration-[180ms]", done ? "opacity-100 [stroke-dashoffset:0] delay-[110ms]" : "opacity-0 [stroke-dashoffset:1]")}
       />
     </svg>
   );

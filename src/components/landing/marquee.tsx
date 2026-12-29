@@ -22,7 +22,8 @@ export interface MarqueeProps {
 const CSS = `
 .ad-marquee-track { animation: ad-marquee var(--ad-marquee-t, 40s) linear infinite; }
 .ad-marquee[data-reverse] .ad-marquee-track { animation-direction: reverse; }
-.ad-marquee[data-offscreen] .ad-marquee-track, .ad-marquee[data-hover-pause]:hover .ad-marquee-track { animation-play-state: paused; }
+.ad-marquee[data-offscreen] .ad-marquee-track { animation-play-state: paused; }
+@media (hover: hover) and (pointer: fine) { .ad-marquee[data-hover-pause]:hover .ad-marquee-track { animation-play-state: paused; } }
 @keyframes ad-marquee { to { transform: translate3d(calc(var(--ad-marquee-w, 0px) * -1), 0, 0); } }
 @media (prefers-reduced-motion: reduce) {
   .ad-marquee { overflow-x: auto; scrollbar-width: none; }

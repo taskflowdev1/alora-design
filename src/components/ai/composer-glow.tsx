@@ -130,10 +130,10 @@ const GRAIN = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'
 const CSS = `
 .ad-glow { position: relative; isolation: isolate; border-radius: var(--glow-r); --glow: var(--ad-brand); --glow-hot: color-mix(in oklab, var(--ad-brand) 62%, white); --glow-halo: color-mix(in srgb, var(--ad-brand) 56%, transparent); }
 .ad-glow-fx { position: absolute; inset: 0; pointer-events: none; }
-.ad-glow-halo { position: absolute; inset: calc(var(--halo) * -1.8); z-index: -1; opacity: var(--halo-hi); -webkit-mask-image: ${GRAIN}; -webkit-mask-size: 128px 128px; mask-image: ${GRAIN}; mask-size: 128px 128px; transition: opacity 400ms ease-out; }
+.ad-glow-halo { position: absolute; inset: calc(var(--halo) * -1.8); z-index: -1; opacity: var(--halo-hi); -webkit-mask-image: ${GRAIN}; -webkit-mask-size: 128px 128px; mask-image: ${GRAIN}; mask-size: 128px 128px; transition: opacity 400ms var(--ad-ease); }
 .ad-glow-halo::before, .ad-glow-halo > span { content: ""; position: absolute; inset: calc(var(--halo) * 1.35); border-radius: calc(var(--glow-r) + var(--halo) * .45); filter: blur(calc(var(--halo) * .4)); }
 .ad-glow-halo::before { background: var(--glow-halo); }
-.ad-glow-halo > span { display: block; overflow: hidden; opacity: 0; transition: opacity 500ms ease-out; }
+.ad-glow-halo > span { display: block; overflow: hidden; opacity: 0; transition: opacity 400ms var(--ad-ease); }
 .ad-glow-halo > span::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 200%; background: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--glow) 70%, transparent) 12%, transparent 25% 50%, color-mix(in srgb, var(--glow) 70%, transparent) 62%, transparent 75% 100%); animation: ad-glow-drift 4s linear infinite paused; }
 .ad-glow-ring { position: absolute; inset: 0; z-index: 1; border: 1px solid transparent; border-radius: var(--glow-r); background: linear-gradient(180deg, color-mix(in srgb, var(--glow-hot) var(--ring-top), transparent), color-mix(in srgb, var(--glow) 14%, transparent) 55%, color-mix(in srgb, var(--glow) 26%, transparent)) border-box; -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0) border-box; -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0) border-box; }
 .ad-glow[data-breathe] .ad-glow-halo { animation: ad-glow-breathe var(--pulse) ease-in-out infinite alternate; }

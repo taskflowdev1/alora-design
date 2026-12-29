@@ -1,5 +1,5 @@
 import * as React from "react";
-import { ArrowRight, Play } from "react-feather";
+import { Play } from "react-feather";
 import { cn, prefersReducedMotion } from "@/lib/ad";
 import { Button } from "@/components/ui/button";
 import { SceneHero } from "@/components/landing/scene-hero";
@@ -153,7 +153,6 @@ export function InlineObjectsHeadline() {
       </p>
       <Button variant="primary">
         Count my shops
-        <ArrowRight />
       </Button>
     </div>
   );

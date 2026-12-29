@@ -607,7 +607,7 @@ Files: `src/components/ui/combobox.tsx`. Installs too: `select`.
 | `searchPlaceholder` | `string` | `"Search"` |  |
 | `empty` | `string` | `"No match"` |  |
 | `onCreate` | `((label: string) => string \| Promise<string>)` |  | Offers to create what was typed when no option has that name. Add the option and return its value. |
-| `createLabel` | `((label: string) => string)` | `(label) => `Create "${label}"`` | The create row's text. |
+| `createLabel` | `((label: string) => string)` | `(label) => `Create “${label}”`` | The create row's text. |
 | `inline` | `boolean` |  | Show the field and list in place, at a fixed height, instead of in a dropdown. |
 | `listHeight` | `number` | `216` | Height of the inline list, in px. |
 | `className` | `string` |  |  |
@@ -5304,7 +5304,7 @@ Sliders on its page:
 | `mist` | `boolean` | `true` | Mist drifts slowly across the valley. |
 | `image` | `string` |  | A photo for the place instead of the drawn ridges: it fills the hero, drifts on scroll and fades to the sky behind the headline. |
 | `imagePosition` | `string` | `"50% 50%"` | Which part of the photo stays in view when it is cropped (CSS object-position). |
-| `height` | `string` | `"clamp(560px, 92dvh, 880px)"` | The hero's height (CSS length). |
+| `height` | `string` | `"clamp(560px, 92svh, 880px)"` | The hero's height (CSS length). |
 | `as` | `"h1" \| "h2"` | `"h1"` | The headline's element. |
 | `className` | `string` |  |  |
 
@@ -5534,7 +5534,7 @@ Files: `src/components/landing/pinned-story.tsx`.
 | `beats` (required) | `StoryBeat[]` |  | Three to six beats, in order. |
 | `stage` (required) | `(active: number, progress: number) => ReactNode` |  | The stage that stays put while the beats change: draw it for the active beat (and its 0–1 progress to scrub with). |
 | `top` | `string` | `"0px"` | Where the pinned screen sticks, below a sticky header (CSS length). |
-| `beatLength` | `string` | `"90dvh"` | Scroll distance per beat (CSS length). About one screen keeps every beat a visible change. |
+| `beatLength` | `string` | `"90svh"` | Scroll distance per beat (CSS length). About one screen keeps every beat a visible change. |
 | `height` | `string` |  | The pinned screen's height (CSS length). |
 | `label` | `string` | `"Progress"` | Name for the progress ticks. |
 | `className` | `string` |  |  |

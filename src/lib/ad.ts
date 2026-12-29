@@ -25,7 +25,7 @@ export const skeletonFill = (onFill?: boolean) => cn("animate-ad-pulse", onFill 
 export const skeletonText = (onFill?: boolean) => cn("ad-skel", onFill ? "after:bg-fill-strong" : "after:bg-fill dark:after:bg-fill-strong");
 /** A removable chip inside a field. Surface, so it still reads when the field darkens or lightens on hover and focus. */
 export const fieldChipClass =
-  "inline-flex h-[calc(var(--ad-control-h)-var(--ad-nest)*2)] items-center gap-1 rounded-item bg-surface pl-bubble-sm pr-1 text-body text-ink shadow-sel";
+  "inline-flex h-[calc(var(--ad-control-h)-var(--ad-nest)*2)] items-center gap-1 whitespace-nowrap rounded-item bg-surface pl-bubble-sm pr-1 text-body text-ink shadow-sel";
 
 /** The one locale for figures: "12.400.000", "48,2". Change it here and every component follows. */
 export const LOCALE = "id-ID";

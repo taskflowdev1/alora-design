@@ -273,7 +273,7 @@ export function NotesTile({ className }: { className?: string }) {
           For{" "}
           <HoverCard
             trigger={
-              <a href="#customer" onClick={(e) => e.preventDefault()} className="rounded-small font-medium text-ink hover:bg-fill focus-visible:bg-fill">
+              <a href="#customer" onClick={(e) => e.preventDefault()} className="-mx-1 px-1 rounded-small font-medium text-ink hover:bg-fill focus-visible:bg-fill">
                 {o.customer}
               </a>
             }

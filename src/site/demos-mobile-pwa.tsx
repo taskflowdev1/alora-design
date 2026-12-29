@@ -127,7 +127,7 @@ self.addEventListener("message", (e) => e.data?.type === "SKIP_WAITING" && self.
     render: () => <ScanScene />,
     usage: () => `const cam = useCameraScan({ onCode: addToCount });
 
-<Button onClick={cam.start}>Camera</Button>
+<Button onClick={cam.start}>Open camera</Button>
 <MobileScanner onScan={addToCount} camera={cam.status === "idle" ? undefined : cam.video} />`,
   },
   "mobile-wake-lock": {

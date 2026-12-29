@@ -60,7 +60,7 @@ const SRC = {
       { label: "Senopati", value: "1 order" },
       { label: "Darmo", value: "1 order" },
       { label: "Oldest", value: "RMB-24761, 3 days" },
-      { label: "Value", value: "Rp 2.914.000" },
+      { label: "Value", value: "Rp\u00a02.914.000" },
     ],
   },
   gelas: {
@@ -69,7 +69,7 @@ const SRC = {
     kind: "product",
     fields: [
       { label: "SKU", value: "RMB-GL-014" },
-      { label: "Price", value: "Rp 89.000" },
+      { label: "Price", value: "Rp\u00a089.000" },
       { label: "Kemang", value: "2 left" },
       { label: "Dago", value: "9 left" },
       { label: "Senopati", value: "4 left" },
@@ -90,10 +90,10 @@ const SRC = {
     title: "Shopee payout",
     kind: "payout",
     fields: [
-      { label: "Amount", value: "Rp 12.400.000" },
+      { label: "Amount", value: "Rp\u00a012.400.000" },
       { label: "Landed", value: "Today, 09:12" },
       { label: "Orders", value: "86" },
-      { label: "Fees", value: "Rp 558.000" },
+      { label: "Fees", value: "Rp\u00a0558.000" },
     ],
   },
   tiktok: {
@@ -101,7 +101,7 @@ const SRC = {
     title: "TikTok Shop payout",
     kind: "payout",
     fields: [
-      { label: "Amount", value: "Rp 4.180.000" },
+      { label: "Amount", value: "Rp\u00a04.180.000" },
       { label: "Due", value: "Tomorrow" },
       { label: "Orders", value: "31" },
     ],
@@ -111,9 +111,9 @@ const SRC = {
     title: "Today’s sales",
     kind: "report",
     fields: [
-      { label: "Sales", value: "Rp 48.200.000" },
+      { label: "Sales", value: "Rp\u00a048.200.000" },
       { label: "Orders", value: "312" },
-      { label: "Basket", value: "Rp 154.600" },
+      { label: "Basket", value: "Rp\u00a0154.600" },
       { label: "To ship", value: "18" },
       { label: "Cancelled", value: "4" },
     ],
@@ -123,7 +123,7 @@ const SRC = {
     title: "Rimba Kemang",
     kind: "shop",
     fields: [
-      { label: "Sales today", value: "Rp 12.400.000" },
+      { label: "Sales today", value: "Rp\u00a012.400.000" },
       { label: "Orders", value: "58" },
       { label: "Manager", value: "Dewi Anggraini" },
     ],
@@ -134,7 +134,7 @@ const SRC = {
     kind: "product",
     fields: [
       { label: "SKU", value: "RMB-TP-040" },
-      { label: "Price", value: "Rp 329.000" },
+      { label: "Price", value: "Rp\u00a0329.000" },
       { label: "Stock", value: "6 left" },
     ],
   },
@@ -142,15 +142,15 @@ const SRC = {
 
 const PAYOUT_REPORT: AgentReport = {
   name: "Payout Rimba Dago, November.pdf",
-  meta: "2 pages · 84 KB",
+  meta: "2 pages · 84\u00a0KB",
   title: "Payout Rimba Dago, November",
   rows: [
-    ["Shopee, 16 Nov", "Rp 12.400.000"],
-    ["Shopee, 9 Nov", "Rp 9.860.000"],
-    ["TikTok Shop, 10 Nov", "Rp 3.920.000"],
-    ["Tokopedia, 6 Nov", "Rp 1.740.000"],
+    ["Shopee, 16 Nov", "Rp\u00a012.400.000"],
+    ["Shopee, 9 Nov", "Rp\u00a09.860.000"],
+    ["TikTok Shop, 10 Nov", "Rp\u00a03.920.000"],
+    ["Tokopedia, 6 Nov", "Rp\u00a01.740.000"],
   ],
-  total: ["Landed so far", "Rp 27.920.000"],
+  total: ["Landed so far", "Rp\u00a027.920.000"],
 };
 
 let seq = 0;
@@ -182,7 +182,7 @@ export const SEED_CHATS: AgentChat[] = [
     pinned: true,
     messages: [
       u("Did the Dago payout land?"),
-      a("Yes. **Rp 12.400.000** from Shopee landed at 09:12 [1]. TikTok Shop’s **Rp 4.180.000** is due tomorrow [2].", { sources: [SRC.shopee, SRC.tiktok] }),
+      a("Yes. **Rp\u00a012.400.000** from Shopee landed at 09:12 [1]. TikTok Shop’s **Rp\u00a04.180.000** is due tomorrow [2].", { sources: [SRC.shopee, SRC.tiktok] }),
       u("Make a PDF of November for the accountant"),
       a("Here it is, with every payout that has landed in November so far.", { report: PAYOUT_REPORT }),
     ],
@@ -227,7 +227,7 @@ export const SEED_CHATS: AgentChat[] = [
           status: "applied",
           changes: [
             { label: "Quantity", after: "48" },
-            { label: "Total", after: "Rp 2.736.000" },
+            { label: "Total", after: "Rp\u00a02.736.000" },
           ],
         },
       }),
@@ -240,22 +240,22 @@ export const SEED_CHATS: AgentChat[] = [
     group: "Last 7 days",
     messages: [
       u("How did 11.11 go?"),
-      a("Best day this year: **Rp 91.400.000**, up 38% on last 11.11.\n\n| Shop | Sales | Orders |\n|---|---|---|\n| Kemang | Rp 31.200.000 | 142 |\n| Senopati | Rp 24.800.000 | 118 |\n| Dago | Rp 19.700.000 | 96 |\n| Darmo | Rp 15.700.000 | 74 |\n\nTaplak meja tenun ikat sold out by 15:00 [1].", { sources: [SRC.taplak] }),
+      a("Best day this year: **Rp\u00a091.400.000**, up 38% on last 11.11.\n\n| Shop | Sales | Orders |\n|---|---|---|\n| Kemang | Rp\u00a031.200.000 | 142 |\n| Senopati | Rp\u00a024.800.000 | 118 |\n| Dago | Rp\u00a019.700.000 | 96 |\n| Darmo | Rp\u00a015.700.000 | 74 |\n\nTaplak meja tenun ikat sold out by 15:00 [1].", { sources: [SRC.taplak] }),
     ],
   },
   {
     id: "returns",
-    title: "Returns over Rp 500.000",
+    title: "Returns over Rp\u00a0500.000",
     when: "Sun",
     group: "Last 7 days",
-    messages: [u("Any returns over Rp 500.000 this week?"), a("Two, both at Senopati: a cracked vas set for **Rp 630.000** and a taplak in the wrong size for **Rp 658.000**. Both refunds are queued.")],
+    messages: [u("Any returns over Rp\u00a0500.000 this week?"), a("Two, both at Senopati: a cracked vas set for **Rp\u00a0630.000** and a taplak in the wrong size for **Rp\u00a0658.000**. Both refunds are queued.")],
   },
   {
     id: "courier",
     title: "Courier costs, October",
     when: "Sat",
     group: "Last 7 days",
-    messages: [u("What did couriers cost us in October?"), a("**Rp 6.240.000** across 1.180 parcels, about Rp 5.300 each. SiCepat carried 62% of them.")],
+    messages: [u("What did couriers cost us in October?"), a("**Rp\u00a06.240.000** across 1.180 parcels, about Rp\u00a05.300 each. SiCepat carried 62% of them.")],
   },
   {
     id: "best",
@@ -272,14 +272,14 @@ export const SEED_CHATS: AgentChat[] = [
     title: "Unpaid orders over 3 days",
     when: "Thu",
     group: "Last 7 days",
-    messages: [u("Which orders have been unpaid for over 3 days?"), a("**4 orders**, Rp 893.000 in total, three of them at Dago. Shopee cancels them automatically tomorrow at 12:00.")],
+    messages: [u("Which orders have been unpaid for over 3 days?"), a("**4 orders**, Rp\u00a0893.000 in total, three of them at Dago. Shopee cancels them automatically tomorrow at 12:00.")],
   },
   {
     id: "price",
     title: "Price check, rattan baskets",
     when: "5 Nov",
     group: "Earlier",
-    messages: [u("Are our rattan baskets priced right?"), a("Keranjang pandan besar at **Rp 239.000** sits 6% above the three closest listings on Shopee. It still outsells them, so I’d leave it.")],
+    messages: [u("Are our rattan baskets priced right?"), a("Keranjang pandan besar at **Rp\u00a0239.000** sits 6% above the three closest listings on Shopee. It still outsells them, so I’d leave it.")],
   },
   {
     id: "darmo",
@@ -293,14 +293,14 @@ export const SEED_CHATS: AgentChat[] = [
     title: "Weekly sales summary",
     when: "1 Nov",
     group: "Earlier",
-    messages: [u("Summarize last week"), a("**Rp 214.600.000** from 1.402 orders, up 9%. Kemang led, and Sunday was the strongest day.")],
+    messages: [u("Summarize last week"), a("**Rp\u00a0214.600.000** from 1.402 orders, up 9%. Kemang led, and Sunday was the strongest day.")],
   },
   {
     id: "fees",
     title: "Shopee fees, Q3",
     when: "28 Oct",
     group: "Earlier",
-    messages: [u("How much did Shopee take in Q3?"), a("**Rp 18.420.000**, or 4,5% of sales. That’s up from 4,1% in Q2 because of the new service fee.")],
+    messages: [u("How much did Shopee take in Q3?"), a("**Rp\u00a018.420.000**, or 4,5% of sales. That’s up from 4,1% in Q2 because of the new service fee.")],
   },
   {
     id: "old-count",
@@ -316,12 +316,12 @@ export const SEED_CHATS: AgentChat[] = [
     when: "3 Sep",
     group: "Earlier",
     archived: true,
-    messages: [u("Compare courier rates"), a("SiCepat stays cheapest under 2 kg. JNE wins above it.")],
+    messages: [u("Compare courier rates"), a("SiCepat stays cheapest under 2\u00a0kg. JNE wins above it.")],
   },
 ];
 
 const TODAY_TEXT =
-  "So far today: **Rp 48.200.000** from **312 orders** [1].\n\n| Shop | Sales |\n|---|---|\n| Kemang | Rp 12.400.000 |\n| Senopati | Rp 9.800.000 |\n| Dago | Rp 7.100.000 |\n\n18 orders still need to ship and 4 were cancelled.";
+  "So far today: **Rp\u00a048.200.000** from **312 orders** [1].\n\n| Shop | Sales |\n|---|---|\n| Kemang | Rp\u00a012.400.000 |\n| Senopati | Rp\u00a09.800.000 |\n| Dago | Rp\u00a07.100.000 |\n\n18 orders still need to ship and 4 were cancelled.";
 
 /** The reply a sent message gets, by what it asks about. */
 export function scriptFor(text: string): AgentScript {
@@ -348,7 +348,7 @@ export function scriptFor(text: string): AgentScript {
   if (/payout|transfer|paid|bayar|pdf|report/.test(t))
     return {
       steps: ["Reading payouts…", "Making the PDF…"],
-      text: "**Rp 12.400.000** from Shopee landed at 09:12 [1], and TikTok Shop’s **Rp 4.180.000** is due tomorrow [2]. Here’s November so far.",
+      text: "**Rp\u00a012.400.000** from Shopee landed at 09:12 [1], and TikTok Shop’s **Rp\u00a04.180.000** is due tomorrow [2]. Here’s November so far.",
       sources: [SRC.shopee, SRC.tiktok],
       report: PAYOUT_REPORT,
     };

@@ -35,7 +35,7 @@ export interface MarginWaterfallProps {
 const CSS = `
 .ad-wf-bar {
   position: absolute; left: 0; right: 0; border-radius: var(--ad-radius-small);
-  transition: top 460ms var(--ad-ease), height 460ms var(--ad-ease), opacity 160ms var(--ad-ease), clip-path 420ms var(--ad-ease);
+  transition: top 260ms var(--ad-ease), height 260ms var(--ad-ease), opacity 160ms var(--ad-ease), clip-path 260ms var(--ad-ease);
   transition-delay: 0ms, 0ms, 0ms, calc(var(--i) * 110ms);
 }
 .ad-wf[data-in="false"] .ad-wf-bar { clip-path: inset(0 0 100% 0 round var(--ad-radius-small)); }

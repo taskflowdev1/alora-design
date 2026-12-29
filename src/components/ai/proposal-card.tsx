@@ -27,7 +27,7 @@ export interface ProposalCardProps {
 }
 
 const CSS = `
-.ad-prop-part { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; width: max-content; interpolate-size: allow-keywords; transition: width 220ms var(--ad-ease), opacity 180ms var(--ad-ease), margin 220ms var(--ad-ease); }
+.ad-prop-part { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; width: max-content; interpolate-size: allow-keywords; transition: width 220ms var(--ad-ease), opacity 220ms var(--ad-ease), margin 220ms var(--ad-ease); }
 .ad-prop-part[data-gone] { width: 0; opacity: 0; margin-inline: 0; }
 .ad-prop-result { animation: ad-prop-in 220ms var(--ad-ease) both; }
 @keyframes ad-prop-in { from { opacity: 0; transform: translateY(3px); } }

@@ -37,7 +37,7 @@ const ICON: Record<SourceKind, React.ComponentType<{ size?: number | string; cla
 };
 
 const CSS = `
-.ad-src-pane { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 220ms var(--ad-ease), opacity 180ms var(--ad-ease); }
+.ad-src-pane { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 220ms var(--ad-ease), opacity 220ms var(--ad-ease); }
 .ad-src-pane[data-open] { grid-template-rows: 1fr; opacity: 1; }
 .ad-src-pane > div { min-height: 0; overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .ad-src-pane { transition: none; } }`;

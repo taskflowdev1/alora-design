@@ -736,7 +736,7 @@ export const DEMOS: Record<string, Demo> = {
     render: (p) => (
       <div className="grid w-full max-w-md gap-3">
         <Alert tone={p.tone as never} title="2 shops haven’t synced since 09:40" action={p.action ? <Button size="sm">Sync</Button> : undefined} />
-        <Alert tone="danger" title="Payout failed" action={p.action ? <Button size="sm">Open</Button> : undefined}>
+        <Alert tone="danger" title="Payout failed" action={p.action ? <Button size="sm">Fix account</Button> : undefined}>
           The bank rejected the account number. Check it in Settings.
         </Alert>
       </div>

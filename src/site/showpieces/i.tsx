@@ -11,6 +11,7 @@ import { Menu, MenuItem, MenuLabel } from "@/components/ui/menu";
 import { NotificationBell, type Notice } from "@/components/ui/notification-bell";
 import { StatusSelect } from "@/components/ui/status-select";
 import { Thumb } from "@/components/ui/thumb";
+import { Tooltip } from "@/components/ui/tooltip";
 import type { Demo } from "../demos";
 import { Mark, type TileDef } from "../mark";
 import type { ShowpieceMoment } from "./types";
@@ -22,8 +23,7 @@ const Play = ({ children }: { children: React.ReactNode }) => (
   </div>
 );
 
-/** A reset sits outside the piece, in a slot whose height is always kept, so nothing moves when it appears. */
-/** Start over. `inset` (a bento tile): it floats on the card's footer, so the card keeps the row's full height. */
+/** `inset` (a bento tile): the reset floats on the card's footer, so the card keeps the row's full height. Otherwise it sits below, in a slot whose height is always kept. */
 const Again = ({ show, onClick, inset }: { show: boolean; onClick: () => void; inset?: boolean }) => {
   const button = show ? (
     <Button size="sm" variant="ghost" onClick={onClick} className={cn("animate-[ad-fade-in_220ms_var(--ad-ease)_both]", inset && "absolute bottom-3 left-1/2 z-10 -translate-x-1/2")}>
@@ -45,7 +45,7 @@ const ALL_IDS = ORDERS.map((o) => o.id);
 const START_STATUS = Object.fromEntries(ORDERS.map((o) => [o.id, o.status]));
 const LIST_TOTAL = ORDERS.reduce((sum, o) => sum + o.total, 0);
 /** The gap between one row and the next in a wave, in ms. */
-const WAVE = 55;
+const WAVE = 30;
 
 function BulkOrders({ className, inset }: { className?: string; inset?: boolean }) {
   const [status, setStatus] = React.useState<Record<string, string>>(START_STATUS);
@@ -226,9 +226,11 @@ function KanbanScene({ className }: { className?: string }) {
             align="end"
             className="min-w-36"
             trigger={
-              <Button icon size="sm" variant="ghost" aria-label={`Move ${card.id}`} className="size-[24px] rounded-item">
-                <MoreHorizontal />
-              </Button>
+              <Tooltip content="Move">
+                <Button icon size="sm" variant="ghost" aria-label={`Move ${card.id}`} className="size-[24px] rounded-item">
+                  <MoreHorizontal />
+                </Button>
+              </Tooltip>
             }
           >
             <MenuLabel>Move to</MenuLabel>

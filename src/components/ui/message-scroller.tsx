@@ -19,6 +19,7 @@ export interface MessageScrollerProps {
  */
 export function MessageScroller({ children, watch, className }: MessageScrollerProps) {
   const box = React.useRef<HTMLDivElement>(null);
+  const latest = React.useRef<HTMLDivElement>(null);
   const pinned = React.useRef(true);
   const [away, setAway] = React.useState(false);
   useEdgeFade(box);
@@ -32,17 +33,21 @@ export function MessageScroller({ children, watch, className }: MessageScrollerP
     <div className={cn("relative flex min-h-0 flex-col", className)}>
       <div
         ref={box}
+        tabIndex={0}
+        role="region"
+        aria-label="Messages"
         onScroll={(e) => {
           const el = e.currentTarget;
           const atEnd = el.scrollHeight - el.scrollTop - el.clientHeight < 24;
           pinned.current = atEnd;
+          if (atEnd && latest.current?.contains(document.activeElement)) el.focus({ preventScroll: true });
           setAway(!atEnd);
         }}
         className="-me-[min(12px,var(--ad-pad))] flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain rounded-card pe-[min(12px,var(--ad-pad))] focus-visible:bg-fill"
       >
         <div className="mt-auto grid gap-5 py-1">{children}</div>
       </div>
-      <div className={cn("pointer-events-none absolute inset-x-0 bottom-2 flex justify-center transition-[opacity,translate] duration-[220ms] ease-ad", away ? "opacity-100" : "translate-y-1 opacity-0")}>
+      <div ref={latest} className={cn("pointer-events-none absolute inset-x-0 bottom-2 flex justify-center transition-[opacity,translate,visibility] duration-[220ms] ease-ad", away ? "opacity-100" : "invisible translate-y-1 opacity-0")}>
         <Button size="sm" tabIndex={away ? 0 : -1} className={cn("shadow-raised", away && "pointer-events-auto")} onClick={() => toBottom(true)}>
           <ArrowDown />
           Latest

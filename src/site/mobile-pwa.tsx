@@ -117,7 +117,14 @@ export function PasskeyScene() {
       </div>
       {stage === "code" ? (
         <div className="mt-8 grid gap-3">
-          <MobileTextField label="Code from WhatsApp" value={code} onValueChange={(v) => setCode(v.replace(/\D/g, "").slice(0, 6))} inputMode="numeric" autoComplete="one-time-code" />
+          <MobileTextField label="Code from WhatsApp" value={code} onValueChange={(v) => {
+              const next = v.replace(/\D/g, "").slice(0, 6);
+              setCode(next);
+              if (next.length === 6) setStage("in");
+            }}
+            inputMode="numeric"
+            autoComplete="one-time-code"
+          />
           <Button variant="primary" disabled={code.length < 6} className="h-touch text-[15px]" onClick={() => setStage("in")}>
             Sign in
           </Button>
@@ -162,7 +169,7 @@ export function PushScene() {
         </div>
       </MobileScreen>
       <div
-        aria-hidden={!notice}
+        inert={!notice}
         className={cn(
           "pointer-events-none fixed inset-x-2 z-[60] flex items-center gap-3 rounded-sheet bg-surface p-3 shadow-dialog transition-[transform,opacity] duration-[320ms] ease-ad-page motion-reduce:transition-none",
           notice ? "translate-y-0 opacity-100" : "-translate-y-[calc(100%+60px)] opacity-0",
@@ -422,7 +429,7 @@ export function ScanScene() {
   const live = cam.status === "starting" || cam.status === "live";
   const rows = PRODUCTS.filter((p) => counts[p.sku]).slice(0, 3);
   return (
-    <MobileScreen title="Stock count" large={false} bottomInset="none" trailing={<Button variant="ghost" className="h-touch px-3 text-[15px]" onClick={() => (live ? cam.stop() : void cam.start())}>{live ? "Stop" : "Camera"}</Button>}>
+    <MobileScreen title="Stock count" large={false} bottomInset="none" trailing={<Button variant="ghost" className="h-touch px-3 text-[15px]" onClick={() => (live ? cam.stop() : void cam.start())}>{live ? "Stop" : "Open camera"}</Button>}>
       <div className="grid gap-4 px-pad pt-2">
         <MobileScanner onScan={add} camera={live ? cam.video : undefined} />
       </div>

@@ -170,10 +170,10 @@ export function GhostCompare({
             style={{ width: pillWidths ? pillWidths[on ? 1 : 0] : undefined }}
             className={cn("relative block h-6 shrink-0 overflow-hidden rounded-full text-small font-medium tabular-nums transition-[width,background-color,color] duration-[220ms] ease-ad motion-reduce:transition-none", on ? "bg-brand-soft text-brand-soft-ink" : "bg-fill text-ink-muted")}
           >
-            <span ref={hintBox} className={cn("absolute right-0 top-0 inline-flex h-full items-center whitespace-nowrap px-bubble-sm transition-[opacity,translate] duration-[200ms] ease-ad", on ? "-translate-y-1 opacity-0" : "opacity-100")}>
+            <span ref={hintBox} className={cn("absolute right-0 top-0 inline-flex h-full items-center whitespace-nowrap px-bubble-sm transition-[opacity,translate] duration-[220ms] ease-ad", on ? "-translate-y-1 opacity-0" : "opacity-100")}>
               {hint}
             </span>
-            <span ref={deltaBox} className={cn("absolute right-0 top-0 inline-flex h-full items-center gap-0.5 whitespace-nowrap px-bubble-sm transition-[opacity,translate] duration-[200ms] ease-ad", on ? "opacity-100" : "translate-y-1 opacity-0")}>
+            <span ref={deltaBox} className={cn("absolute right-0 top-0 inline-flex h-full items-center gap-0.5 whitespace-nowrap px-bubble-sm transition-[opacity,translate] duration-[220ms] ease-ad", on ? "opacity-100" : "translate-y-1 opacity-0")}>
               {up ? <ArrowUpRight size={14} strokeWidth={1.75} /> : <ArrowDownRight size={14} strokeWidth={1.75} />}
               <span className="inline-grid justify-items-end">
                 <span className="invisible col-start-1 row-start-1">{formatNumber(Math.abs(delta), { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%</span>

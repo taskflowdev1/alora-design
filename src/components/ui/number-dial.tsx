@@ -167,11 +167,23 @@ export function NumberDial({ value, onValueChange, min = 0, max = 100, majorEver
   };
 
   const [draft, setDraft] = React.useState<string | null>(null);
+  const numberButton = React.useRef<HTMLButtonElement>(null);
+  const refocus = React.useRef(false);
+  React.useLayoutEffect(() => {
+    if (draft != null || !refocus.current) return;
+    refocus.current = false;
+    numberButton.current?.focus({ preventScroll: true });
+  }, [draft]);
   const commit = () => {
     if (draft == null) return;
     setDraft(null);
     const n = Number(draft);
     if (draft === "" || !Number.isFinite(n)) return;
+    if (drag.current) {
+      set(n);
+      drag.current.raw = pos.current;
+      return;
+    }
     setKeyed(false);
     settle(clamp(Math.round(n)), 0, true);
   };
@@ -192,6 +204,7 @@ export function NumberDial({ value, onValueChange, min = 0, max = 100, majorEver
       <div className="flex items-baseline justify-center gap-1.5">
         {draft == null ? (
           <button
+            ref={numberButton}
             type="button"
             aria-label={`${aria["aria-label"] ?? "Value"}: type a number`}
             onClick={() => setDraft(String(value))}
@@ -208,8 +221,11 @@ export function NumberDial({ value, onValueChange, min = 0, max = 100, majorEver
             onFocus={(e) => e.currentTarget.select()}
             onChange={(e) => setDraft(e.target.value.replace(/[^0-9]/g, "").slice(0, String(max).length))}
             onKeyDown={(e) => {
+              if (e.key !== "Enter" && e.key !== "Escape") return;
+              e.preventDefault();
+              refocus.current = true;
               if (e.key === "Enter") commit();
-              else if (e.key === "Escape") setDraft(null);
+              else setDraft(null);
             }}
             onBlur={commit}
             className={cn(numberBox, "bg-fill text-center outline-none")}

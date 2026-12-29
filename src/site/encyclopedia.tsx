@@ -96,15 +96,15 @@ function RuleBody({ rule: r }: { rule: Rule }) {
   ];
   return (
     <div className="grid min-w-0 grid-cols-1 gap-4 text-ink">
-      <p className="max-w-[880px] text-pretty">
+      <p className="max-w-[65ch] text-pretty">
         <Rich text={r.rule} />
       </p>
       {r.context ? (
-        <p className="max-w-[880px] text-pretty text-ink-muted">
+        <p className="max-w-[65ch] text-pretty text-ink-muted">
           <Rich text={r.context} />
         </p>
       ) : null}
-      <dl className="grid max-w-[880px] gap-x-4 gap-y-1 sm:grid-cols-[64px_minmax(0,1fr)] sm:gap-y-2.5">
+      <dl className="grid max-w-[calc(65ch+80px)] gap-x-4 gap-y-1 sm:grid-cols-[64px_minmax(0,1fr)] sm:gap-y-2.5">
         {rows.map(([k, v]) => (
           <React.Fragment key={k}>
             <dt className="text-ink-muted max-sm:mt-1.5">{k}</dt>
@@ -415,7 +415,7 @@ export function EncyclopediaPage() {
                     {Object.entries(DROPPED).map(([id, why]) => (
                       <React.Fragment key={id}>
                         <dt className="font-mono text-[0.92em] text-ink-muted max-sm:mt-1.5">{id}</dt>
-                        <dd className="min-w-0 text-pretty text-ink">
+                        <dd className="min-w-0 max-w-[65ch] text-pretty text-ink">
                           <Rich text={why} />
                         </dd>
                       </React.Fragment>

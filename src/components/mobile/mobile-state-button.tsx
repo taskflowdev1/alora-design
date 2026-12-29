@@ -25,8 +25,8 @@ export function MobileStateButton({ state = "idle", children, busyLabel, doneLab
     <span
       aria-hidden={state !== s}
       className={cn(
-        "col-start-1 row-start-1 flex items-center justify-center gap-2 transition-[opacity,transform] duration-[220ms] ease-ad motion-reduce:transition-none",
-        state === s ? "translate-y-0 opacity-100" : s === "idle" || (s === "busy" && state === "done") ? "-translate-y-2 opacity-0" : "translate-y-2 opacity-0",
+        "col-start-1 row-start-1 flex items-center justify-center gap-2 transition-[opacity,filter] duration-[180ms] ease-ad motion-reduce:blur-none",
+        state === s ? "opacity-100 blur-none" : "opacity-0 blur-[2px]",
       )}
     >
       {node}
@@ -39,7 +39,7 @@ export function MobileStateButton({ state = "idle", children, busyLabel, doneLab
       onClick={state === "idle" ? onClick : undefined}
       className={cn("relative h-touch overflow-hidden text-[15px]", state !== "idle" && "cursor-default active:scale-100", className)}
     >
-      <style href="ad-state-button" precedence="default">{`@keyframes ad-state-sweep { from { transform: translateX(-100%); } to { transform: translateX(100%); } } @keyframes ad-state-check { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }`}</style>
+      <style href="ad-state-button" precedence="default">{`@keyframes ad-state-sweep { from { transform: translateX(-100%); } to { transform: translateX(100%); } } @keyframes ad-state-check { from { stroke-dashoffset: -25; } to { stroke-dashoffset: 0; } }`}</style>
       {state === "busy" ? <span aria-hidden className="absolute inset-0 animate-[ad-state-sweep_1100ms_var(--ad-ease)_infinite] bg-current opacity-15 motion-reduce:animate-none motion-reduce:opacity-10" /> : null}
       <span className="relative grid">
         {label("idle", children)}
@@ -47,7 +47,7 @@ export function MobileStateButton({ state = "idle", children, busyLabel, doneLab
         {label(
           "done",
           <>
-            {state === "done" ? <Check strokeDasharray={24} className="animate-[ad-state-check_260ms_var(--ad-ease)_both] motion-reduce:animate-none" /> : <Check />}
+            {state === "done" ? <Check strokeDasharray="23 30" className="animate-[ad-state-check_180ms_var(--ad-ease)_both] motion-reduce:animate-none" /> : <Check />}
             {doneLabel ?? children}
           </>,
         )}

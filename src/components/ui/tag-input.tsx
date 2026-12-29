@@ -73,9 +73,9 @@ export function TagInput({ value, onValueChange, placeholder = "Add a tag", sugg
               type="button"
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => add(h)}
-              className="relative inline-flex h-6 cursor-pointer items-center rounded-item px-bubble-sm after:absolute after:inset-x-0 after:-inset-y-[3px] text-small text-ink-muted transition-colors duration-[150ms] hover:bg-fill focus-visible:bg-fill hover:text-ink focus-visible:text-ink"
+              className="relative inline-flex h-6 max-w-full cursor-pointer items-center rounded-item px-bubble-sm after:absolute after:inset-x-0 after:-inset-y-[3px] text-small text-ink-muted transition-colors duration-[150ms] hover:bg-fill focus-visible:bg-fill hover:text-ink focus-visible:text-ink"
             >
-              {h}
+              <span className="truncate">{h}</span>
             </button>
           ))}
         </div>

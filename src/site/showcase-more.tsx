@@ -2,6 +2,7 @@ import * as React from "react";
 import {
   AlertCircle,
   Box,
+  CheckCircle,
   Copy,
   Database,
   Download,
@@ -32,6 +33,8 @@ import { NavigationMenu } from "@/components/ui/navigation-menu";
 import { Menubar } from "@/components/ui/menubar";
 import { Pagination } from "@/components/ui/pagination";
 import { Textarea } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Tooltip } from "@/components/ui/tooltip";
 import { Toggle } from "@/components/ui/toggle";
 import { ButtonGroup } from "@/components/ui/button-group";
 import { Segmented } from "@/components/ui/segmented";
@@ -139,7 +142,7 @@ function ChannelTile({ className }: { className?: string }) {
           center={
             <span className="grid">
               <span className="text-small text-ink-muted">This month</span>
-              <span className="text-title font-semibold tabular-nums">Rp {Math.round(total / 1e6)} jt</span>
+              <span className="text-title font-semibold tabular-nums">{`Rp\u00a0${Math.round(total / 1e6)}\u00a0jt`}</span>
             </span>
           }
           className="w-full"
@@ -167,7 +170,7 @@ function TargetsTile({ className }: { className?: string }) {
       <Mark name="radial-chart" className="flex flex-1 items-center">
         <RadialChart
           aria-label="Sales against November targets"
-          data={TARGETS.map((t) => ({ ...t, display: `Rp ${Math.round(t.value / 1e6)} of ${Math.round(t.max / 1e6)} jt` }))}
+          data={TARGETS.map((t) => ({ ...t, display: `Rp\u00a0${Math.round(t.value / 1e6)} of ${Math.round(t.max / 1e6)}\u00a0jt` }))}
           size={136}
           thickness={9}
           gap={5}
@@ -312,11 +315,14 @@ function PayoutAccountTile({ className }: { className?: string }) {
   const [bank, setBank] = React.useState("bca");
   const [min, setMin] = React.useState("500.000");
   const [fmt, setFmt] = React.useState("xlsx");
+  const minId = React.useId();
   return (
     <Tile inset="pad" className={cn("gap-4", className)}>
       <h3 className="text-title font-semibold">Payouts</h3>
       <div className="grid gap-1.5">
-        <span className="text-body text-ink-muted">Bank</span>
+        <Label className="justify-self-start" onClick={(e) => e.currentTarget.parentElement?.querySelector<HTMLElement>("button")?.focus()}>
+          Bank
+        </Label>
         <Select
           aria-label="Bank"
           value={bank}
@@ -330,10 +336,12 @@ function PayoutAccountTile({ className }: { className?: string }) {
         />
       </div>
       <div className="grid gap-1.5">
-        <span className="text-body text-ink-muted">Pay out when over</span>
+        <Label htmlFor={minId} className="justify-self-start">
+          Pay out when over
+        </Label>
         <Mark name="input-group">
           <InputGroup start="Rp" end={<span>a day</span>}>
-            <input aria-label="Pay out when over" inputMode="numeric" value={min} onChange={(e) => setMin(e.target.value)} className="tabular-nums" />
+            <input id={minId} inputMode="numeric" value={min} onChange={(e) => setMin(e.target.value)} className="tabular-nums" />
           </InputGroup>
         </Mark>
       </div>
@@ -348,12 +356,16 @@ function PayoutAccountTile({ className }: { className?: string }) {
           />
           <Mark name="button-group" className="shrink-0">
             <ButtonGroup aria-label="Statement">
-              <Button icon aria-label="Download statement" onClick={() => toast(`Statement as ${fmt.toUpperCase()}`, "neutral")}>
-                <Download />
-              </Button>
-              <Button icon aria-label="Email statement" onClick={() => toast("Statement sent to finance@tokodago.example", "neutral")}>
-                <Mail />
-              </Button>
+              <Tooltip content="Download statement">
+                <Button icon aria-label="Download statement" onClick={() => toast(`Statement as ${fmt.toUpperCase()}`, "neutral")}>
+                  <Download />
+                </Button>
+              </Tooltip>
+              <Tooltip content="Email statement">
+                <Button icon aria-label="Email statement" onClick={() => toast("Statement sent to finance@tokodago.example", "neutral")}>
+                  <Mail />
+                </Button>
+              </Tooltip>
             </ButtonGroup>
           </Mark>
         </div>
@@ -482,7 +494,7 @@ function ConfirmTile({ className }: { className?: string }) {
             <span className="text-body leading-relaxed text-ink-muted">Buyers get their money back today and the stock returns to Kemang.</span>
             <div className="mt-2 flex flex-wrap justify-end gap-gap">
               <Button variant="ghost" onClick={say("Kept")}>
-                Keep
+                Keep orders
               </Button>
               <Button variant="strong" onClick={() => toast("3 orders cancelled")}>
                 Cancel orders
@@ -555,7 +567,7 @@ function BeforeRestockTile({ className }: { className?: string }) {
       <Mark name="questionnaire" className="flex-1">
         {done ? (
           <div className="grid h-full place-items-center gap-2 py-8 text-center">
-            <AlertCircle size={40} strokeWidth={1.5} className="text-ink-muted" />
+            <CheckCircle size={40} strokeWidth={1.5} className="text-ink-muted" />
             <span className="text-title font-semibold">Answers sent</span>
             <Button variant="ghost" size="sm" onClick={() => setDone(false)}>
               Start again

@@ -148,14 +148,14 @@ export const HOURLY = [
   { label: "18", value: 7.4 },
   { label: "19", value: 5.8 },
   { label: "20", value: 3.3 },
-].map((h) => ({ ...h, display: `Rp ${h.value.toLocaleString("id-ID")} jt` }));
+].map((h) => ({ ...h, display: `Rp\u00a0${h.value.toLocaleString("id-ID")}\u00a0jt` }));
 
 export const DAILY = Array.from({ length: 30 }, (_, i) => {
   const r = rng(90 + i);
   const d = new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate() - 29 + i);
   const weekend = d.getDay() === 0 || d.getDay() === 6;
   const v = Math.round((28 + r() * 18 + (weekend ? 14 : 0)) * 10) / 10;
-  return { label: String(d.getDate()), value: v, display: `Rp ${v.toLocaleString("id-ID")} jt` };
+  return { label: String(d.getDate()), value: v, display: `Rp\u00a0${v.toLocaleString("id-ID")}\u00a0jt` };
 });
 
 export const TEAM = [
@@ -263,7 +263,7 @@ export const TEAM_DETAIL = [
 /** The notification bell's list. */
 export const NOTICES: Notice[] = [
   { id: "1", title: "2 shops haven’t synced since 09:40", time: "Today, 10:10", unread: true },
-  { id: "2", title: "Payout of Rp 12.840.000 sent", time: "Today, 08:02", unread: true },
+  { id: "2", title: "Payout of Rp\u00a012.840.000 sent", time: "Today, 08:02", unread: true },
   { id: "3", title: "Keranjang pandan besar is out of stock", time: "Yesterday, 19:45" },
 ];
 

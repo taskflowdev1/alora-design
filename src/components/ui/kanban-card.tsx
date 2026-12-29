@@ -66,13 +66,13 @@ export function KanbanCard({ title, id, media, tags = [], people = [], due, atte
       {tags.length || people.length || due ? (
         <div className="flex items-center gap-1.5">
           {tags.slice(0, 2).map((t, i) => (
-            <span key={i} className="inline-flex h-[24px] items-center rounded-item bg-fill px-bubble-sm text-small text-ink-muted">
-              {t}
+            <span key={i} className="inline-flex h-[24px] min-w-0 items-center rounded-item bg-fill px-bubble-sm text-small text-ink-muted">
+              <span className="truncate">{t}</span>
             </span>
           ))}
-          <span className="ml-auto flex items-center gap-2">
+          <span className="ml-auto flex shrink-0 items-center gap-2">
             {due ? (
-              <span className="inline-flex items-center gap-1 text-small tabular-nums text-ink-muted">
+              <span className="inline-flex items-center gap-1 whitespace-nowrap text-small tabular-nums text-ink-muted">
                 <Calendar size={14} />
                 {due}
               </span>
@@ -279,7 +279,7 @@ export function KanbanBoard({ columns, cards, defaultCards = [], onCardsChange, 
           );
           const land = () => {
             ghost.remove();
-            el.style.opacity = "";
+            if (!(drag.current?.ghost && drag.current.id === id)) el.style.opacity = "";
             if (flights.current.get(id)?.anim === anim) flights.current.delete(id);
           };
           anim.onfinish = land;
@@ -306,7 +306,7 @@ export function KanbanBoard({ columns, cards, defaultCards = [], onCardsChange, 
       );
       const done = () => {
         s.ghost.remove();
-        el.style.opacity = "";
+        if (!(drag.current?.ghost && drag.current.id === s.id)) el.style.opacity = "";
       };
       anim.onfinish = done;
       anim.oncancel = done;

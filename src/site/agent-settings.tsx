@@ -34,7 +34,7 @@ export function DataControls({ open, onOpenChange }: { open: boolean; onOpenChan
             toast("Saved");
           }}
         >
-          Save
+          Save changes
         </Button>
       }
     >

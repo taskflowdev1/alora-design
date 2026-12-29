@@ -347,7 +347,7 @@ export function FoilBadge({ value = "Rp 100 jt", label = "Sales in November", cl
             <RotateCcw strokeWidth={1.75} />
           </Button>
         ) : (
-          <Button variant="primary" onClick={claim} disabled={busy}>
+          <Button variant="primary" onClick={claim} aria-disabled={busy}>
             {claimLabel}
           </Button>
         )}

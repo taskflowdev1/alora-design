@@ -91,6 +91,36 @@ test("theme item keeps its shape", () => {
   assert.ok(item.css["@supports (corner-shape: squircle)"], "squircle radii ship");
 });
 
+test("the installed theme only fades under reduced motion", () => {
+  const read = (p) => readFileSync(join(REPO, p), "utf8");
+  const { css } = kit.themeItem(config.DEFAULTS, { themeCss: read("src/styles/theme.css"), baseCss: read("src/styles/base.css") });
+  const frames = [];
+  const walk = (node, path) => {
+    for (const [head, body] of Object.entries(node)) {
+      if (typeof body !== "object") continue;
+      if (head.startsWith("@keyframes ")) frames.push({ name: head.slice(11), path, body });
+      else walk(body, [...path, head]);
+    }
+  };
+  walk(css, []);
+  const names = frames.map((f) => f.name);
+  assert.deepEqual(names.filter((n, i) => names.indexOf(n) !== i), [], "a keyframe defined twice depends on an order the registry JSON doesn't keep");
+  const reduced = css["@media (prefers-reduced-motion: reduce)"];
+  assert.deepEqual(reduced[":root"], { "--ad-move": "none", "--ad-sheet-fade": "0" });
+  const slow = Object.entries(reduced).filter(([, v]) => v["animation-duration"] === "150ms !important").flatMap(([k]) => [...k.matchAll(/\[(ad-[\w-]+)_/g)].map((m) => m[1]));
+  assert.ok(slow.length >= 8, "the fades that keep their time under reduced motion");
+  for (const name of slow) {
+    const f = frames.find((x) => x.name === name);
+    assert.ok(f, `${name} ships`);
+    for (const step of Object.values(f.body)) {
+      assert.ok("opacity" in step, `${name} fades`);
+      for (const [prop, value] of Object.entries(step)) {
+        if (prop !== "opacity") assert.ok(prop === "transform" && value.startsWith("var(--ad-move, "), `${name} moves by ${prop}: ${value} under reduced motion`);
+      }
+    }
+  }
+});
+
 test("registry deps match the imports", () => {
   const owner = {};
   for (const i of registry.ITEMS) for (const f of i.files) if (!i.alias) owner[`${i.dir ?? "ui"}/${f}`] ??= i.name;

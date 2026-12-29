@@ -168,7 +168,7 @@ function SiteCard({ site: s, eager, onOpen }: { site: Site; eager?: boolean; onO
         </div>
         <ul aria-label="Tags" className="m-0 flex list-none flex-wrap gap-1 p-0">
           {cardTags(s).map((t) => (
-            <li key={t} className="rounded-full bg-fill px-bubble-sm py-0.5 text-small text-ink-muted">
+            <li key={t} className="whitespace-nowrap rounded-full bg-fill px-bubble-sm py-0.5 text-small text-ink-muted">
               {t}
             </li>
           ))}

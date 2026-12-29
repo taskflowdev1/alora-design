@@ -33,14 +33,16 @@ export function usePressOpen(open: boolean, setOpen: (open: boolean) => void) {
   const pressed = React.useRef(false);
   return {
     onPointerDown: (e: React.PointerEvent) => {
+      pressed.current = false;
       if (e.pointerType !== "mouse" || e.button !== 0 || e.ctrlKey) return;
       pressed.current = true;
       e.preventDefault();
       setOpen(!open);
     },
     onClick: (e: React.MouseEvent) => {
-      if (!pressed.current) return;
+      const mine = pressed.current && e.detail !== 0;
       pressed.current = false;
+      if (!mine) return;
       e.preventDefault();
     },
   };

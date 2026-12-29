@@ -122,6 +122,7 @@ export function HoldToConfirm({
       raf = 0;
       const dt = Math.max(t - last, 1) / 1000;
       last = t;
+      if (mode === "hold" && live.current.disabled) mode = "drain";
       if (mode === "hold") {
         p += Math.min(dt, 1 / 20) / (live.current.duration / 1000);
         if (p >= 1) return finish();
@@ -208,6 +209,7 @@ export function HoldToConfirm({
       }}
       onKeyUp={(e) => {
         if (e.key !== " " && e.key !== "Enter") return;
+        e.preventDefault();
         keyHeld.current = false;
         ctl.current?.release();
       }}

@@ -58,7 +58,7 @@ export function Message({ from, time, mine, actions, children, className }: Mess
     return (
       <div className={cn("group grid gap-1", className)}>
         <Bubble align="end">{children}</Bubble>
-        {actions ? <div className="ml-auto flex gap-0.5 opacity-0 transition-opacity duration-[150ms] ease-ad group-hover:opacity-100 group-focus-within:opacity-100">{actions}</div> : null}
+        {actions ? <div className="ml-auto flex gap-0.5 opacity-0 pointer-coarse:opacity-100 pointer-coarse:[&>*]:min-h-touch pointer-coarse:[&>*]:min-w-touch transition-opacity duration-[150ms] ease-ad group-hover:opacity-100 group-focus-within:opacity-100">{actions}</div> : null}
       </div>
     );
   return (
@@ -70,7 +70,7 @@ export function Message({ from, time, mine, actions, children, className }: Mess
           {time != null ? <span className="shrink-0 text-small text-ink-muted">{time}</span> : null}
         </div>
         <div className="text-body leading-relaxed text-ink [&_p+p]:mt-2">{children}</div>
-        {actions ? <div className="-ml-1.5 flex gap-0.5 opacity-0 transition-opacity duration-[150ms] ease-ad group-hover:opacity-100 group-focus-within:opacity-100">{actions}</div> : null}
+        {actions ? <div className="-ml-1.5 pointer-coarse:-ml-[14px] flex gap-0.5 opacity-0 pointer-coarse:opacity-100 pointer-coarse:[&>*]:min-h-touch pointer-coarse:[&>*]:min-w-touch transition-opacity duration-[150ms] ease-ad group-hover:opacity-100 group-focus-within:opacity-100">{actions}</div> : null}
       </div>
     </div>
   );

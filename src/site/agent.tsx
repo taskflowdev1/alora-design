@@ -5,7 +5,7 @@ import { cn, prefersReducedMotion } from "@/lib/ad";
 import { Button } from "@/components/ui/button";
 import { Dialog, overlayClass } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { Menu, MenuItem } from "@/components/ui/menu";
+import { Menu, MenuGroup, MenuItem } from "@/components/ui/menu";
 import { toast } from "@/components/ui/toast";
 import { Tooltip } from "@/components/ui/tooltip";
 import { AssistantMarkdown } from "@/components/ai/assistant-markdown";
@@ -145,9 +145,11 @@ function ThreadMenu({ chat, onPin, onRename, onArchive, onDelete }: { chat: Agen
     <Menu
       align="end"
       trigger={
-        <Button variant="ghost" icon aria-label="Chat options" className="text-ink-muted hover:text-ink focus-visible:text-ink">
-          <MoreHorizontal />
-        </Button>
+        <Tooltip content="Chat options">
+          <Button variant="ghost" icon aria-label="Chat options" className="text-ink-muted hover:text-ink focus-visible:text-ink">
+            <MoreHorizontal />
+          </Button>
+        </Tooltip>
       }
     >
       <MenuItem icon={Star} onSelect={onPin}>
@@ -159,9 +161,11 @@ function ThreadMenu({ chat, onPin, onRename, onArchive, onDelete }: { chat: Agen
       <MenuItem icon={Archive} onSelect={onArchive}>
         Archive
       </MenuItem>
-      <MenuItem icon={Trash2} onSelect={onDelete}>
-        Delete…
-      </MenuItem>
+      <MenuGroup>
+        <MenuItem icon={Trash2} onSelect={onDelete}>
+          Delete…
+        </MenuItem>
+      </MenuGroup>
     </Menu>
   );
 }
@@ -359,6 +363,13 @@ export function AgentApp({ className }: { className?: string }) {
     return [{ id: m.id, question: m.text || m.files?.[0] || "Attachment", reply: next?.role === "assistant" ? next.text.replace(/\s?\[\d+\]|[*|`]/g, "").replace(/\s+/g, " ").trim() : undefined }];
   });
 
+  const settings = (iconOnly: boolean) => (
+    <Button variant="ghost" icon={iconOnly} aria-label={iconOnly ? "Settings" : undefined} className={cn("text-ink-muted hover:text-ink focus-visible:text-ink", !iconOnly && "w-full justify-start gap-2.5 px-2.5 font-normal max-lg:h-11")}>
+      <Settings />
+      {iconOnly ? null : "Settings"}
+    </Button>
+  );
+
   const list = (phone: boolean) => (
     <ChatList
       chats={items}
@@ -383,10 +394,13 @@ export function AgentApp({ className }: { className?: string }) {
           tone="dark"
           side="top"
           trigger={
-            <Button variant="ghost" icon={!phone && collapsed} aria-label={!phone && collapsed ? "Settings" : undefined} className={cn("text-ink-muted hover:text-ink focus-visible:text-ink", (phone || !collapsed) && "w-full justify-start gap-2.5 px-2.5 font-normal max-lg:h-11")}>
-              <Settings />
-              {!phone && collapsed ? null : "Settings"}
-            </Button>
+            !phone && collapsed ? (
+              <Tooltip content="Settings" side="right">
+                {settings(true)}
+              </Tooltip>
+            ) : (
+              settings(false)
+            )
           }
         >
           {archivedView ? null : (
@@ -570,7 +584,7 @@ export function AgentApp({ className }: { className?: string }) {
               setRenaming(null);
             }}
           >
-            Save
+            Save name
           </Button>
         }
       >
@@ -595,7 +609,7 @@ export function AgentApp({ className }: { className?: string }) {
           <>
             <Button onClick={() => setDeleting(null)}>Cancel</Button>
             <Button variant="strong" onClick={() => deleting && remove(deleting)}>
-              Delete
+              Delete chat
             </Button>
           </>
         }

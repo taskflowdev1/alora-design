@@ -184,7 +184,7 @@ function ActionButton({ a, onClick, grow, folded }: { a: SwipeAction; onClick: (
       tabIndex={folded ? -1 : undefined}
       style={grow ? { minWidth: ACTION_W } : { width: folded ? 0 : ACTION_W }}
       className={cn(
-        "flex h-full shrink-0 cursor-pointer flex-col items-center justify-center gap-1 overflow-hidden whitespace-nowrap text-[12px] font-medium transition-[width,transform,scale,filter] duration-[150ms] ease-out focus-visible:brightness-90 active:scale-[0.97] data-pressed:scale-[0.97]",
+        "flex h-full shrink-0 cursor-pointer flex-col items-center justify-center gap-1 overflow-hidden whitespace-nowrap text-[12px] font-medium transition-[width,transform,scale,filter] duration-[150ms] ease-ad focus-visible:brightness-90 active:scale-[0.97] data-pressed:scale-[0.97]",
         grow && "flex-1",
         toneClass[a.tone ?? "neutral"],
       )}

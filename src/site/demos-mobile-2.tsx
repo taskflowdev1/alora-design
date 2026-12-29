@@ -369,13 +369,12 @@ export const MOBILE_DEMOS_2: Record<string, Demo> = {
                 <MobileListRow media={<MapPin />} title={o.shop} value={smartTime(o.at)} />
               </MobileList>
               <MobileList title="Items">{orderRow(o)}</MobileList>
+              <MobileList>
+                <MobileListRow media={<XCircle />} title="Cancel order" onClick={() => setOpen(true)} />
+              </MobileList>
             </div>
           </MobileScreen>
           <MobileActionBar>
-            <Button onClick={() => setOpen(true)}>
-              <XCircle />
-              Cancel order
-            </Button>
             <Button variant="primary">
               <Check />
               Mark packed
@@ -411,8 +410,8 @@ export const MOBILE_DEMOS_2: Record<string, Demo> = {
           <MobileScreen title="New customer" large={false} back={{ label: "Customers", onClick: () => {} }} bottomInset="action-bar">
             <div className="grid gap-4 px-pad pt-3">
               <MobileTextField label="Name" value={name} onValueChange={setName} autoComplete="name" />
-              <MobileTextField label="Phone" prefix="+62" type="tel" inputMode="tel" value={phone} onValueChange={setPhone} error={bad ? "Enter the whole number" : undefined} />
-              <MobileTextField label="Email" type="email" inputMode="email" value={email} onValueChange={setEmail} placeholder="nadia@example.com" />
+              <MobileTextField label="Phone" prefix="+62" type="tel" inputMode="tel" autoComplete="tel-national" value={phone} onValueChange={setPhone} error={bad ? "Enter the whole number" : undefined} />
+              <MobileTextField label="Email" type="email" inputMode="email" autoComplete="email" value={email} onValueChange={setEmail} placeholder="nadia@example.com" />
             </div>
           </MobileScreen>
           <MobileActionBar>

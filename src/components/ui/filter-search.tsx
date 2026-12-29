@@ -184,7 +184,7 @@ export function FilterSearch({ fields, tokens, onTokensChange, query, onQueryCha
         <button
           type="button"
           aria-label="Clear search"
-          tabIndex={query || tokens.length ? 0 : -1}
+          inert={!query && !tokens.length}
           onClick={() => {
             snapshot();
             onTokensChange([]);

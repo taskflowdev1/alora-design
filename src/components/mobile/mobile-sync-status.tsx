@@ -68,7 +68,7 @@ export function MobileSyncPill({ online, items, onClick, className }: MobileSync
   const text = syncLabel(online, items);
   return (
     <button type="button" onClick={onClick} aria-label={`Sync: ${text}`} className={cn("group relative flex h-touch shrink-0 cursor-pointer items-center rounded-control px-1 ad-press active:scale-[0.97] data-pressed:scale-[0.97]", className)}>
-      <span className="flex h-8 items-center gap-2 rounded-full bg-fill px-bubble-sm text-[13px] tabular-nums text-ink transition-colors duration-[150ms] group-focus-visible:bg-fill-strong [@media(hover:hover)]:group-hover:bg-fill-strong">
+      <span className="flex h-8 items-center whitespace-nowrap gap-2 rounded-full bg-fill px-bubble-sm text-[13px] tabular-nums text-ink transition-colors duration-[150ms] group-focus-visible:bg-fill-strong [@media(hover:hover)]:group-hover:bg-fill-strong">
         <svg aria-hidden width="16" height="16" viewBox="0 0 16 16" className="-rotate-90">
           <circle cx="8" cy="8" r="6" fill="none" strokeWidth="2" className="stroke-fill-strong" />
           <circle

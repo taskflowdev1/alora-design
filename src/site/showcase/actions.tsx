@@ -8,7 +8,7 @@ import { Field } from "@/components/ui/field";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Status } from "@/components/ui/status";
 import { toast } from "@/components/ui/toast";
-import { Menu, MenuItem, menuSurface } from "@/components/ui/menu";
+import { Menu, MenuGroup, MenuItem, menuSurface } from "@/components/ui/menu";
 import { FilterButton, FilterChecks, FilterPick } from "@/components/ui/filter-button";
 import { MoreMenu, Toolbar } from "@/components/ui/toolbar";
 import { SaveBar } from "@/components/ui/save-bar";
@@ -120,7 +120,9 @@ export function MenuOpenTile({ className }: { className?: string }) {
             <MenuItem icon={Copy} shortcut="D">
               Duplicate
             </MenuItem>
-            <MenuItem icon={Trash2}>Delete</MenuItem>
+            <MenuGroup>
+              <MenuItem icon={Trash2}>Delete</MenuItem>
+            </MenuGroup>
           </Menu>
         }
       />
@@ -136,7 +138,9 @@ export function MenuOpenTile({ className }: { className?: string }) {
             <MenuRow icon={Folder} sub active>
               Move to
             </MenuRow>
-            <MenuRow icon={Trash2}>Delete</MenuRow>
+            <div className="mt-1.5">
+              <MenuRow icon={Trash2}>Delete</MenuRow>
+            </div>
           </div>
         </div>
       </Mark>

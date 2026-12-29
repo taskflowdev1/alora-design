@@ -158,7 +158,7 @@ export function MobileTabPager<T extends string>({ value, onValueChange, pages, 
       className={cn("flex snap-x snap-mandatory items-start overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden", className)}
     >
       {pages.map((p) => (
-        <div key={p.value} role="tabpanel" aria-hidden={p.value !== value} className="w-full shrink-0 snap-start snap-always">
+        <div key={p.value} role="tabpanel" inert={p.value !== value || undefined} className="w-full shrink-0 snap-start snap-always">
           {p.content}
         </div>
       ))}

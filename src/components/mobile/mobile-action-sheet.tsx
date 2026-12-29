@@ -42,7 +42,7 @@ export function MobileActionSheet({ open, onOpenChange, title, actions, cancelLa
         {actions.map((a) => (
           <button key={a.label} type="button" disabled={a.disabled} onClick={() => pick(a)} className={cn(row, a.destructive ? "text-danger" : "text-ink")}>
             {a.icon ? <a.icon size={20} strokeWidth={1.75} /> : null}
-            {a.label}
+            <span className="truncate">{a.label}</span>
           </button>
         ))}
       </div>

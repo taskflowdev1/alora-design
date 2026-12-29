@@ -358,7 +358,7 @@ export function SlaFuse({
         aria-disabled={phase === "shipped" || undefined}
         onKeyDown={onKey}
         onPointerDown={(e) => {
-          if (phase === "shipped") return;
+          if (phase === "shipped" || e.button !== 0) return;
           e.currentTarget.setPointerCapture(e.pointerId);
           sim.current.dragging = true;
           seek(e.clientX);

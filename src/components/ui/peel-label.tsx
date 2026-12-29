@@ -252,7 +252,10 @@ function attachPeel(root: HTMLElement, reduced: boolean, on: { placed: (p: boole
         fs = tfs;
         fr = tfr;
         paintFree();
-        if (phase === "fly") stick();
+        if (phase === "fly") {
+          stick();
+          if (document.activeElement === document.body) free.focus({ preventScroll: true });
+        }
         else if (phase === "return") {
           setPhase("rest");
           px = py = vx = vy = 0;
