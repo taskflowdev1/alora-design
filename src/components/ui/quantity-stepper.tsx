@@ -26,7 +26,7 @@ export function QuantityStepper({ value, onValueChange, min = 0, max = Infinity,
   };
   const btn = cn(
     "grid aspect-square h-full shrink-0 cursor-pointer place-items-center rounded-item text-ink ad-press hover:bg-fill-strong focus-visible:bg-fill-strong active:scale-[0.97]",
-    "disabled:pointer-events-none disabled:opacity-45 [&_svg]:size-[16px]",
+    "aria-disabled:pointer-events-none aria-disabled:opacity-45 [&_svg]:size-[16px]",
   );
   return (
     <div
@@ -38,7 +38,7 @@ export function QuantityStepper({ value, onValueChange, min = 0, max = Infinity,
         className,
       )}
     >
-      <button type="button" aria-label="Less" className={btn} disabled={value <= min} onClick={() => onValueChange(clamp(value - step))}>
+      <button type="button" aria-label="Less" className={btn} aria-disabled={value <= min || undefined} onClick={() => value > min && onValueChange(clamp(value - step))}>
         <Minus />
       </button>
       <input
@@ -63,7 +63,7 @@ export function QuantityStepper({ value, onValueChange, min = 0, max = Infinity,
         className={cn("w-[calc(var(--w)*1ch+16px)] min-w-9 grow bg-transparent text-center font-medium tabular-nums text-ink outline-none", size === "touch" ? "min-w-touch text-[16px]" : "text-body pointer-coarse:text-[16px]")}
         style={{ ["--w" as string]: Math.min(Math.max(2, String(draft ?? value).length), Math.max(2, Number.isFinite(max) ? String(max).length : 4)) }}
       />
-      <button type="button" aria-label="More" className={btn} disabled={value >= max} onClick={() => onValueChange(clamp(value + step))}>
+      <button type="button" aria-label="More" className={btn} aria-disabled={value >= max || undefined} onClick={() => value < max && onValueChange(clamp(value + step))}>
         <Plus />
       </button>
     </div>

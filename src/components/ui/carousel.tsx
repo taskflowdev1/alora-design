@@ -225,14 +225,14 @@ export function Carousel({ children, perView = 1, gap = 12, peek = true, arrows 
             <div className="flex gap-1">
               <Tooltip content={index === 0 ? "Already at the start" : "Previous"}>
                 <span>
-                  <Button variant="ghost" size="sm" icon aria-label="Previous" disabled={index === 0} onClick={() => go(index - 1)}>
+                  <Button variant="ghost" size="sm" icon aria-label="Previous" aria-disabled={index === 0 || undefined} onClick={() => go(index - 1)} className="aria-disabled:pointer-events-none aria-disabled:opacity-45">
                     <ChevronLeft />
                   </Button>
                 </span>
               </Tooltip>
               <Tooltip content={index >= pages - 1 ? "Already at the end" : "Next"}>
                 <span>
-                  <Button variant="ghost" size="sm" icon aria-label="Next" disabled={index >= pages - 1} onClick={() => go(index + 1)}>
+                  <Button variant="ghost" size="sm" icon aria-label="Next" aria-disabled={index >= pages - 1 || undefined} onClick={() => go(index + 1)} className="aria-disabled:pointer-events-none aria-disabled:opacity-45">
                     <ChevronRight />
                   </Button>
                 </span>
