@@ -35,18 +35,17 @@ export interface MobileBannerProps {
 export function MobileBanner({ open, icon: Icon, children, action, tone = "neutral", className }: MobileBannerProps) {
   return (
     <div className="grid transition-[grid-template-rows,opacity] duration-[240ms] ease-ad motion-reduce:transition-none" style={{ gridTemplateRows: open ? "1fr" : "0fr", opacity: open ? 1 : 0 }}>
-      <div className="min-h-0 overflow-hidden" aria-hidden={!open}>
+      <div className="min-h-0 overflow-hidden" inert={!open || undefined}>
         <div role="status" className={cn("flex items-start gap-3 rounded-card p-3 pl-3.5", tone === "info" ? "bg-brand-soft text-brand-soft-ink" : "bg-fill-strong text-ink", className)}>
           {Icon ? <Icon size={20} strokeWidth={1.75} className="mt-[1px] shrink-0" /> : null}
           <p className="min-w-0 flex-1 py-px text-[15px] leading-[20px]">{children}</p>
           {action ? (
             <button
               type="button"
-              tabIndex={open ? 0 : -1}
               onClick={action.onClick}
               className="group/act -my-3 -mr-1.5 grid h-touch shrink-0 cursor-pointer place-items-center self-center px-0.5 text-[15px] font-semibold outline-none ad-press active:scale-[0.97] data-pressed:scale-[0.97]"
             >
-              <span className="flex h-[32px] items-center rounded-control bg-surface px-3 transition-colors duration-[150ms] ease-ad group-focus-visible/act:bg-fill">{action.label}</span>
+              <span className="flex h-[32px] items-center whitespace-nowrap rounded-control bg-surface px-3 transition-colors duration-[150ms] ease-ad group-focus-visible/act:bg-fill">{action.label}</span>
             </button>
           ) : null}
         </div>

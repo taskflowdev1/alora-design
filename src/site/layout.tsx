@@ -510,7 +510,7 @@ function CustomizeFlap({ pageRef }: { pageRef: React.RefObject<HTMLDivElement | 
       if (document.querySelector("[data-radix-popper-content-wrapper]")) return;
       const had = panelRef.current?.contains(document.activeElement);
       hide();
-      if (had) flapRef.current?.focus({ preventScroll: true });
+      if (had) requestAnimationFrame(() => flapRef.current?.focus({ preventScroll: true }));
     };
     document.addEventListener("pointerover", over);
     document.addEventListener("pointerout", out);
@@ -554,6 +554,7 @@ function CustomizeFlap({ pageRef }: { pageRef: React.RefObject<HTMLDivElement | 
         aria-label="Customize"
         aria-expanded={open}
         aria-controls="customize-panel"
+        inert={open}
         data-customize-flap
         onPointerEnter={(e) => {
           if (e.pointerType !== "mouse" || openRef.current) return;

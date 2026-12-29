@@ -17,13 +17,13 @@ export function MobileScreensPage() {
       </div>
       <div className="grid grid-cols-1 gap-4 min-[520px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
         {SCREEN_TILES.map((t) => (
-          <section key={t.letter} data-screen-tile={t.screen} className="group relative grid min-w-0 content-start gap-3 rounded-sheet bg-surface p-4 shadow-card transition-transform duration-[180ms] ease-ad has-[a:hover]:-translate-y-0.5 has-[a:focus-visible]:bg-fill">
+          <section key={t.letter} data-screen-tile={t.screen} className="group relative grid min-w-0 content-start gap-3 rounded-sheet bg-surface p-4 shadow-card transition-transform duration-[180ms] ease-ad [@media(hover:hover)_and_(pointer:fine)]:has-[a:hover]:-translate-y-0.5 has-[a:focus-visible]:bg-fill">
             <LazyPhone inert>
               <MobileApp screen={t.screen} state={t.state} />
             </LazyPhone>
             <h2 className="flex min-h-control items-center justify-between gap-2 px-1 text-body">
               <span className="truncate font-medium text-ink">{t.title}</span>
-              <Maximize2 size={16} className="shrink-0 text-ink-muted transition-colors duration-[150ms] group-has-[a:hover]:text-ink" />
+              <Maximize2 size={16} className="shrink-0 text-ink-muted transition-colors duration-[150ms] [@media(hover:hover)]:group-has-[a:hover]:text-ink" />
             </h2>
             <SLink to={t.href} aria-label={`${t.title}, open full screen`} className="absolute inset-0 rounded-sheet" />
           </section>

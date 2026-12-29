@@ -174,7 +174,7 @@ function Spot({ item, className, flush, children }: { item: Item; className?: st
       <SLink
         to={itemPath(item)}
         className={cn(
-          "absolute left-3 top-3 z-10 inline-flex h-7 items-center gap-1.5 rounded-full px-bubble-sm text-small font-medium text-ink-muted opacity-0 transition-[opacity,background-color,color] duration-[160ms] ease-ad hover:bg-fill-strong hover:text-ink focus-visible:bg-fill-strong focus-visible:text-ink group-hover/spot:opacity-100 group-focus-within/spot:opacity-100 [@media(hover:none)]:opacity-100",
+          "absolute left-3 top-3 z-10 inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full px-bubble-sm text-small font-medium text-ink-muted opacity-0 transition-[opacity,background-color,color] duration-[160ms] ease-ad hover:bg-fill-strong hover:text-ink focus-visible:bg-fill-strong focus-visible:text-ink group-hover/spot:opacity-100 group-focus-within/spot:opacity-100 [@media(hover:none)]:opacity-100",
           flush ? "bg-fill sm:left-4 sm:top-4" : "sm:left-5",
         )}
       >
@@ -201,7 +201,7 @@ export function TileSpot({ item, className, children }: { item: Item; className?
     >
       <SLink
         to={itemPath(item)}
-        className="inline-flex h-7 w-fit items-center gap-1.5 rounded-full px-bubble-sm text-small font-medium text-ink-muted opacity-0 transition-[opacity,background-color,color] duration-[160ms] ease-ad hover:bg-fill-strong hover:text-ink focus-visible:bg-fill-strong focus-visible:text-ink group-hover/tile:opacity-100 group-focus-within/tile:opacity-100 [@media(hover:none)]:opacity-100"
+        className="inline-flex h-7 w-fit items-center gap-1.5 whitespace-nowrap rounded-full px-bubble-sm text-small font-medium text-ink-muted opacity-0 transition-[opacity,background-color,color] duration-[160ms] ease-ad hover:bg-fill-strong hover:text-ink focus-visible:bg-fill-strong focus-visible:text-ink group-hover/tile:opacity-100 group-focus-within/tile:opacity-100 [@media(hover:none)]:opacity-100"
       >
         <Sliders size={14} />
         {item.title}

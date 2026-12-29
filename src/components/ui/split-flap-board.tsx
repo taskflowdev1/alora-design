@@ -146,6 +146,7 @@ export interface SplitFlapBoardProps extends Omit<React.HTMLAttributes<HTMLDivEl
 export function SplitFlapBoard({ rows = DEFAULT_ROWS, cells = 5, actionLabel = "Next hour", onValuesChange, className, ...props }: SplitFlapBoardProps) {
   const initial = React.useMemo(() => Object.fromEntries(rows.map((r) => [r.id, r.value])), [rows]);
   const [values, setValues] = React.useState(initial);
+  const actions = React.useRef<HTMLDivElement>(null);
   const seed = React.useRef(1);
   const dirty = rows.some((r) => values[r.id] !== initial[r.id]);
   const limit = 10 ** cells - 1;
@@ -190,7 +191,7 @@ export function SplitFlapBoard({ rows = DEFAULT_ROWS, cells = 5, actionLabel = "
           );
         })}
       </div>
-      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-gap">
+      <div ref={actions} className="grid grid-cols-[1fr_auto_1fr] items-center gap-gap">
         <span />
         <Button variant="primary" onClick={() => bump(rows.map((r) => r.id))}>
           {actionLabel}
@@ -202,9 +203,12 @@ export function SplitFlapBoard({ rows = DEFAULT_ROWS, cells = 5, actionLabel = "
               variant="ghost"
               icon
               aria-label="Reset"
-              onClick={() => update(initial)}
+              onClick={() => {
+                update(initial);
+                actions.current?.querySelector("button")?.focus({ preventScroll: true });
+              }}
               tabIndex={dirty ? undefined : -1}
-              className={cn("text-ink-muted transition-[opacity,scale] duration-[160ms]", !dirty && "pointer-events-none opacity-0")}
+              className={cn("text-ink-muted transition-[opacity,scale,visibility] duration-[160ms]", !dirty && "invisible opacity-0")}
             >
               <RotateCcw strokeWidth={1.75} />
             </Button>

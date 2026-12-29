@@ -72,7 +72,7 @@ export function Combobox({
   searchPlaceholder = "Search",
   empty = "No match",
   onCreate,
-  createLabel = (label) => `Create "${label}"`,
+  createLabel = (label) => `Create “${label}”`,
   inline,
   listHeight = 216,
   className,

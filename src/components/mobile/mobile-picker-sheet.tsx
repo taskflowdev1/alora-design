@@ -143,7 +143,7 @@ export function MobileMultiSelectSheet({ open, onOpenChange, title, options, val
                 type="button"
                 aria-label={`Remove ${o.label}`}
                 onClick={() => toggle(o.value)}
-                className="flex h-touch shrink-0 cursor-pointer items-center gap-1.5 rounded-control bg-fill-strong pl-3.5 pr-2.5 text-[15px] text-ink animate-[ad-fade-in_160ms_var(--ad-ease)] ad-press focus-visible:bg-ink-muted focus-visible:text-surface active:scale-[0.97] data-pressed:scale-[0.97]"
+                className="flex h-touch shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-control bg-fill-strong pl-3.5 pr-2.5 text-[15px] text-ink animate-[ad-fade-in_160ms_var(--ad-ease)] ad-press focus-visible:bg-ink-muted focus-visible:text-surface active:scale-[0.97] data-pressed:scale-[0.97]"
               >
                 {o.label}
                 <X size={16} strokeWidth={2} className="text-ink-muted" />

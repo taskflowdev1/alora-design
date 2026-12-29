@@ -163,10 +163,10 @@ export function NotificationBell({ notices, onMarkAllRead, className, listHeight
                 />
               ) : null}
               <span className="relative grid h-5 place-items-center">
-                {n.unread ? <span data-shape="round" className={cn("size-1.5 rounded-full bg-ink transition-opacity duration-[200ms] ease-ad motion-reduce:transition-none", !isUnread && "opacity-0")} /> : null}
+                {n.unread ? <span data-shape="round" className={cn("size-1.5 rounded-full bg-ink transition-opacity duration-[240ms] ease-ad motion-reduce:transition-none", !isUnread && "opacity-0")} /> : null}
               </span>
               <span className="relative min-w-0">
-                <span className={cn("block text-body leading-5 transition-colors duration-[220ms] ease-ad", isUnread ? "text-ink" : "text-ink-muted")}>{n.title}</span>
+                <span className={cn("block text-body leading-5 transition-colors duration-[240ms] ease-ad", isUnread ? "text-ink" : "text-ink-muted")}>{n.title}</span>
                 <span className="block text-small tabular-nums text-ink-muted">{n.time}</span>
               </span>
             </button>

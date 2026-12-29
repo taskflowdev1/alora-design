@@ -170,6 +170,7 @@ export function Menu({ trigger, children, align = "start", side = "bottom", tone
           data-ad-anchor=""
           onPointerDown={(e) => {
             viaKeyboard.current = false;
+            pressed.current = false;
             if (e.pointerType !== "mouse" || e.button !== 0 || e.ctrlKey) return;
             pressed.current = true;
             e.preventDefault();
@@ -182,6 +183,7 @@ export function Menu({ trigger, children, align = "start", side = "bottom", tone
           }}
           onKeyDown={(e) => {
             viaKeyboard.current = true;
+            pressed.current = false;
             if (e.key === "ArrowDown") {
               e.preventDefault();
               setOpen(true);
@@ -298,7 +300,7 @@ export function MenuItem({ icon: Icon, children, shortcut, onSelect, disabled }:
     >
       {Icon ? <Icon size={16} className="shrink-0 text-ink-muted" /> : null}
       <span className="min-w-0 flex-1 truncate">{children}</span>
-      {shortcut ? <span className="pl-4 text-small text-ink-muted">{shortcutText(shortcut)}</span> : null}
+      {shortcut ? <span className="shrink-0 whitespace-nowrap pl-4 text-small text-ink-muted">{shortcutText(shortcut)}</span> : null}
     </div>
   );
 }

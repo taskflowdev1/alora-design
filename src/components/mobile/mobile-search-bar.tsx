@@ -54,11 +54,9 @@ export function MobileSearchBar({ value, onValueChange, placeholder = "Search", 
         ) : null}
       </label>
       <div className="grid transition-[grid-template-columns] duration-[260ms] ease-ad motion-reduce:transition-none" style={{ gridTemplateColumns: active ? "1fr" : "0fr" }}>
-        <div className="min-w-0 overflow-hidden">
+        <div className="min-w-0 overflow-hidden" inert={!active || undefined}>
           <button
             type="button"
-            tabIndex={active ? 0 : -1}
-            aria-hidden={!active}
             onClick={() => {
               onValueChange("");
               input.current?.blur();

@@ -40,8 +40,8 @@ export function Search({ value, onValueChange, placeholder = "Search", className
             ref.current?.focus();
           }}
           className={cn(
-            "relative grid size-[20px] shrink-0 cursor-pointer place-items-center rounded-item text-ink-muted transition-[opacity,background-color,transform,scale] duration-[150ms] ease-ad after:absolute after:-inset-[2px] hover:bg-fill-strong focus-visible:bg-fill-strong active:scale-[0.97]",
-            value ? "opacity-100" : "pointer-events-none opacity-0",
+            "relative grid size-[20px] shrink-0 cursor-pointer place-items-center rounded-item text-ink-muted transition-[opacity,background-color,transform,scale,visibility] duration-[150ms] ease-ad after:absolute after:-inset-[2px] hover:bg-fill-strong focus-visible:bg-fill-strong active:scale-[0.97]",
+            value ? "opacity-100" : "invisible opacity-0",
           )}
         >
           <X size={14} />

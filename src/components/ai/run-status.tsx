@@ -46,7 +46,7 @@ export function RunStatus({ text, active = true, size = 22, shimmer = 2.2, speed
     return () => io.disconnect();
   }, []);
   return (
-    <div hidden={!text} className={cn("grid items-center justify-start gap-x-2 animate-[ad-run-in_220ms_ease-out]", className)} style={{ gridTemplateColumns: `${size}px minmax(0, auto)` }}>
+    <div hidden={!text} className={cn("grid items-center justify-start gap-x-2 animate-[ad-run-in_220ms_var(--ad-ease)]", className)} style={{ gridTemplateColumns: `${size}px minmax(0, auto)` }}>
       <style href="ad-run-status" precedence="default">
         {CSS}
       </style>

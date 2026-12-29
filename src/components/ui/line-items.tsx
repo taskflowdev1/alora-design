@@ -157,8 +157,8 @@ export function LineItems({ defaultItems = [], catalog = [], taxRate = 0.11, tax
               <div
                 key={item.id}
                 role="row"
-                aria-hidden={out || undefined}
-                className={cn("grid transition-[grid-template-rows,opacity] duration-[220ms] ease-ad", out ? "pointer-events-none grid-rows-[0fr] opacity-0" : "grid-rows-[1fr]", fresh === item.id && "ad-li-enter")}
+                inert={out}
+                className={cn("grid transition-[grid-template-rows,opacity] duration-[200ms] ease-ad", out ? "pointer-events-none grid-rows-[0fr] opacity-0" : "grid-rows-[1fr]", fresh === item.id && "ad-li-enter")}
               >
                 <div className="min-h-0 overflow-hidden">
                   <div className="ad-li-row group box-border h-[var(--li-row)] rounded-item px-2 transition-colors duration-[150ms] ease-ad focus-within:bg-fill [@media(hover:hover)]:hover:bg-fill">

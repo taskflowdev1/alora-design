@@ -235,7 +235,7 @@ export function Settings() {
           title="Leave without saving?"
           footer={
             <>
-              <Button variant="ghost" onClick={() => blocker.proceed?.()}>
+              <Button variant="ghost" className="mr-auto" onClick={() => blocker.proceed?.()}>
                 Discard changes
               </Button>
               <Button variant="primary" onClick={() => blocker.reset?.()}>

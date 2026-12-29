@@ -139,7 +139,7 @@ export function BalancePrivacyWave({
       </style>
       <div className="flex items-center justify-between gap-3">
         <span className="truncate text-body text-ink-muted">{label}</span>
-        <Button variant="ghost" icon aria-label={isHidden ? "Show balance" : "Hide balance"} aria-pressed={isHidden} onClick={toggle} className="relative -my-1 -mr-1 grid after:absolute after:-inset-[6px] after:content-['']">
+        <Button variant="ghost" icon aria-label={isHidden ? "Show balance" : "Hide balance"} onClick={toggle} className="relative -my-1 -mr-1 grid after:absolute after:-inset-[6px] after:content-['']">
           <Eye size={16} strokeWidth={1.75} aria-hidden data-on={!isHidden} className="ad-wave-eye col-start-1 row-start-1" />
           <EyeOff size={16} strokeWidth={1.75} aria-hidden data-on={isHidden} className="ad-wave-eye col-start-1 row-start-1" />
         </Button>

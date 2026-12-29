@@ -214,7 +214,7 @@ export function MobileContextMenu({ children, actions, open: openProp, onOpenCha
                     className={cn(row, a.destructive ? "text-danger" : "text-ink")}
                   >
                     {a.icon ? <a.icon size={20} strokeWidth={1.75} /> : null}
-                    {a.label}
+                    <span className="truncate">{a.label}</span>
                   </button>
                 ))}
               </div>

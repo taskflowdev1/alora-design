@@ -63,6 +63,7 @@ export function GoalRings({ rings = DEFAULT_RINGS, actionLabel = "Close the day"
   const dirty = shownRings.some((r) => values[r.id] !== initial[r.id]);
 
   const uid = React.useId();
+  const actions = React.useRef<HTMLDivElement>(null);
   const svg = React.useRef<SVGSVGElement>(null);
   const arcs = React.useRef<(SVGCircleElement | null)[]>([]);
   const heads = React.useRef<(SVGGElement | null)[]>([]);
@@ -268,7 +269,7 @@ export function GoalRings({ rings = DEFAULT_RINGS, actionLabel = "Close the day"
           })}
         </div>
       </div>
-      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-gap">
+      <div ref={actions} className="grid grid-cols-[1fr_auto_1fr] items-center gap-gap">
         <span />
         <Button variant="primary" onClick={closeAll}>
           {actionLabel}
@@ -283,8 +284,9 @@ export function GoalRings({ rings = DEFAULT_RINGS, actionLabel = "Close the day"
               onClick={() => {
                 setValues(initial);
                 setActive(shownRings[0]?.id);
+                actions.current?.querySelector("button")?.focus({ preventScroll: true });
               }}
-              tabIndex={dirty ? undefined : -1}
+              inert={!dirty}
               className={cn("text-ink-muted transition-[opacity,scale] duration-[160ms]", !dirty && "pointer-events-none opacity-0")}
             >
               <RotateCcw strokeWidth={1.75} />

@@ -12,7 +12,7 @@ export function Kbd({ children, className }: { children: React.ReactNode; classN
   return (
     <kbd
       className={cn(
-        "inline-grid h-5 min-w-5 place-items-center rounded-small bg-fill px-1.5 font-sans text-small font-medium text-ink-muted tabular-nums",
+        "inline-grid h-5 min-w-5 place-items-center whitespace-nowrap rounded-small bg-fill px-1.5 font-sans text-small font-medium text-ink-muted tabular-nums",
         className,
       )}
     >

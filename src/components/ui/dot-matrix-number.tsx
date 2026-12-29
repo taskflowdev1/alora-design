@@ -109,6 +109,7 @@ export function DotMatrixNumber({ label = "Orders today", value, defaultValue = 
   }, [layout]);
 
   const lit = React.useRef<(SVGCircleElement | null)[]>([]);
+  const actions = React.useRef<HTMLDivElement>(null);
   const svg = React.useRef<SVGSVGElement>(null);
   const loop = React.useRef({ raf: 0, onScreen: true });
   const prev = React.useRef(text);
@@ -241,9 +242,9 @@ export function DotMatrixNumber({ label = "Orders today", value, defaultValue = 
           ))}
         </g>
       </svg>
-      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-gap">
+      <div ref={actions} className="grid grid-cols-[1fr_auto_1fr] items-center gap-gap">
         <span />
-        <Button variant="primary" onClick={() => set(shown + step)} disabled={shown >= limit}>
+        <Button variant="primary" onClick={() => shown < limit && set(shown + step)} aria-disabled={shown >= limit || undefined} className="aria-disabled:pointer-events-none aria-disabled:opacity-45">
           <Plus strokeWidth={1.75} />
           {actionLabel}
         </Button>
@@ -254,8 +255,11 @@ export function DotMatrixNumber({ label = "Orders today", value, defaultValue = 
               variant="ghost"
               icon
               aria-label="Reset"
-              onClick={() => set(start)}
-              tabIndex={shown === start ? -1 : undefined}
+              onClick={() => {
+                set(start);
+                actions.current?.querySelector("button")?.focus({ preventScroll: true });
+              }}
+              inert={shown === start}
               className={cn("text-ink-muted transition-[opacity,scale] duration-[160ms]", shown === start && "pointer-events-none opacity-0")}
             >
               <RotateCcw strokeWidth={1.75} />

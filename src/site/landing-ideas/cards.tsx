@@ -99,11 +99,15 @@ export function DealInDemo({ stagger = 85, rise = 16, duration = 500, tip = fals
 }
 
 const ON_PHOTO = "text-white"; // grey-ok
+const eased = (deg: number, peak: number) =>
+  `linear-gradient(${deg}deg, ${[1, 0.92, 0.74, 0.49, 0.26, 0.09, 0].map((a, i) => `rgb(0 0 0 / ${(a * peak).toFixed(3)}) ${i * 10}%`).join(", ")})`; // grey-ok
+const SCRIM = { backgroundImage: `${eased(0, 0.72)}, ${eased(180, 0.5)}` };
 
 function MemberCard() {
   return (
     <div className={cn("relative grid aspect-[1.586] w-full content-between overflow-hidden rounded-[inherit] p-5", ON_PHOTO)}>
       <Pose n={2} decorative className="absolute inset-0 size-full [object-position:50%_18%]" />
+      <div aria-hidden="true" className="absolute inset-0" style={SCRIM} />
       <div className="relative flex items-center justify-between">
         <Gudang size={16} />
         <span className="text-small font-medium opacity-80">Member</span>

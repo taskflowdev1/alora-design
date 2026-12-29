@@ -39,7 +39,7 @@ const CSS = `
 .ad-yh-c[data-on="true"], :where(.dark) .ad-yh-c[data-on="true"] { background: var(--ad-ink); scale: 1.5; z-index: 1; box-shadow: 0 0 0 2px var(--ad-surface); }
 @keyframes ad-yh-in { from { opacity: 0; scale: 0.4; } }
 .ad-yh[data-in="false"] .ad-yh-c { opacity: 0; }
-.ad-yh[data-in="true"] .ad-yh-c { animation: ad-yh-in 380ms var(--ad-ease) backwards; animation-delay: calc(var(--w) * 11ms + var(--d) * 7ms); }
+.ad-yh[data-in="true"] .ad-yh-c { animation: ad-yh-in 260ms var(--ad-ease) backwards; animation-delay: calc(var(--w) * 11ms + var(--d) * 7ms); }
 @media (prefers-reduced-motion: reduce) {
   .ad-yh[data-in="false"] .ad-yh-c { opacity: 1; }
   .ad-yh[data-in="true"] .ad-yh-c { animation: none; }

@@ -17,6 +17,8 @@ import type { ShowpieceMoment } from "./types";
 const stay = (e: React.MouseEvent) => e.stopPropagation();
 const wait = (ms: number) => new Promise<void>((done) => setTimeout(done, ms));
 
+const focusControl = (e: React.MouseEvent<HTMLElement>) => e.currentTarget.parentElement?.querySelector<HTMLElement>("input, [role=combobox]")?.focus();
+
 /** Outside the piece, with its height kept, so nothing moves when it appears. */
 function StartOver({ show, onClick }: { show: boolean; onClick: () => void }) {
   return (
@@ -53,7 +55,7 @@ function MultiSelectMoment() {
   const [picked, setPicked] = React.useState(["Shopee", "Tokopedia"]);
   return (
     <Card className="grid min-w-0 gap-2">
-      <Label>Sell on</Label>
+      <Label className="justify-self-start" onClick={focusControl}>Sell on</Label>
       <MultiSelect inline aria-label="Sell on" value={picked} onValueChange={setPicked} options={CHANNELS} placeholder="Choose channels" maxChips={3} listHeight={228} />
     </Card>
   );
@@ -66,7 +68,7 @@ function CurrencyMoment() {
   return (
     <div className="grid min-w-0 gap-3">
       <Card className="grid min-w-0 gap-2">
-        <Label>Credit for Toko Sari</Label>
+        <Label className="justify-self-start" onClick={focusControl}>Credit for Toko Sari</Label>
         <CurrencyInput aria-label="Credit for Toko Sari" value={amount} onValueChange={setAmount} quick={[50000, 100000, 500000, 1000000]} limit={5000000} />
       </Card>
       <StartOver show={amount !== CREDIT_START} onClick={() => setAmount(CREDIT_START)} />
@@ -193,7 +195,7 @@ function ComboboxMoment() {
   return (
     <div className="grid min-w-0 gap-3">
       <Card className="grid min-w-0 gap-2">
-        <Label>Customer</Label>
+        <Label className="justify-self-start" onClick={focusControl}>Customer</Label>
         <Combobox
           inline
           aria-label="Customer"

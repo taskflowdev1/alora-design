@@ -98,7 +98,7 @@ export interface Notif {
 export const NOTIFS: Notif[] = [
   { id: "n1", kind: "order", title: "12 new orders to pack at Kemang", time: "14:10", unread: true },
   { id: "n2", kind: "stock", title: "Keranjang pandan besar: 1 left", time: "13:52", unread: true },
-  { id: "n3", kind: "payout", title: "Shopee paid out Rp 8.420.000", time: "12:00", unread: true },
+  { id: "n3", kind: "payout", title: "Shopee paid out Rp\u00a08.420.000", time: "12:00", unread: true },
   { id: "n5", kind: "team", title: "Bayu closed the Senopati till", time: "11:12" },
   { id: "n4", kind: "return", title: "Sari W. asked to return a tray", time: "10:53" },
   { id: "n6", kind: "review", title: "New 5-star review on Rimba Live", time: "Yesterday" },

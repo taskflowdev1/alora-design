@@ -228,7 +228,7 @@ const WEEK_SERIES = [
 export function LinkedSales({ className }: { className?: string }) {
   const brush = useBrush();
   const WEEK = SALES_14.slice(-7);
-  const jt = (n: number) => `${formatNumber(n / 1e6, { maximumFractionDigits: 1 })} jt`;
+  const jt = (n: number) => `${formatNumber(n / 1e6, { maximumFractionDigits: 1 })}\u00a0jt`;
   return (
     <div className={cn("grid min-w-0 gap-4 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]", className)}>
       <LineChart aria-label="Sales this week and last" data={WEEK} series={WEEK_SERIES} height={200} dots {...brush.chart} />
@@ -275,27 +275,27 @@ const SCRIPTS: Script[] = [
     prompt: "Why is Kemang short on clay mugs?",
     icon: Package,
     steps: [
-      { title: "Read sales by shop", icon: BarChart2, time: "0,6 s" },
-      { title: "Checked stock at Dago and Kemang", icon: Database, time: "0,4 s" },
-      { title: "Looked up open purchase orders", icon: FileText, time: "0,5 s" },
+      { title: "Read sales by shop", icon: BarChart2, time: "0,6\u00a0s" },
+      { title: "Checked stock at Dago and Kemang", icon: Database, time: "0,4\u00a0s" },
+      { title: "Looked up open purchase orders", icon: FileText, time: "0,5\u00a0s" },
     ],
     answer:
       "Kemang sold 18 clay mugs this week, twice its usual pace, since the weekend bundle went live [1]. It has 2 left against 5 open orders, so it runs out tomorrow.\n\nDago has 9 and needs 3 for its own orders [2]. Moving 6 to Kemang covers it until the supplier delivers on Friday [3].",
     sources: {
       1: { title: "Sales by shop", meta: "Kemang · last 7 days", quote: "Gelas kopi tanah liat: 18 sold (usually 9)." },
       2: { title: "Stock ledger", meta: "Dago · today 09:00", quote: "On hand 9 · reserved for orders 3" },
-      3: { title: "Purchase order PO-0412", meta: "Keramik Plered", quote: "Delivery Friday 21 Nov, 48 pcs." },
+      3: { title: "Purchase order PO-0412", meta: "Keramik Plered", quote: "Delivery Friday 21 Nov, 48\u00a0pcs." },
     },
   },
   {
     prompt: "Which products are selling slowest?",
     icon: TrendingDown,
     steps: [
-      { title: "Read 30 days of sales", icon: BarChart2, time: "0,7 s" },
-      { title: "Compared with last December", icon: Layers, time: "0,3 s" },
+      { title: "Read 30 days of sales", icon: BarChart2, time: "0,7\u00a0s" },
+      { title: "Compared with last December", icon: Layers, time: "0,3\u00a0s" },
     ],
     answer:
-      "Three products haven’t sold in 30 days: the rattan tray, the large batik runner and the teak coaster set [1]. Together they hold Rp 4,2 jt of stock.\n\nThe teak coasters sold well last December [2], so I’d keep those and mark the other two down 20%.",
+      "Three products haven’t sold in 30 days: the rattan tray, the large batik runner and the teak coaster set [1]. Together they hold Rp\u00a04,2\u00a0jt of stock.\n\nThe teak coasters sold well last December [2], so I’d keep those and mark the other two down 20%.",
     sources: {
       1: { title: "Sales by product", meta: "All shops · last 30 days", quote: "0 sold: Nampan rotan, Taplak batik besar, Tatakan jati (set of 4)." },
       2: { title: "Sales by product", meta: "All shops · December 2025", quote: "Tatakan jati (set of 4): 31 sold." },
@@ -304,10 +304,10 @@ const SCRIPTS: Script[] = [
   {
     prompt: "How did this week compare to last?",
     icon: BarChart2,
-    steps: [{ title: "Read sales for both weeks", icon: BarChart2, time: "0,5 s" }],
-    answer: "Sales are up 12% on last week, Rp 46 jt against Rp 41 jt [1]. Shopee carried most of the rise.\n\nReturns stayed flat at 1,4% [2].",
+    steps: [{ title: "Read sales for both weeks", icon: BarChart2, time: "0,5\u00a0s" }],
+    answer: "Sales are up 12% on last week, Rp\u00a046\u00a0jt against Rp\u00a041\u00a0jt [1]. Shopee carried most of the rise.\n\nReturns stayed flat at 1,4% [2].",
     sources: {
-      1: { title: "Sales summary", meta: "All channels · weeks 46 and 47", quote: "Week 47: Rp 46,1 jt · week 46: Rp 41,2 jt" },
+      1: { title: "Sales summary", meta: "All channels · weeks 46 and 47", quote: "Week 47: Rp\u00a046,1\u00a0jt · week 46: Rp\u00a041,2\u00a0jt" },
       2: { title: "Returns", meta: "All channels · week 47", quote: "6 returns of 431 orders" },
     },
   },

@@ -197,7 +197,7 @@ export function Products() {
               toast(`${edited?.name ?? "Product"} saved`);
             }}
           >
-            Save
+            Save product
           </Button>
         }
       >

@@ -131,7 +131,7 @@ export function PasswordInput({ value, onValueChange, minLength = 8, suggest = t
                 setShown(true);
                 onValueChange(p);
               }}
-              className="absolute inset-y-1 left-0 inline-flex cursor-pointer items-center gap-1.5 rounded-item bg-surface px-bubble-sm font-sans text-small font-medium text-ink shadow-sel transition-transform duration-[150ms] ease-ad active:scale-[0.97] animate-[ad-in_180ms_var(--ad-ease)] [&_svg]:size-[14px]"
+              className="absolute inset-y-1 left-0 inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-item bg-surface px-bubble-sm font-sans text-small font-medium text-ink shadow-sel transition-transform duration-[150ms] ease-ad active:scale-[0.97] animate-[ad-in_180ms_var(--ad-ease)] [&_svg]:size-[14px]"
             >
               <Key />
               Use a suggested password
@@ -160,7 +160,6 @@ export function PasswordInput({ value, onValueChange, minLength = 8, suggest = t
           <button
             type="button"
             aria-label={shown ? "Hide password" : "Show password"}
-            aria-pressed={shown}
             onClick={(e) => (e.stopPropagation(), setShown((x) => !x))}
             className="relative grid size-[20px] cursor-pointer place-items-center rounded-item text-ink-muted ad-press after:absolute after:-inset-[2px] hover:bg-fill focus-visible:bg-fill active:scale-[0.97]"
           >
@@ -170,7 +169,7 @@ export function PasswordInput({ value, onValueChange, minLength = 8, suggest = t
           <span
             role="img"
             aria-label={!value ? "Password strength" : s.strong ? "Strong password" : `Password strength ${Math.round(s.score * 100)}%`}
-            className={cn("ml-1.5 mr-0.5 flex items-center gap-[2px] transition-opacity duration-[160ms] ease-ad", !value && "opacity-0")}
+            className={cn("ml-1.5 mr-0.5 flex items-center gap-[2px] transition-[opacity,visibility] duration-[160ms] ease-ad", !value && "invisible opacity-0")}
           >
             {[0, 1, 2, 3].map((i) => (
               <span

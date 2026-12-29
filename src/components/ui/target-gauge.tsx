@@ -69,6 +69,7 @@ export function TargetGauge({ label = "Today’s target", value, defaultValue = 
   const amount = React.useRef<HTMLSpanElement>(null);
   const percent = React.useRef<HTMLSpanElement>(null);
   const dial = React.useRef<SVGSVGElement>(null);
+  const actions = React.useRef<HTMLDivElement>(null);
   const live = React.useRef({ pos: 0, vel: 0, to: 0, count: shown, countTo: shown, raf: 0, last: 0, trembleAt: -1, dragging: false, onScreen: true, started: false });
   const fmt = React.useRef(format);
   fmt.current = format;
@@ -188,7 +189,9 @@ export function TargetGauge({ label = "Today’s target", value, defaultValue = 
     onValueChange?.(next);
   };
 
+  const full = shown >= max;
   const sale = () => {
+    if (full) return;
     const m = live.current;
     const amt = sales[saleIndex.current % sales.length] ?? 0;
     saleIndex.current += 1;
@@ -280,9 +283,9 @@ export function TargetGauge({ label = "Today’s target", value, defaultValue = 
         </span>
         <span className="text-body text-ink-muted">of {format(target)}</span>
       </div>
-      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-gap">
+      <div ref={actions} className="grid grid-cols-[1fr_auto_1fr] items-center gap-gap">
         <span />
-        <Button variant="primary" onClick={sale} disabled={shown >= max}>
+        <Button variant="primary" onClick={sale} aria-disabled={full || undefined} className="aria-disabled:pointer-events-none aria-disabled:opacity-45">
           <Plus strokeWidth={1.75} />
           New sale
         </Button>
@@ -296,9 +299,10 @@ export function TargetGauge({ label = "Today’s target", value, defaultValue = 
               onClick={() => {
                 saleIndex.current = 0;
                 set(start);
+                actions.current?.querySelector("button")?.focus({ preventScroll: true });
               }}
               tabIndex={shown === start ? -1 : undefined}
-              className={cn("text-ink-muted transition-[opacity,scale] duration-[160ms]", shown === start && "pointer-events-none opacity-0")}
+              className={cn("text-ink-muted transition-[opacity,scale,visibility] duration-[160ms]", shown === start && "invisible opacity-0")}
             >
               <RotateCcw strokeWidth={1.75} />
             </Button>

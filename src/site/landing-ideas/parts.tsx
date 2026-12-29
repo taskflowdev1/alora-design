@@ -1,5 +1,5 @@
 import * as React from "react";
-import { ArrowRight, BarChart2, Box, Home, Settings, ShoppingBag, Truck } from "react-feather";
+import { BarChart2, Box, Home, Settings, ShoppingBag, Truck } from "react-feather";
 import { cn, formatNumber } from "@/lib/ad";
 import { findItem, itemPath } from "@/lib/registry";
 import { Button } from "@/components/ui/button";
@@ -24,7 +24,6 @@ export function Idea({ letter, title, item, recipe, children }: { letter: string
           <Button asChild size="sm" variant="secondary" className="shrink-0">
             <SLink to={itemPath(it)} aria-label={`${it.title}: install`}>
               Install
-              <ArrowRight />
             </SLink>
           </Button>
         )}
@@ -254,7 +253,7 @@ export function DaySheet({ shop = "Kemang", stamp = "Closed 21:14", className }:
     <div className={cn("grid content-start gap-4 rounded-card bg-surface p-5 text-left shadow-dialog", className)}>
       <div className="flex items-center justify-between gap-3">
         <Gudang size={15} className="text-ink" />
-        <span className="rounded-full bg-brand-soft px-bubble-sm py-1 text-small font-medium text-brand-soft-ink">{stamp}</span>
+        <span className="shrink-0 whitespace-nowrap rounded-full bg-brand-soft px-bubble-sm py-1 text-small font-medium text-brand-soft-ink">{stamp}</span>
       </div>
       <div className="grid gap-1">
         <span className="text-title font-semibold text-ink">{shop}, 7 Dec 2026</span>

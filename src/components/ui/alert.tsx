@@ -14,16 +14,16 @@ export interface AlertProps {
 
 const onColour = cn(
   "[&_[data-variant=secondary]]:bg-raised [&_[data-variant=secondary]]:transition-[background-color,filter,scale]",
-  "[&_[data-variant=secondary]:hover]:brightness-[0.95] [&_[data-variant=secondary]:focus-visible]:brightness-[0.95]",
-  "dark:[&_[data-variant=secondary]:hover]:bg-surface dark:[&_[data-variant=secondary]:hover]:brightness-100 dark:[&_[data-variant=secondary]:focus-visible]:bg-surface dark:[&_[data-variant=secondary]:focus-visible]:brightness-100",
+  "[&_[data-variant=secondary]]:hover:brightness-[0.95] [&_[data-variant=secondary]:focus-visible]:brightness-[0.95]",
+  "dark:[&_[data-variant=secondary]]:hover:bg-surface dark:[&_[data-variant=secondary]]:hover:brightness-100 dark:[&_[data-variant=secondary]:focus-visible]:bg-surface dark:[&_[data-variant=secondary]:focus-visible]:brightness-100",
 );
 
 const tones = {
   neutral: {
     box: cn(
       "bg-fill text-ink [&_[data-variant=secondary]]:bg-sel",
-      "[&_[data-variant=secondary]:hover]:bg-fill-strong [&_[data-variant=secondary]:focus-visible]:bg-fill-strong",
-      "dark:[&_[data-variant=secondary]]:transition-[background-color,filter,scale] dark:[&_[data-variant=secondary]:hover]:brightness-[1.18] dark:[&_[data-variant=secondary]:focus-visible]:brightness-[1.18]",
+      "[&_[data-variant=secondary]]:hover:bg-fill-strong [&_[data-variant=secondary]:focus-visible]:bg-fill-strong",
+      "dark:[&_[data-variant=secondary]]:transition-[background-color,filter,scale] dark:[&_[data-variant=secondary]]:hover:brightness-[1.18] dark:[&_[data-variant=secondary]:focus-visible]:brightness-[1.18]",
     ),
     icon: "text-ink-muted",
     Icon: Info,

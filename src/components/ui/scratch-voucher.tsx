@@ -515,7 +515,7 @@ export function ScratchVoucher({ shop = "Rimba Kemang", validity = "Until 31 Dec
           setState("idle");
           hostRef.current?.focus({ preventScroll: true });
         }}
-        className={cn("transition-[opacity,background-color,scale] duration-[160ms]", state === "idle" && "pointer-events-none opacity-0")}
+        className={cn("transition-[opacity,background-color,scale,visibility] duration-[160ms]", state === "idle" && "invisible opacity-0")}
       >
         <RotateCcw strokeWidth={1.75} />
       </Button>

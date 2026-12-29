@@ -38,7 +38,7 @@ export function Accordion({ items, type = "single", defaultValue, cards, classNa
         >
           <span className="min-w-0 flex-1 truncate">{it.title}</span>
           {it.meta != null ? <span className="shrink-0 font-normal text-ink-muted">{it.meta}</span> : null}
-          <ChevronDown size={16} className="shrink-0 text-ink-muted transition-transform duration-[220ms] ease-ad group-data-[state=open]:rotate-180" />
+          <ChevronDown size={16} className="shrink-0 text-ink-muted transition-transform duration-[180ms] ease-ad group-data-[state=open]:rotate-180 group-data-[state=open]:duration-[220ms]" />
         </A.Trigger>
       </A.Header>
       <A.Content className="ad-collapse overflow-hidden">

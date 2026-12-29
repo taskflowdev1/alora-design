@@ -2,7 +2,7 @@ import * as React from "react";
 import { Archive, ArrowLeft, Check, Edit, Edit2, MessageSquare, MoreHorizontal, RotateCcw, Search, Sidebar as SidebarIcon, Star, Trash2, X } from "react-feather";
 import { cn } from "@/lib/ad";
 import { Button } from "@/components/ui/button";
-import { Menu, MenuItem } from "@/components/ui/menu";
+import { Menu, MenuGroup, MenuItem } from "@/components/ui/menu";
 import { SlidingPill } from "@/components/ui/sliding-pill";
 import { Tooltip } from "@/components/ui/tooltip";
 import { ThinkingOrbs } from "./thinking-orbs";
@@ -190,9 +190,11 @@ function Row({ chat, selected, query, archived, props }: { chat: ChatListItem; s
               </>
             )}
             {props.onDelete ? (
-              <MenuItem icon={Trash2} onSelect={() => props.onDelete?.(chat.id)}>
-                Delete…
-              </MenuItem>
+              <MenuGroup>
+                <MenuItem icon={Trash2} onSelect={() => props.onDelete?.(chat.id)}>
+                  Delete…
+                </MenuItem>
+              </MenuGroup>
             ) : null}
           </Menu>
         </div>

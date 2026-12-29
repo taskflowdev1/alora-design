@@ -95,7 +95,7 @@ export function MobileFab({ icon: Icon, label, iconOnly = false, above = "tab-ba
       data-mobile-fab
       style={{ bottom: above === "tab-bar" ? `calc(${safe} + 52px + 2 * var(--ad-nest) + 12px)` : safe }}
       className={cn(
-        "fixed right-3 z-30 flex h-[52px] cursor-pointer select-none items-center justify-center gap-2 rounded-sheet bg-brand font-medium text-brand-ink shadow-dialog ad-press focus-visible:bg-brand-hover active:scale-[0.97] data-pressed:scale-[0.97] [@media(hover:hover)]:hover:bg-brand-hover",
+        "fixed right-3 z-30 flex h-[52px] cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-sheet bg-brand font-medium text-brand-ink shadow-dialog ad-press focus-visible:bg-brand-hover active:scale-[0.97] data-pressed:scale-[0.97] [@media(hover:hover)]:hover:bg-brand-hover",
         iconOnly ? "w-[52px]" : "pl-4 pr-5 text-[15px]",
         className,
       )}

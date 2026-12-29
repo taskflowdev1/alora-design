@@ -54,13 +54,14 @@ export function MobileOnboardingPager({ pages, onDone, doneLabel = "Get started"
           type="button"
           onClick={onDone}
           className={cn("h-touch cursor-pointer rounded-control px-3 text-[16px] text-ink transition-[background-color,opacity,scale] duration-[200ms] ease-ad focus-visible:bg-fill active:scale-[0.97] data-pressed:scale-[0.97]", last && "pointer-events-none opacity-0")}
-          tabIndex={last ? -1 : 0}
+          inert={last || undefined}
         >
           Skip
         </button>
       </div>
       <div
         ref={track}
+        tabIndex={-1}
         aria-roledescription="carousel"
         onScroll={(e) => {
           const pos = e.currentTarget.scrollLeft / Math.max(1, e.currentTarget.clientWidth);
@@ -71,7 +72,7 @@ export function MobileOnboardingPager({ pages, onDone, doneLabel = "Get started"
       >
         {pages.map((p, i) => (
           <section key={p.key} aria-roledescription="slide" aria-label={`${i + 1} of ${pages.length}`} className="grid w-full shrink-0 snap-center snap-always content-center justify-items-center gap-8 px-8">
-            <div ref={(el) => void (arts.current[i] = el)} aria-hidden className="pointer-events-none grid w-full max-w-[300px] select-none">
+            <div ref={(el) => void (arts.current[i] = el)} inert className="pointer-events-none grid w-full max-w-[300px] select-none">
               {p.art}
             </div>
             <h2 className="max-w-[300px] text-balance text-center text-[26px] font-semibold leading-tight">{p.title}</h2>

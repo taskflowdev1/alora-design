@@ -41,7 +41,7 @@ export function Pagination({ page, pageCount, onPageChange, total, pageSize = 50
     return (
       <Tooltip content={can ? `Page ${target}` : dir < 0 ? "First page" : "Last page"}>
         <span className="inline-flex">
-          <Button variant="ghost" size="sm" icon aria-label={dir < 0 ? `Previous page${can ? `, ${target}` : ""}` : `Next page${can ? `, ${target}` : ""}`} disabled={!can} onClick={() => go(target)}>
+          <Button variant="ghost" size="sm" icon aria-label={dir < 0 ? `Previous page${can ? `, ${target}` : ""}` : `Next page${can ? `, ${target}` : ""}`} aria-disabled={!can || undefined} onClick={() => can && go(target)} className="aria-disabled:pointer-events-none aria-disabled:opacity-45">
             {dir < 0 ? <ChevronLeft /> : <ChevronRight />}
           </Button>
         </span>

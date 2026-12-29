@@ -50,7 +50,6 @@ const css = `
   30% { opacity: 1; clip-path: inset(0 0 round var(--ad-radius-control)); }
   100% { opacity: 1; clip-path: inset(0 calc(50% - var(--ad-otp-h) / 2) round 999px); }
 }
-@keyframes ad-otp-draw { to { stroke-dashoffset: 0; } }
 @keyframes ad-otp-rise { from { opacity: 0; transform: translateX(-4px); } }
 @keyframes ad-otp-hide { to { opacity: 0; } }
 @keyframes ad-otp-roll-out { to { opacity: 0; transform: translateY(-70%); filter: blur(2px); } }
@@ -198,8 +197,7 @@ export function InputOTP({
               d="M5 12.5l4.5 4.5L19 7.5"
               pathLength={1}
               strokeDasharray={1}
-              strokeDashoffset={1}
-              style={{ animation: `ad-otp-draw 280ms ${ease} ${joinAt + 640}ms forwards` }}
+              style={{ animation: `ad-check-draw 180ms ${ease} ${joinAt + 640}ms backwards` }}
             />
           </svg>
         </span>

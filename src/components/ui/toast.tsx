@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Check, Info } from "react-feather";
+import { Info } from "react-feather";
 import { cn } from "@/lib/ad";
 
 type ToastItem = { id: number; message: string; tone: "success" | "neutral"; leaving?: boolean };
@@ -101,6 +101,14 @@ export function Toaster({ className }: { className?: string }) {
   );
 }
 
+function DrawnCheck() {
+  return (
+    <svg viewBox="0 0 24 24" width={16} height={16} fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="shrink-0">
+      <path d="M4 12 9 17 20 6" pathLength={1} strokeDasharray={1} className="animate-[ad-check-draw_180ms_var(--ad-ease)_backwards]" />
+    </svg>
+  );
+}
+
 /** The toast itself, for showing one in place (a preview, a docs page). Toaster uses it too. */
 export function ToastView({
   tone = "success",
@@ -113,7 +121,7 @@ export function ToastView({
       {...props}
       className={cn("flex h-control w-fit items-center gap-2 rounded-card bg-side-raised px-3.5 text-body text-side-ink shadow-raised", className)}
     >
-      {tone === "success" ? <Check size={16} /> : <Info size={16} />}
+      {tone === "success" ? <DrawnCheck /> : <Info size={16} />}
       {children}
     </div>
   );

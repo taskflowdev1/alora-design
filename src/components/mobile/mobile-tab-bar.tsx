@@ -70,7 +70,7 @@ export function MobileTab({ icon: Icon, label, active, badge, onClick }: MobileT
         <CountBadge count={badge} className="absolute -right-2.5 -top-1.5" />
       </span>
       {iconOnly ? null : (
-        <span className={cn("text-[11px] leading-none", active && "font-medium")}>
+        <span className={cn("whitespace-nowrap text-[11px] leading-none", active && "font-medium")}>
           <HoldLabel>{label}</HoldLabel>
         </span>
       )}

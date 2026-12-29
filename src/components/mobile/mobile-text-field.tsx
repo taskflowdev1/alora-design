@@ -29,7 +29,7 @@ export function MobileTextField({ label, value, onValueChange, error, prefix, cl
   const shown = React.useRef(error);
   if (error) shown.current = error;
   return (
-    <div className={cn("grid min-w-0", className)}>
+    <div className={cn("relative grid min-w-0", className)}>
       <label htmlFor={id} className="px-1 pb-1.5 text-[13px] text-ink-muted">
         {label}
       </label>
@@ -68,13 +68,16 @@ export function MobileTextField({ label, value, onValueChange, error, prefix, cl
         {trailing}
       </div>
       <div className="grid transition-[grid-template-rows] duration-[200ms] ease-ad motion-reduce:transition-none" style={{ gridTemplateRows: error ? "1fr" : "0fr" }}>
-        <div className="min-h-0 overflow-hidden">
-          <p id={`${id}-error`} aria-live="polite" className="flex items-start gap-1.5 px-1 pt-1.5 text-[13px] leading-[18px] text-danger">
+        <div className={cn("min-h-0 overflow-hidden transition-[visibility] duration-[200ms]", error ? "visible" : "invisible")}>
+          <p aria-hidden className="flex items-start gap-1.5 px-1 pt-1.5 text-[13px] leading-[18px] text-danger">
             <AlertCircle size={16} strokeWidth={1.75} className="mt-px shrink-0" />
             <span>{shown.current}</span>
           </p>
         </div>
       </div>
+      <span id={`${id}-error`} aria-live="polite" className="sr-only">
+        {error}
+      </span>
     </div>
   );
 }

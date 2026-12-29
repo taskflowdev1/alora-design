@@ -72,7 +72,7 @@ export function StripCards({ items, defaultOpen, height = 380, className, ...ari
                 on ? "sm:pointer-events-none" : "sm:z-10",
               )}
             >
-              {item.title}
+              <span className="truncate">{item.title}</span>
             </button>
             <div inert={!on} aria-hidden={!on || undefined} className="ad-strip-body min-h-0 overflow-hidden sm:absolute sm:inset-0">
               <div className="grid h-full content-start gap-4 p-5 sm:min-w-[320px] sm:p-6">

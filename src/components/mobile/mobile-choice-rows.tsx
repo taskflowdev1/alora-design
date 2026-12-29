@@ -53,12 +53,12 @@ export function CheckMark({ checked, className }: { checked: boolean; className?
       aria-hidden
       data-shape="round"
       className={cn(
-        "grid size-[22px] shrink-0 place-items-center rounded-full transition-colors duration-[160ms] ease-ad",
+        "grid size-[22px] shrink-0 place-items-center rounded-full transition-colors duration-[150ms] ease-ad",
         checked ? "bg-on text-on-ink" : "bg-fill-strong text-transparent",
         className,
       )}
     >
-      <Check size={14} strokeWidth={2.5} className={cn("transition-transform duration-[160ms] ease-ad", checked ? "scale-100" : "scale-50")} />
+      <Check size={14} strokeWidth={2.5} strokeDasharray="23 30" className={checked ? "transition-[stroke-dashoffset] duration-[180ms] ease-ad [stroke-dashoffset:0]" : "transition-[stroke-dashoffset] delay-[150ms] duration-0 [stroke-dashoffset:-25]"} />
     </span>
   );
 }

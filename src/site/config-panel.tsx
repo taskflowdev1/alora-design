@@ -74,7 +74,7 @@ function SmoothingControl({ value, onChange }: ControlProps) {
 function RadiusControl({ value, onChange, label = "Radius" }: ControlProps & { label?: string }) {
   const off = value.corner === "square";
   return (
-    <div className={cn("transition-opacity duration-[220ms]", off && "pointer-events-none opacity-40")} aria-disabled={off}>
+    <div className={cn("transition-opacity duration-[220ms]", off && "pointer-events-none opacity-40")} aria-disabled={off} inert={off}>
       <Slider label={label} value={value.radius} min={LIMITS.radius[0]} max={LIMITS.radius[1]} onValueChange={(radius) => onChange({ radius })} display={`${value.radius} px`} />
     </div>
   );

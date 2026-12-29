@@ -1,5 +1,4 @@
 import * as React from "react";
-import { ArrowRight } from "react-feather";
 import { Button } from "@/components/ui/button";
 import { FitWord } from "./heroes";
 
@@ -37,7 +36,6 @@ function PaletteCard({ p }: { p: Palette }) {
       <div className="flex items-center gap-2">
         <span className="inline-flex h-control items-center gap-1.5 rounded-control px-3.5 text-body font-medium" style={{ background: p.accent, color: p.onAccent }}>
           Try Gudang
-          <ArrowRight size={16} />
         </span>
         <span className="inline-flex h-control items-center rounded-control px-3.5 text-body font-medium" style={{ background: p.card }}>
           Watch a day
@@ -196,7 +194,7 @@ export function TypePairings() {
         <figure key={s.id} data-specimen={s.id} className="m-0 grid min-h-[240px] content-between gap-8 rounded-sheet bg-surface p-[clamp(20px,3vw,32px)] shadow-card">
           <figcaption className="flex items-center justify-between gap-3 text-body text-ink-muted">
             <span className="font-medium text-ink">{s.name}</span>
-            {s.second && <span className="rounded-full bg-fill px-bubble-sm py-0.5 text-small">Second voice</span>}
+            {s.second && <span className="shrink-0 whitespace-nowrap rounded-full bg-fill px-bubble-sm py-0.5 text-small">Second voice</span>}
           </figcaption>
           <div className="min-w-0">{s.render()}</div>
         </figure>
@@ -212,7 +210,6 @@ export function ClosingWordmark() {
         <p className="m-0 max-w-[14ch] text-[length:clamp(36px,6cqw,80px)] font-semibold leading-[0.95] tracking-[-0.05em] text-ink">Close the day before dinner.</p>
         <Button variant="primary">
           Try Gudang
-          <ArrowRight />
         </Button>
       </div>
       <div className="-mx-[clamp(8px,1.6vw,20px)] text-fill-strong">

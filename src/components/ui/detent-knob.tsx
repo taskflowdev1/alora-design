@@ -19,7 +19,7 @@ const CSS = `
 .ad-knob-rotor { rotate: calc(var(--k) * 1deg); }
 .ad-knob-grip { background: repeating-conic-gradient(var(--ad-fill-strong) 0 2.5deg, var(--ad-fill) 2.5deg 5deg); }
 .ad-knob-cap { background: radial-gradient(circle at 34% 24%, var(--ad-fill-strong), var(--ad-fill) 68%); transition: filter 150ms var(--ad-ease); }
-@media (hover: hover) { .ad-knob-hit:hover .ad-knob-cap { filter: brightness(1.06); } }
+@media (hover: hover) and (pointer: fine) { .ad-knob-hit:hover .ad-knob-cap { filter: brightness(1.06); } }
 .ad-knob-hit:focus-visible .ad-knob-cap { background: var(--ad-fill-strong); }
 .ad-knob-sheen {
   mix-blend-mode: soft-light;

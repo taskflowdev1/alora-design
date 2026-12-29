@@ -1,7 +1,15 @@
 import * as React from "react";
-import { ArrowRight, Check } from "react-feather";
+import { ArrowRight } from "react-feather";
 import { cn } from "@/lib/ad";
 import { Button } from "@/components/ui/button";
+
+function DrawnCheck() {
+  return (
+    <svg viewBox="0 0 24 24" width={16} height={16} fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="shrink-0">
+      <path d="M4 12 9 17 20 6" pathLength={1} strokeDasharray={1} className="animate-[ad-check-draw_180ms_var(--ad-ease)_backwards]" />
+    </svg>
+  );
+}
 
 export interface ProposedChangeRow {
   id: string;
@@ -54,7 +62,7 @@ export function ProposedChange({ title, changes, state = "pending", onApply, onD
       <div className="flex min-h-control items-center justify-end gap-gap">
         {settled ? (
           <span role="status" className="mr-auto inline-flex animate-[ad-fade-in_160ms_var(--ad-ease)] items-center gap-1.5 px-1 text-body text-ink-muted">
-            {state === "applied" ? <Check size={16} /> : null}
+            {state === "applied" ? <DrawnCheck /> : null}
             {state === "applied" ? `Applied ${changes.length === 1 ? "1 change" : `${changes.length} changes`}` : "Left as it was"}
           </span>
         ) : null}

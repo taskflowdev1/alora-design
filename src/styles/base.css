@@ -159,11 +159,22 @@ html {
   animation: ad-pulse 1.6s ease-in-out infinite;
 }
 @media (prefers-reduced-motion: reduce) {
+  :root {
+    --ad-move: none;
+    --ad-sheet-fade: 0;
+  }
   *, ::before, ::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .transition-opacity, :where([class*="transition-["]):is([class*="[opacity"], [class*=",opacity"]) {
+    transition-property: opacity !important;
+    transition-duration: min(var(--tw-duration, 150ms), 150ms) !important;
+  }
+  :is([class*="[ad-in_"], [class*="[ad-out_"], [class*="[ad-fade-in_"], [class*="[ad-fade-out_"], [class*="[ad-sheet-in_"], [class*="[ad-sheet-out_"], [class*="[ad-up_"], [class*="[ad-down_"]) {
+    animation-duration: 150ms !important;
   }
 }
 .ad-theme-switch, .ad-theme-switch *, .ad-theme-switch ::before, .ad-theme-switch ::after {
@@ -188,10 +199,10 @@ html {
   transition-duration: 0s !important;
 }
 @keyframes ad-in {
-  from { opacity: 0; transform: scale(0.97); }
+  from { opacity: 0; transform: var(--ad-move, scale(0.97)); }
 }
 @keyframes ad-out {
-  to { opacity: 0; transform: scale(0.97); }
+  to { opacity: 0; transform: var(--ad-move, scale(0.97)); }
 }
 @keyframes ad-fade-in {
   from { opacity: 0; }
@@ -200,16 +211,19 @@ html {
   to { opacity: 0; }
 }
 @keyframes ad-sheet-in {
-  from { transform: translateX(calc(100% + 24px)); }
+  from { opacity: var(--ad-sheet-fade, 1); transform: var(--ad-move, translateX(calc(100% + 24px))); }
 }
 @keyframes ad-sheet-out {
-  to { transform: translateX(calc(100% + 24px)); }
+  to { opacity: var(--ad-sheet-fade, 1); transform: var(--ad-move, translateX(calc(100% + 24px))); }
 }
 @keyframes ad-up {
-  from { opacity: 0; transform: translateY(12px); }
+  from { opacity: 0; transform: var(--ad-move, translateY(12px)); }
 }
 @keyframes ad-down {
-  to { opacity: 0; transform: translateY(12px); }
+  to { opacity: 0; transform: var(--ad-move, translateY(12px)); }
+}
+@keyframes ad-check-draw {
+  from { stroke-dashoffset: 1; }
 }
 svg[stroke="currentColor"][stroke-linecap="round"] {
   stroke-width: var(--ad-icon-stroke, 1.75);

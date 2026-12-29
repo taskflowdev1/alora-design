@@ -153,7 +153,7 @@ Generated from the source by `scripts/gen-docs.mjs`; `scripts/verify` fails when
 | [Field](https://design.alorawork.com/components/field) | `field` | `Field` | `label`, `error`, `layout="stack"`, `className`, `children`, `htmlFor` |
 | [Select](https://design.alorawork.com/components/select) | `select` | `OptionList`, `Select`, `usePressOpen`, `useListNav` | `id`, `options`, `active`, `setActive`, `isSelected`, `onPick`, `multiple`, `empty`, `className`, `value`, `onValueChange`, `placeholder="Select"`, `prefix`, `disabled`, `contentClassName`, `align="start"`, `aria-label`, `renderValue` |
 | [Multi-select](https://design.alorawork.com/components/multi-select) | `multi-select` | `MultiSelect` | `value`, `onValueChange`, `options`, `placeholder="Select"`, `maxChips=2`, `inline`, `listHeight=216`, `className`, `aria-label` |
-| [Combobox](https://design.alorawork.com/components/combobox) | `combobox` | `Combobox` | `value`, `onValueChange`, `options`, `placeholder="Select"`, `searchPlaceholder="Search"`, `empty="No match"`, `onCreate`, `createLabel=(label) => `Create "${label}"``, `inline`, `listHeight=216`, `className`, `aria-label` |
+| [Combobox](https://design.alorawork.com/components/combobox) | `combobox` | `Combobox` | `value`, `onValueChange`, `options`, `placeholder="Select"`, `searchPlaceholder="Search"`, `empty="No match"`, `onCreate`, `createLabel=(label) => `Create “${label}”``, `inline`, `listHeight=216`, `className`, `aria-label` |
 | [Calendar](https://design.alorawork.com/components/calendar) | `calendar` | `Calendar` | `value`, `onValueChange`, `today=new Date()`, `min`, `autoFocus`, `className` |
 | [Date picker](https://design.alorawork.com/components/date-picker) | `date-picker` | `DatePicker` | `value`, `onValueChange`, `placeholder="Pick a date"`, `smart=true`, `today=new Date()`, `className` |
 | [Period stepper](https://design.alorawork.com/components/period-stepper) | `period-stepper` | `PeriodStepper` | `value`, `period`, `onValueChange`, `max`, `className` |
@@ -305,7 +305,7 @@ Generated from the source by `scripts/gen-docs.mjs`; `scripts/verify` fails when
 | [Step progress](https://design.alorawork.com/components/steps) | `steps` | `Steps` | `steps`, `current`, `size="default"`, `className` |
 | [Activity timeline](https://design.alorawork.com/components/timeline) | `timeline` | `Timeline` | `events`, `className` |
 | [Comment thread](https://design.alorawork.com/components/comment-thread) | `comment-thread` | `CommentThread` | `comments`, `me`, `onReact`, `onReply`, `className` |
-| [File dropzone](https://design.alorawork.com/components/dropzone) | `dropzone` | `Dropzone` | `onFiles`, `accept`, `multiple=true`, `files=[]`, `onRemove`, `onRetry`, `title="Drop files here"`, `className`, `listClassName` |
+| [File dropzone](https://design.alorawork.com/components/dropzone) | `dropzone` | `Dropzone` | `onFiles`, `accept`, `multiple=true`, `files`, `onRemove`, `onRetry`, `title="Drop files here"`, `className`, `listClassName` |
 | [Tag input](https://design.alorawork.com/components/tag-input) | `tag-input` | `TagInput` | `value`, `onValueChange`, `placeholder="Add a tag"`, `suggestions=[]`, `className`, `aria-label` |
 | [Avatar group](https://design.alorawork.com/components/avatar-group) | `avatar-group` | `AvatarGroup` | `people`, `max=4`, `size="md"`, `className` |
 | [Notification bell](https://design.alorawork.com/components/notification-bell) | `notification-bell` | `NotificationBell` | `notices`, `onMarkAllRead`, `className`, `listHeight`, `unreadFill`, `inline`, `defaultOpen=false`, `panelClassName` |
@@ -399,7 +399,7 @@ Generated from the source by `scripts/gen-docs.mjs`; `scripts/verify` fails when
 
 | Component | Install name | Exports | Props (`=default`) |
 | --- | --- | --- | --- |
-| [Scene hero](https://design.alorawork.com/landing/scene-hero) | `scene-hero` | `SceneHero` | `title`, `actions`, `children`, `time="day"`, `rise=72`, `horizon=0.56`, `mist=true`, `image`, `imagePosition="50% 50%"`, `height="clamp(560px, 92dvh, 880px)"`, `as="h1"`, `className` |
+| [Scene hero](https://design.alorawork.com/landing/scene-hero) | `scene-hero` | `SceneHero` | `title`, `actions`, `children`, `time="day"`, `rise=72`, `horizon=0.56`, `mist=true`, `image`, `imagePosition="50% 50%"`, `height="clamp(560px, 92svh, 880px)"`, `as="h1"`, `className` |
 | [Giant headline](https://design.alorawork.com/landing/giant-headline) | `giant-headline` | `GiantHeadline` | `lines`, `mutedFrom`, `size="clamp(48px, 11cqw, 200px)"`, `stagger=85`, `duration=900`, `align="start"`, `as="h2"`, `className` |
 | [Marquee](https://design.alorawork.com/landing/marquee) | `marquee` | `Marquee` | `children`, `speed=40`, `reverse=false`, `gap=48`, `fade=64`, `pauseOnHover=true`, `aria-label`, `className` |
 | [Card stack](https://design.alorawork.com/landing/card-stack) | `card-stack` | `CardStack` | `children`, `top="0px"`, `step=16`, `mode="stack"`, `depth=0.05`, `className` |
@@ -407,7 +407,7 @@ Generated from the source by `scripts/gen-docs.mjs`; `scripts/verify` fails when
 | [Tilt card](https://design.alorawork.com/landing/tilt-card) | `tilt-card` | `TiltCard` | `effect="lift"`, `lift=4`, `tilt=8`, `glare=true` |
 | [Card fan](https://design.alorawork.com/landing/card-fan) | `card-fan` | `CardFan` | `children`, `spread=10`, `pivot=1100`, `cardWidth=220`, `cardHeight=290`, `className` |
 | [Strip cards](https://design.alorawork.com/landing/strip-cards) | `strip-cards` | `StripCards` | `items`, `defaultOpen`, `height=380`, `aria-label`, `className` |
-| [Pinned story](https://design.alorawork.com/landing/pinned-story) | `pinned-story` | `PinnedStory` | `beats`, `stage`, `top="0px"`, `beatLength="90dvh"`, `height`, `label="Progress"`, `className` |
+| [Pinned story](https://design.alorawork.com/landing/pinned-story) | `pinned-story` | `PinnedStory` | `beats`, `stage`, `top="0px"`, `beatLength="90svh"`, `height`, `label="Progress"`, `className` |
 | [Scroll highlight](https://design.alorawork.com/landing/scroll-highlight) | `scroll-highlight` | `ScrollHighlight` | `text`, `accent=[]`, `unread=0.25`, `start=0.85`, `end=0.45`, `as="p"`, `className` |
 | [Horizontal track](https://design.alorawork.com/landing/horizontal-track) | `horizontal-track` | `HorizontalTrack` | `children`, `top="0px"`, `height`, `panelWidth="min(78cqw, 560px)"`, `gap=16`, `hold=0.12`, `label="Track"`, `className` |
 <!-- components:end -->

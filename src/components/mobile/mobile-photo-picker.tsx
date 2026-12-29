@@ -194,7 +194,7 @@ export function MobilePhotoStrip({ photos, onRemove, onAddClick, max = 9, cover 
           <Picture p={p} />
           {cover && i === 0 && (p.state ?? "done") === "done" ? <span className="absolute bottom-1.5 left-1.5 rounded-small bg-surface px-1.5 py-0.5 text-[12px] font-medium text-ink shadow-thumb">Cover</span> : null}
           {p.state ? (
-            <span aria-hidden={p.state === "done"} className={cn("absolute inset-0 transition-opacity duration-[200ms] ease-ad", SCRIM, p.state === "done" && "pointer-events-none opacity-0")}>
+            <span inert={p.state === "done" || undefined} className={cn("absolute inset-0 transition-opacity duration-[200ms] ease-ad", SCRIM, p.state === "done" && "pointer-events-none opacity-0")}>
               {p.state === "failed" ? (
                 <button type="button" aria-label={`Retry ${p.alt}`} onClick={() => onRetry?.(p.id)} className={cn("grid size-full cursor-pointer place-content-center justify-items-center gap-1 text-[13px] font-medium", RETRY_FOCUS)}>
                   <RotateCw size={20} strokeWidth={1.75} />

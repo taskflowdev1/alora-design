@@ -36,10 +36,13 @@ export function SaveBar({ open, onSave, onDiscard, saving, label = "Unsaved chan
           <Button variant="ghost" onClick={onDiscard} disabled={saving}>
             Discard
           </Button>
-          <Button variant="primary" onClick={onSave} disabled={saving} aria-busy={saving || undefined}>
-            <span className="inline-grid [&>*]:[grid-area:1/1]">
-              <span className={cn(saving && "invisible")}>Save changes</span>
-              <span className={cn(!saving && "invisible")}>Saving…</span>
+          <Button variant="primary" onClick={onSave} disabled={saving} aria-busy={saving || undefined} aria-label={saving ? "Saving…" : "Save changes"}>
+            <span aria-hidden className="inline-flex">
+              Sav
+              <span className="inline-grid text-left [&>*]:[grid-area:1/1] [&>*]:transition-[opacity,filter,visibility] [&>*]:duration-[180ms] [&>*]:ease-ad">
+                <span className={cn(saving && "invisible opacity-0 blur-[2px]")}>e changes</span>
+                <span className={cn(!saving && "invisible opacity-0 blur-[2px]")}>ing…</span>
+              </span>
             </span>
           </Button>
         </div>

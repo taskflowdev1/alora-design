@@ -37,11 +37,11 @@ const CSS = `
 .ad-slide[data-phase="done"] .ad-slide-thumb { background-color: transparent; cursor: default; }
 .ad-slide-arrow { transition: opacity 140ms var(--ad-ease), scale 140ms var(--ad-ease), filter 140ms var(--ad-ease), translate 180ms var(--ad-ease); }
 .ad-slide[data-phase="done"] .ad-slide-arrow { opacity: 0; scale: 0.8; filter: blur(2px); }
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .ad-slide[data-phase="idle"] .ad-slide-thumb:hover .ad-slide-arrow { translate: 2px 0; }
 }
 .ad-slide-check path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 80ms linear; }
-.ad-slide[data-phase="done"] .ad-slide-check path { stroke-dashoffset: 0; transition: stroke-dashoffset 240ms var(--ad-ease) 140ms; }
+.ad-slide[data-phase="done"] .ad-slide-check path { stroke-dashoffset: 0; transition: stroke-dashoffset 180ms var(--ad-ease) 140ms; }
 @media (prefers-reduced-motion: reduce) {
   .ad-slide-track, .ad-slide-band, .ad-slide-arrow, .ad-slide-check path { transition: none !important; }
 }`;
