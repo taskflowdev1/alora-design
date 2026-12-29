@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import test from "node:test";
 import { Linter } from "eslint";
@@ -119,6 +119,20 @@ test("the installed theme only fades under reduced motion", () => {
       }
     }
   }
+});
+
+test("a prop compared during render has no inline default", () => {
+  const dir = join(REPO, "src/components");
+  const bad = readdirSync(dir, { recursive: true })
+    .filter((f) => f.endsWith(".tsx"))
+    .flatMap((f) => {
+      const src = readFileSync(join(dir, f), "utf8");
+      return [...src.matchAll(/^ {2}if \((\w+) !== (\w+)\)/gm)]
+        .flatMap((m) => [m[1], m[2]])
+        .filter((name) => new RegExp(`[{,]\\s*${name} = [\\[{]`).test(src))
+        .map((name) => `${f}: ${name}`);
+    });
+  assert.deepEqual(bad, []);
 });
 
 test("registry deps match the imports", () => {

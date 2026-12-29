@@ -3444,7 +3444,7 @@ Files: `src/components/ui/dropzone.tsx`. Installs too: `button`, `progress`, `to
 | `onFiles` (required) | `(files: File[]) => void` |  |  |
 | `accept` | `string` |  |  |
 | `multiple` | `boolean` | `true` |  |
-| `files` | `DropFile[]` | `[]` |  |
+| `files` | `DropFile[]` |  |  |
 | `onRemove` | `((id: string) => void)` |  |  |
 | `onRetry` | `((id: string) => void)` |  | Start a failed upload again; shows Retry on a row with an `error`. |
 | `title` | `string` | `"Drop files here"` | What to drop, e.g. "Drop product photos". |

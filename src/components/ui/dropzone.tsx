@@ -73,6 +73,7 @@ function FileName({ name, className }: { name: string; className?: string }) {
   );
 }
 
+const NO_FILES: DropFile[] = [];
 const FLY_EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
 /** Everything a row needs to fly in from the drop area, once per file. */
@@ -196,7 +197,8 @@ function FileRow({ f, leaving, fly, onRemove, onRetry }: { f: DropFile; leaving?
  * the fill too. Browse stays as the visible (and keyboard) way in. A new file shrinks from the area into its row, the
  * row fills with its progress, and a removed row collapses so the ones below close up.
  */
-export function Dropzone({ onFiles, accept, multiple = true, files = [], onRemove, onRetry, title = "Drop files here", className, listClassName }: DropzoneProps) {
+export function Dropzone({ onFiles, accept, multiple = true, files: given, onRemove, onRetry, title = "Drop files here", className, listClassName }: DropzoneProps) {
+  const files = given ?? NO_FILES;
   const [over, setOver] = React.useState(false);
   const input = React.useRef<HTMLInputElement>(null);
   const area = React.useRef<HTMLLabelElement>(null);

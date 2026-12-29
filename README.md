@@ -305,7 +305,7 @@ Generated from the source by `scripts/gen-docs.mjs`; `scripts/verify` fails when
 | [Step progress](https://design.alorawork.com/components/steps) | `steps` | `Steps` | `steps`, `current`, `size="default"`, `className` |
 | [Activity timeline](https://design.alorawork.com/components/timeline) | `timeline` | `Timeline` | `events`, `className` |
 | [Comment thread](https://design.alorawork.com/components/comment-thread) | `comment-thread` | `CommentThread` | `comments`, `me`, `onReact`, `onReply`, `className` |
-| [File dropzone](https://design.alorawork.com/components/dropzone) | `dropzone` | `Dropzone` | `onFiles`, `accept`, `multiple=true`, `files=[]`, `onRemove`, `onRetry`, `title="Drop files here"`, `className`, `listClassName` |
+| [File dropzone](https://design.alorawork.com/components/dropzone) | `dropzone` | `Dropzone` | `onFiles`, `accept`, `multiple=true`, `files`, `onRemove`, `onRetry`, `title="Drop files here"`, `className`, `listClassName` |
 | [Tag input](https://design.alorawork.com/components/tag-input) | `tag-input` | `TagInput` | `value`, `onValueChange`, `placeholder="Add a tag"`, `suggestions=[]`, `className`, `aria-label` |
 | [Avatar group](https://design.alorawork.com/components/avatar-group) | `avatar-group` | `AvatarGroup` | `people`, `max=4`, `size="md"`, `className` |
 | [Notification bell](https://design.alorawork.com/components/notification-bell) | `notification-bell` | `NotificationBell` | `notices`, `onMarkAllRead`, `className`, `listHeight`, `unreadFill`, `inline`, `defaultOpen=false`, `panelClassName` |

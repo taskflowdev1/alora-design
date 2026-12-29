@@ -90,7 +90,7 @@ export function MobileDateRangeSheet({ open, onOpenChange, title = "Dates", valu
     el.style.opacity = fade ? "0" : "";
   };
   const canNext = new Date(month.getFullYear(), month.getMonth() + 1, 1) <= t0;
-  const nav = "grid size-touch shrink-0 cursor-pointer place-items-center rounded-control text-ink ad-press focus-visible:bg-fill active:scale-[0.92] data-pressed:scale-[0.92] disabled:pointer-events-none disabled:opacity-30";
+  const nav = "grid size-touch shrink-0 cursor-pointer place-items-center rounded-control text-ink ad-press focus-visible:bg-fill active:scale-[0.92] data-pressed:scale-[0.92] aria-disabled:pointer-events-none aria-disabled:opacity-30";
   return (
     <MobileSheet
       open={open}
@@ -123,7 +123,7 @@ export function MobileDateRangeSheet({ open, onOpenChange, title = "Dates", valu
           <span aria-live="polite" className="text-[15px] font-semibold">
             {MONTHS_LONG[month.getMonth()]} {month.getFullYear()}
           </span>
-          <button type="button" aria-label="Next month" className={nav} disabled={!canNext} onClick={() => go(1)}>
+          <button type="button" aria-label="Next month" className={nav} aria-disabled={!canNext || undefined} onClick={() => canNext && go(1)}>
             <ChevronRight size={22} strokeWidth={1.75} />
           </button>
         </div>

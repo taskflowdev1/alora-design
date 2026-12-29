@@ -58,7 +58,7 @@ export function PeriodStepper({ value, period, onValueChange, max, className }: 
       </span>
       <Tooltip content={nextDisabled ? "No later period" : periodLabel(next, period)}>
         <span>
-          <Button variant="ghost" icon aria-label={`Next: ${periodLabel(next, period)}`} disabled={nextDisabled} onClick={() => onValueChange(next)}>
+          <Button variant="ghost" icon aria-label={`Next: ${periodLabel(next, period)}`} aria-disabled={nextDisabled || undefined} onClick={() => !nextDisabled && onValueChange(next)} className="aria-disabled:pointer-events-none aria-disabled:opacity-45">
             <ChevronRight />
           </Button>
         </span>
